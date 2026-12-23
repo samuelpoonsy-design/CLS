@@ -102,8 +102,8 @@
   .tag{font-size:0.72rem; letter-spacing:0.18em; color:var(--indigo);}
 
   /* 遠山近水：固定背景 */
-  #bgArt{position:fixed; left:0; right:0; bottom:0; height:40vh; min-height:240px; z-index:0; pointer-events:none; overflow:hidden;}
-  #bgArt svg{width:100%; height:100%; display:block;}
+  #bgArt{position:fixed; left:0; right:0; bottom:0; height:40vh; min-height:240px; z-index:0; pointer-events:none;}
+  #bgArt svg{width:100%; height:100%; display:block; overflow:visible;}
   .peak-far{fill:var(--indigo); opacity:0.12;}
   .peak-mid{fill:var(--indigo); opacity:0.20;}
   .peak-near{fill:var(--indigo-deep); opacity:0.30;}
@@ -1068,6 +1068,42 @@
   .ask .sm-opt{margin-top:10px;}
   .ask .btn{padding:10px 20px; border-radius:8px;} .ask .btn:not(.ember){background:transparent; color:var(--ink); border:1px solid var(--line);}
   #teacherLink{margin-bottom:16px;} #teacherLink .btn{padding:7px 16px; font-size:0.86rem; text-decoration:none; margin-top:8px;}
+
+  /* ---------- 時代色調：每個時代一套配色、底紋與遠景，首頁與終卷用原色 ---------- */
+  :root{--era:var(--vermillion); --era-deep:var(--vermillion-deep); --era-tint:rgba(166,52,43,0.08); --on-era:#fff;}
+  :root[data-era="m1"]{--paper:#EDE3CF; --paper-deep:#DCCDAE; --parchment:#F8F1E1; --surface-solid:#F8F1E1; --surface:rgba(248,241,225,.95); --line:#C4AF88; --indigo:#6A4A24; --indigo-deep:#46300F; --indigo-tint:rgba(106,74,36,.09); --era:#4A3526; --era-deep:#2E1F14; --era-tint:rgba(74,53,38,.09); --on-era:#fff;}
+  :root[data-era="m2"]{--paper:#F7EACF; --paper-deep:#EBD5A6; --parchment:#FDF6E5; --surface-solid:#FDF6E5; --surface:rgba(253,246,229,.95); --line:#DBBB7E; --indigo:#8A5210; --indigo-deep:#613705; --indigo-tint:rgba(138,82,16,.09); --era:#A85600; --era-deep:#7C3E00; --era-tint:rgba(168,86,0,.09); --on-era:#fff;}
+  :root[data-era="m3"]{--paper:#E3ECE4; --paper-deep:#CCDCD0; --parchment:#F4F8F3; --surface-solid:#F4F8F3; --surface:rgba(244,248,243,.95); --line:#A6BFAD; --indigo:#2C625C; --indigo-deep:#1A4340; --indigo-tint:rgba(44,98,92,.09); --era:#2C6A62; --era-deep:#1A4843; --era-tint:rgba(44,106,98,.09); --on-era:#fff;}
+  :root[data-era="m4"]{--paper:#E2E8F1; --paper-deep:#C9D4E4; --parchment:#F4F7FC; --surface-solid:#F4F7FC; --surface:rgba(244,247,252,.95); --line:#A4B4CC; --indigo:#27477F; --indigo-deep:#162E59; --indigo-tint:rgba(39,71,127,.09); --era:#274C8C; --era-deep:#173264; --era-tint:rgba(39,76,140,.09); --on-era:#fff;}
+  :root[data-era="m5"]{--paper:#FDEDE2; --paper-deep:#F6D7C1; --parchment:#FFF8F2; --surface-solid:#FFF8F2; --surface:rgba(255,248,242,.95); --line:#E3BA9E; --indigo:#0C6472; --indigo-deep:#07454F; --indigo-tint:rgba(12,100,114,.09); --era:#BF3B2A; --era-deep:#8E2517; --era-tint:rgba(191,59,42,.09); --on-era:#fff;}
+  @media (prefers-color-scheme: dark){
+    :root[data-era="m1"]:not([data-theme="light"]){--paper:#1A1612; --paper-deep:#120F0C; --parchment:#27211A; --surface-solid:#27211A; --surface:rgba(39,33,26,.95); --line:#53452F; --indigo:#D6AE72; --indigo-deep:#C79C5C; --indigo-tint:rgba(214,174,114,.14); --era:#D0A162; --era-deep:#E2BC84; --era-tint:rgba(208,161,98,.16); --on-era:#1A1612;}
+    :root[data-era="m2"]:not([data-theme="light"]){--paper:#1E170D; --paper-deep:#150F07; --parchment:#2B2115; --surface-solid:#2B2115; --surface:rgba(43,33,21,.95); --line:#5C4727; --indigo:#EBBB66; --indigo-deep:#D6A24A; --indigo-tint:rgba(235,187,102,.14); --era:#E8A345; --era-deep:#F3BC70; --era-tint:rgba(232,163,69,.16); --on-era:#1E170D;}
+    :root[data-era="m3"]:not([data-theme="light"]){--paper:#101A18; --paper-deep:#0A1210; --parchment:#1A2825; --surface-solid:#1A2825; --surface:rgba(26,40,37,.95); --line:#375249; --indigo:#8CCABB; --indigo-deep:#6DB3A3; --indigo-tint:rgba(140,202,187,.14); --era:#7FC4B3; --era-deep:#A3D8CB; --era-tint:rgba(127,196,179,.16); --on-era:#101A18;}
+    :root[data-era="m4"]:not([data-theme="light"]){--paper:#0F1626; --paper-deep:#090E1A; --parchment:#1A2439; --surface-solid:#1A2439; --surface:rgba(26,36,57,.95); --line:#374A70; --indigo:#97B8EF; --indigo-deep:#7A9FDF; --indigo-tint:rgba(151,184,239,.14); --era:#8CAFEE; --era-deep:#B0C9F6; --era-tint:rgba(140,175,238,.16); --on-era:#0F1626;}
+    :root[data-era="m5"]:not([data-theme="light"]){--paper:#201613; --paper-deep:#160E0C; --parchment:#2E211C; --surface-solid:#2E211C; --surface:rgba(46,33,28,.95); --line:#5F4439; --indigo:#74CAD3; --indigo-deep:#55B0BA; --indigo-tint:rgba(116,202,211,.14); --era:#F28C76; --era-deep:#F8AE9D; --era-tint:rgba(242,140,118,.16); --on-era:#201613;}
+  }
+  :root[data-era="m1"][data-theme="dark"]{--paper:#1A1612; --paper-deep:#120F0C; --parchment:#27211A; --surface-solid:#27211A; --surface:rgba(39,33,26,.95); --line:#53452F; --indigo:#D6AE72; --indigo-deep:#C79C5C; --indigo-tint:rgba(214,174,114,.14); --era:#D0A162; --era-deep:#E2BC84; --era-tint:rgba(208,161,98,.16); --on-era:#1A1612;}
+  :root[data-era="m2"][data-theme="dark"]{--paper:#1E170D; --paper-deep:#150F07; --parchment:#2B2115; --surface-solid:#2B2115; --surface:rgba(43,33,21,.95); --line:#5C4727; --indigo:#EBBB66; --indigo-deep:#D6A24A; --indigo-tint:rgba(235,187,102,.14); --era:#E8A345; --era-deep:#F3BC70; --era-tint:rgba(232,163,69,.16); --on-era:#1E170D;}
+  :root[data-era="m3"][data-theme="dark"]{--paper:#101A18; --paper-deep:#0A1210; --parchment:#1A2825; --surface-solid:#1A2825; --surface:rgba(26,40,37,.95); --line:#375249; --indigo:#8CCABB; --indigo-deep:#6DB3A3; --indigo-tint:rgba(140,202,187,.14); --era:#7FC4B3; --era-deep:#A3D8CB; --era-tint:rgba(127,196,179,.16); --on-era:#101A18;}
+  :root[data-era="m4"][data-theme="dark"]{--paper:#0F1626; --paper-deep:#090E1A; --parchment:#1A2439; --surface-solid:#1A2439; --surface:rgba(26,36,57,.95); --line:#374A70; --indigo:#97B8EF; --indigo-deep:#7A9FDF; --indigo-tint:rgba(151,184,239,.14); --era:#8CAFEE; --era-deep:#B0C9F6; --era-tint:rgba(140,175,238,.16); --on-era:#0F1626;}
+  :root[data-era="m5"][data-theme="dark"]{--paper:#201613; --paper-deep:#160E0C; --parchment:#2E211C; --surface-solid:#2E211C; --surface:rgba(46,33,28,.95); --line:#5F4439; --indigo:#74CAD3; --indigo-deep:#55B0BA; --indigo-tint:rgba(116,202,211,.14); --era:#F28C76; --era-deep:#F8AE9D; --era-tint:rgba(242,140,118,.16); --on-era:#201613;}
+  :root[data-era="m1"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='none' stroke='%238A6A3A' stroke-opacity='.16' stroke-width='1.4'%3E%3Cpath d='M4 44V4h40v32H14V14h20v12H24'/%3E%3C/g%3E%3C/svg%3E");} /* 秦：回紋 */
+  :root[data-era="m2"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23C07A1E' stroke-opacity='.16' stroke-width='1.4'%3E%3Ccircle cx='28' cy='28' r='13'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3Ccircle cx='0' cy='0' r='7'/%3E%3Ccircle cx='56' cy='0' r='7'/%3E%3Ccircle cx='0' cy='56' r='7'/%3E%3Ccircle cx='56' cy='56' r='7'/%3E%3C/g%3E%3C/svg%3E");} /* 唐：聯珠紋 */
+  :root[data-era="m3"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='none' stroke='%234F8E82' stroke-opacity='.16' stroke-width='1.4'%3E%3Cpath d='M0 20 26 34 20 62 0 72M26 34 54 22 60 0M54 22 90 30M20 62 48 74 44 90M48 74 72 58 54 22M72 58 90 72M0 72 0 90'/%3E%3C/g%3E%3C/svg%3E");} /* 宋：冰裂紋 */
+  :root[data-era="m4"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cg fill='none' stroke='%234C72B4' stroke-opacity='.16' stroke-width='1.4'%3E%3Cpath d='M0 24a24 24 0 0 1 48 0M8 24a16 16 0 0 1 32 0M16 24a8 8 0 0 1 16 0M-24 12a24 24 0 0 1 24 12M48 24a24 24 0 0 1 24-12'/%3E%3C/g%3E%3C/svg%3E");} /* 清：海水紋 */
+  :root[data-era="m5"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%23D0705A' stroke-opacity='.16' stroke-width='1.4'%3E%3Cpath d='M8 64V26h16v38M24 64V12h18v52M42 64V34h14v30M29 20h8M29 28h8M29 36h8M13 34h6M13 42h6M47 42h4M47 50h4'/%3E%3C/g%3E%3C/svg%3E");} /* 改革開放：樓宇 */
+  [data-era] .btn.ember{background:var(--era);} [data-era] .btn.ember:hover{background:var(--era-deep);}
+  .sm-seal, .ep-seal{border-color:var(--era); color:var(--era-deep);}
+  .dot.current, .pip.now, .lc-age, .pxc-me, .lot-row.won, .sm-opt.selected .so-letter{background:var(--era); border-color:var(--era); color:var(--on-era);}
+  .lot-row.won .lot-pct{color:var(--on-era);} .lot-row.won .lot-bar span{background:var(--on-era);}
+  .sm-opt.selected{border-color:var(--era); background:var(--era-tint);}
+  .sm-quote, .st-sec li{border-left-color:var(--era);} .st-sec li b, .lh-age, .pol-tag, .ep-welfare{color:var(--era-deep);}
+  .sd-ico{background:var(--era-tint); color:var(--era-deep);}
+  .lh-choice, .lh-log li.lg-policy, .pol-list span, .px-card.me{border-color:var(--era);} .pol-list span{color:var(--era-deep);}
+  .hist{border-left:4px solid var(--era);}
+  #bgArt path{transition:fill .4s ease;}
+  #chapterTransition[data-to="m1"]{background:#1D1510;} #chapterTransition[data-to="m2"]{background:#2B1A07;} #chapterTransition[data-to="m3"]{background:#0C231F;} #chapterTransition[data-to="m4"]{background:#0D1A36;} #chapterTransition[data-to="m5"]{background:#3A1610;}
 </style>
 </head>
 <body>
@@ -1083,8 +1119,8 @@
     <circle cx="1180" cy="90" r="95" fill="url(#moonGlow)"/>
     <circle cx="1180" cy="90" r="32" class="moon-disc" opacity="0.8"/>
     <path d="M0,340 Q120,255 260,300 T520,285 T780,310 T1040,275 T1300,300 T1440,285 L1440,500 L0,500 Z" class="peak-far"/>
-    <path d="M0,385 Q180,300 380,340 T740,325 T1100,350 T1440,325 L1440,500 L0,500 Z" class="peak-mid"/>
-    <path d="M0,432 Q220,358 460,400 T900,388 T1440,400 L1440,500 L0,500 Z" class="peak-near"/>
+    <path d="M0,385 Q180,300 380,340 T740,325 T1100,350 T1440,325 L1440,500 L0,500 Z" class="peak-mid" id="bgMid"/>
+    <path d="M0,432 Q220,358 460,400 T900,388 T1440,400 L1440,500 L0,500 Z" class="peak-near" id="bgNear"/>
   </svg>
 </div>
 
@@ -2225,7 +2261,7 @@ function resultHtml(mid){
 function evidenceResult(mid, ridx, rkey, opt){
   const ev = state.ev[rkey];
   if(!ev) return '';
-  const text = `「${evidenceData[mid][ridx][ev]}」`;
+  const raw = evidenceData[mid][ridx][ev], text = raw.startsWith('「') ? raw : `「${raw}」`;
   if(ev === opt.key) return `<div class="ev-r ok">🔎 你的依據${text}支持這個方案，有理有據。德望 +5</div>`;
   const other = missionData.find(x=>x.id===mid).rounds[ridx].options.find(o=>o.key===ev);
   return `<div class="ev-r">🔎 你的依據${text}其實較支持「${other.label}」。</div>`;
@@ -2397,6 +2433,7 @@ function goTo(n){
   const runner = mid => `<svg viewBox="-2 ${PXF-16} 12 20" shape-rendering="crispEdges"><g class="px-bob">${pxPerson(0, pxPersonPal(77, mid, 'm'), 'adult')}</g></svg>`;
   run.innerHTML = runner(prev ? prev.id : 'm5');
   el.classList.toggle('back', y1 < y0);
+  el.dataset.to = mission.id;
   el.classList.add('show');
   sfx('travel');
   const t0 = performance.now(), dur = 1500;
@@ -2419,6 +2456,29 @@ function goTo(n){
   requestAnimationFrame(step);
   setTimeout(finish, dur + 450);
 }
+/* 時代色調與遠景：秦城牆、唐帆影、宋屋脊、清太平山與海浪、改革開放樓宇塔吊 */
+const eraScenery = (()=>{
+  const MID = 'M0,385 Q180,300 380,340 T740,325 T1100,350 T1440,325', NEAR = 'M0,432 Q220,358 460,400 T900,388 T1440,400', END = ' L1440,500 L0,500 Z';
+  const run = (from, step, f)=>{ let d = ''; for(let x=0, i=0; x<1440; x+=step, i++) d += f(x, i); return `M0,${from}${d}`; };
+  const waves = y=>run(y, 60, x=>` Q${x+15},${y-22} ${x+30},${y} T${x+60},${y}`);
+  const sail = (x, y, k)=>` M${x},${y} l${-52*k},0 l${10*k},${16*k} l${84*k},0 l${12*k},${-16*k} Z M${x-4*k},${y-4*k} l0,${-92*k} q${46*k},${40*k} ${40*k},${88*k} Z M${x-10*k},${y-4*k} l0,${-66*k} q${-30*k},${30*k} ${-26*k},${62*k} Z`;
+  const heights = [96,150,70,190,120,84,168,104,210,132];
+  return {
+    '':[MID+END, NEAR+END],
+    m1:[MID+END, run(420, 48, x=>` L${x},408 L${x+24},408 L${x+24},424 L${x+48},424`)+END + [240,760,1240].map(x=>` M${x},424 l0,-62 l-12,0 l0,-12 l104,0 l0,12 l-12,0 l0,62 Z`).join('')],
+    m2:[waves(404)+END + sail(300,400,1.1) + sail(1120,400,1.4), waves(438)+END + sail(720,436,.8)],
+    m3:[MID+END, run(500, 180, (x, i)=>{ const y = 420 - (i % 3)*16; return ` L${x+16},500 L${x+16},${y+22} L${x},${y+22} Q${x+34},${y+14} ${x+50},${y-14} L${x+130},${y-14} Q${x+146},${y+14} ${x+180},${y+22} L${x+164},${y+22} L${x+164},500`; })+' L1440,500 Z'],
+    m4:['M0,410 Q170,392 300,330 Q390,250 470,262 Q560,270 660,340 T940,352 T1200,318 T1440,372'+END, waves(436)+END + sail(1000,434,1)],
+    m5:[run(500, 96, (x, i)=>{ const y = 480 - heights[(i*3+2) % 10]; return ` L${x+8},500 L${x+8},${y} L${x+80},${y} L${x+80},500`; })+' L1440,500 Z M1010,500 l0,-250 l-90,0 l0,-8 l90,0 l0,-22 l8,0 l0,22 l150,0 l0,8 l-24,0 l0,40 l-3,0 l0,-40 l-123,0 l0,250 Z',
+        run(500, 72, (x, i)=>{ const y = 500 - heights[i % 10]*.62; return ` L${x},${y} L${x+58},${y} L${x+58},500`; })+' L1440,500 Z']
+  };
+})();
+function setEra(id){
+  if(id) document.documentElement.dataset.era = id; else delete document.documentElement.dataset.era;
+  const [mid, near] = eraScenery[id || ''];
+  document.getElementById('bgMid').setAttribute('d', mid);
+  document.getElementById('bgNear').setAttribute('d', near);
+}
 function reallyGoTo(n){
   lifePauseAll();
   document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
@@ -2429,6 +2489,7 @@ function reallyGoTo(n){
   const dot = document.querySelector(`.dot[data-d="${n}"]`);
   if(dot){ dot.classList.add('current'); dot.classList.add('unlocked'); }
   document.body.classList.toggle('on-hero', n === 0);
+  setEra(missionData[n-1] ? missionData[n-1].id : '');
   document.getElementById('dashboard').classList.toggle('show', n >= 1);
   document.getElementById('codexPanel').classList.remove('show');
   if(n === totalStops) renderFinal();

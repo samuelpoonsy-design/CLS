@@ -50,13 +50,30 @@
   .best{color:var(--jade); font-size:.78rem;}
   details{border-top:1px solid var(--line); padding:10px 0;} details:first-child{border-top:0;} summary{cursor:pointer; font-weight:700;} .q{margin:14px 0;}
   dialog{border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink); width:min(480px,calc(100vw - 28px)); padding:22px;} dialog::backdrop{background:rgba(0,0,0,.5);}
-  @media (max-width:760px){.tiles{grid-template-columns:1fr 1fr;} .top{grid-template-columns:1fr;} .bar{grid-template-columns:1fr 6.5em;} .bar span.t{grid-row:2; grid-column:1/3;} .bar em{grid-column:2; grid-row:1;}}
+  /* 投影模式：大字、淺色，不顯示任何學號 */
+  #show{position:fixed; inset:0; z-index:10; display:flex; flex-direction:column; gap:2.2vh; padding:3vh 4vw 2vh; background-color:var(--paper); color:#20242B; font-size:clamp(17px,min(2vw,3.3vh),46px); line-height:1.5; overflow:auto; outline:none;}
+  #show[hidden]{display:none;}
+  .sh-top{display:flex; align-items:center; gap:1em;} .sh-top b{font-size:1.3em; color:var(--era-deep); line-height:1.25;} .sh-top small{display:block; font-size:.72em; color:#525A63;}
+  .sh-seal{flex:none; width:2.1em; height:2.1em; display:flex; align-items:center; justify-content:center; background:var(--era); color:#fff; font-weight:700; border-radius:.2em;}
+  .sh-steps{margin-left:auto; display:flex; gap:.5em; font-size:.66em; white-space:nowrap;} .sh-steps span{padding:.15em .9em; border-radius:2em; border:1.5px solid var(--line); background:var(--parchment);} .sh-steps .on{background:var(--era); border-color:var(--era); color:#fff; font-weight:700;}
+  .sh-main{margin:auto 0; display:grid; gap:2vh;} .sh-main p{margin:0;}
+  .sh-opt{position:relative; display:grid; grid-template-columns:1.9em 1fr auto; gap:0 .8em; align-items:center; padding:.6em .9em; background:var(--parchment); border:2px solid var(--line); border-radius:.45em; overflow:hidden;}
+  .sh-opt i{position:absolute; left:0; bottom:0; height:.42em; background:var(--era);}
+  .sh-opt u{text-decoration:none; width:1.9em; height:1.9em; border:2px solid var(--era); border-radius:50%; color:var(--era-deep); display:flex; align-items:center; justify-content:center; font-weight:700;}
+  .sh-opt b{font-size:1.1em; line-height:1.3;} .sh-opt small{display:block; font-size:.8em; color:#525A63;} .sh-opt em{font-style:normal; font-weight:700; font-size:1.5em; font-variant-numeric:tabular-nums; text-align:right; line-height:1.1;} .sh-opt em small{font-weight:400; font-size:.45em;}
+  .sh-opt.best{border-color:#2A4A3D;} .sh-tag{display:inline-block; margin-left:.6em; padding:0 .7em; border-radius:1em; background:#2A4A3D; color:#fff; font-size:.68em; vertical-align:.12em;}
+  .sh-hist{padding:.8em 1em; background:var(--parchment); border-left:.35em solid var(--era); border-radius:.3em;} .sh-hist cite{display:block; margin-top:.4em; font-style:normal; font-size:.66em; color:#525A63;}
+  .sh-ask{font-weight:700; color:var(--era-deep);}
+  .sh-nav{display:flex; gap:10px; align-items:center; flex-wrap:wrap; font-size:16px;} .sh-nav button,.sh-nav select{width:auto; margin:0; padding:9px 16px; background:var(--parchment); border:1.5px solid var(--line); border-radius:8px; color:#20242B;} .sh-nav .go{background:var(--era); border-color:var(--era); color:#fff; font-weight:700;} .sh-nav select{max-width:16em;} .sh-nav [data-act=showEnd]{margin-left:auto;}
+  @media (max-width:760px){.sh-steps{display:none;}
+    .tiles{grid-template-columns:1fr 1fr;} .top{grid-template-columns:1fr;} .bar{grid-template-columns:1fr 6.5em;} .bar span.t{grid-row:2; grid-column:1/3;} .bar em{grid-column:2; grid-row:1;}}
 </style>
 </head>
 <body>
 <header><h1>時空掌舵<em>人</em> · 老師頁面</h1><button class="text" data-act="game">返回遊戲</button><button class="text in" data-act="password" hidden>更改密碼</button><button class="text in" data-act="logout" hidden>登出</button></header>
 <main id="app"><p class="hint">載入中……</p></main>
 <dialog id="box"></dialog>
+<div id="show" role="dialog" aria-modal="true" aria-label="投影討論" tabindex="-1" hidden></div>
 <script src="/quiz-data.js"></script>
 <script src="/teacher.js"></script>
 </body>

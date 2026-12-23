@@ -66,7 +66,7 @@ async function start() {
   });
   app.querySelector('input').focus();
 }
-function stop() { clearInterval(timer); timer = 0; data = null; }
+function stop() { clearInterval(timer); timer = 0; data = null; endShow(); }
 
 async function loadClasses(pick) {
   classes = (await api('classes')).classes;
@@ -84,6 +84,7 @@ async function refresh() {
   data = d; current = d.cls;
   render();
   app.querySelectorAll('details').forEach(x => { if (open.has(x.dataset.k)) x.open = true; });
+  if (show && document.activeElement?.tagName !== 'SELECT') renderShow();   /* 正在選題時不打斷 */
 }
 
 /* 每個學號一行，未加入的亦列出 */
@@ -112,7 +113,7 @@ function render() {
   const c = current;
   let html = tabs + `<div class="card top"><div><div class="hint">課堂代碼</div><div class="code">${esc(c.code)}</div></div>
     <div><b>${esc(c.name)}</b> · 功課：${GOALS[c.goal - 1]}<br>${c.due ? `截止：${day(c.due)}` : '沒有截止日期'}<div class="hint">全班資料會在 ${day(c.ends)} 後自動刪除</div></div>
-    <div class="row"><button class="main" data-act="link">複製學生連結</button><button data-act="edit">設定</button><button data-act="csv" ${data ? '' : 'disabled'}>匯出成績</button></div></div>`;
+    <div class="row"><button class="main" data-act="link">複製學生連結</button><button data-act="show" ${data ? '' : 'disabled'}>投影討論</button><button data-act="edit">設定</button><button data-act="csv" ${data ? '' : 'disabled'}>匯出成績</button></div></div>`;
   if (!data) { app.innerHTML = html + '<p class="hint">載入中……</p>'; return; }
   const all = rows(), count = k => all.filter(x => x.status === k).length;
   html += `<div class="tiles">${['none', 'doing', 'late', 'done'].map(k => `<button class="tile t-${k}" data-act="filter" data-k="${k}" aria-pressed="${filter === k}"><b>${count(k)}</b>${STATUS[k]}</button>`).join('')}</div>`;
@@ -127,18 +128,22 @@ function render() {
   app.innerHTML = html + learning(all.filter(x => x.r).map(x => x.r));
 }
 
+/* 每個抉擇的選擇分佈；split 越大，分歧越大 */
+function tally(rs) {
+  return QUIZ.eras.flatMap((e, ei) => e.rounds.map((r, i) => {
+    const picks = rs.map(x => x.ch[ei][i]).filter(x => x !== '-'), counts = r.options.map(o => picks.filter(x => x === o.key).length);
+    return { ei, i, r, n: picks.length, counts, split: picks.length > 1 ? 1 - Math.max(...counts) / picks.length : 0 };
+  }));
+}
+const topSplit = list => list.filter(x => x.split > 0).sort((a, b) => b.split - a.split).slice(0, 3);
 const bar = (label, p, text) => `<div class="bar"><span>${label}</span><span class="t"><i style="width:${p}%"></i></span><em>${text}</em></div>`;
 function learning(rs) {
   if (!rs.length) return '';
   const both = rs.filter(r => r.p.length === 5 && r.t.length === 5), mean = k => (both.reduce((a, r) => a + ones(r[k]), 0) / both.length).toFixed(1);
   const right = (k, i) => pct(both.filter(r => r[k][i] === '1').length, both.length);
   const wrong = QUIZ.eras.flatMap((e, ei) => e.review.map((q, i) => { const a = rs.map(r => r.r[ei][i]).filter(Boolean); return { q, era: e.era, p: pct(a.filter(x => x === '0').length, a.length) }; })).filter(x => x.p).sort((a, b) => b.p - a.p).slice(0, 3);
-  const rounds = QUIZ.eras.flatMap((e, ei) => e.rounds.map((r, i) => {
-    const picks = rs.map(x => x.ch[ei][i]).filter(x => x !== '-'), counts = r.options.map(o => picks.filter(x => x === o.key).length);
-    return { ei, i, r, n: picks.length, counts, split: picks.length > 1 ? 1 - Math.max(...counts) / picks.length : 0 };
-  }));
-  const talk = rounds.filter(x => x.split > 0).sort((a, b) => b.split - a.split).slice(0, 3);
-  const one = x => `<div class="q"><b>${esc(x.r.label)}</b>${x.r.dilemma ? '（兩難題）' : ''}${x.r.options.map((o, k) => bar(`${esc(o.label)}${o.key === x.r.best ? ' <span class="best">上策</span>' : ''}`, pct(x.counts[k], x.n), `${x.counts[k]} 人 ${pct(x.counts[k], x.n)}%`)).join('')}</div>`;
+  const rounds = tally(rs), talk = topSplit(rounds);
+  const one = x => `<div class="q"><b>${esc(x.r.label)}</b>${x.r.dilemma ? '（兩難題）' : ''} <button class="text" data-act="show" data-n="${x.ei * 5 + x.i}">投影</button>${x.r.options.map((o, k) => bar(`${esc(o.label)}${o.key === x.r.best ? ' <span class="best">上策</span>' : ''}`, pct(x.counts[k], x.n), `${x.counts[k]} 人 ${pct(x.counts[k], x.n)}%`)).join('')}</div>`;
   return `<h2>學習分析</h2><div class="card">
     <h3>${both.length ? `前測平均 ${mean('p')} → 後測平均 ${mean('t')}（滿分 5，${both.length} 人完成）` : '前後測：未有學生完成終卷'}</h3>
     ${both.length ? QUIZ.test.map((q, i) => bar(esc(q), right('t', i), `${right('p', i)}% → ${right('t', i)}%`)).join('') : ''}
@@ -146,6 +151,64 @@ function learning(rs) {
     ${talk.length ? `<h3 style="margin-top:22px">分歧最大，值得課堂討論</h3>${talk.map(one).join('')}` : ''}</div>
     <h2>全部抉擇的選擇分佈</h2><div class="card">${QUIZ.eras.map((e, ei) => `<details data-k="e${ei}"><summary>${e.juan} · ${esc(e.title)}</summary>${rounds.filter(x => x.ei === ei).map(one).join('')}</details>`).join('')}</div>`;
 }
+
+/* ---------- 投影模式：題目 → 全班選擇 → 真實歷史 ---------- */
+const stage = document.getElementById('show'), behind = [document.querySelector('header'), app];
+const STEPS = ['題目', '全班選擇', '真實歷史'];
+const ASK = ['你會選哪一個方案？憑甚麼？', '選了不同方案的同學，各自看重甚麼？', '真實歷史與你們的選擇有甚麼異同？為甚麼？'];
+let show = null;
+/* 方案次序固定打亂，免得上策總在同一位置 */
+const mixed = (r, n) => [0, 1, 2].map(i => (i + (n * 5 >> 2)) % 3).map(k => ({ o: r.options[k], k }));
+function renderShow() {
+  const list = tally(rows().filter(x => x.r).map(x => x.r)), star = topSplit(list), x = list[show.n], e = QUIZ.eras[x.ei], { step } = show;
+  const focus = stage.contains(document.activeElement) ? document.activeElement.dataset.act : '';
+  const opts = mixed(x.r, show.n).map(({ o, k }, i) => {
+    const best = step === 2 && o.key === x.r.best, p = pct(x.counts[k], x.n);
+    return `<div class="sh-opt${best ? ' best' : ''}"><u>${'甲乙丙'[i]}</u><div><b>${esc(o.label)}</b>${best ? '<span class="sh-tag">上策</span>' : ''}${step === 2 ? '' : `<small>${esc(o.summary)}</small>`}</div>${step && x.n ? `<em>${p}%<small>${x.counts[k]} 人</small></em><i style="width:${p}%"></i>` : ''}</div>`;
+  }).join('');
+  stage.style.cssText = e.css;
+  stage.innerHTML = `<div class="sh-top"><span class="sh-seal">${e.era}</span><div><small>${e.juan} · ${esc(e.title)} · 抉擇 ${x.i + 1}${x.r.dilemma ? ' · 兩難題' : ''}</small><b>${esc(x.r.label)}</b></div><div class="sh-steps">${STEPS.map((s, i) => `<span class="${i === step ? 'on' : ''}">${s}</span>`).join('')}</div></div>
+    <div class="sh-main">${step === 2 ? '' : `<p>${esc(x.r.situation)}</p>`}${opts}${step === 1 && !x.n ? '<p>這班未有學生答這一題，可以請同學舉手表決。</p>' : ''}
+    ${step === 2 ? `${x.r.dilemma ? '<p>兩難題沒有唯一上策，要看當時哪一方面最弱。</p>' : ''}<div class="sh-hist">${esc(x.r.hist[0])}<cite>${esc(x.r.hist[1])}</cite></div>` : ''}<p class="sh-ask">💬 ${ASK[step]}</p></div>
+    <div class="sh-nav"><button data-act="showBack" ${show.n || step ? '' : 'disabled'}>← 上一步</button><button class="go" data-act="showNext" ${show.n === list.length - 1 && step === 2 ? 'disabled' : ''}>${step < 2 ? `顯示${STEPS[step + 1]}` : '下一題'} →</button>
+    <select aria-label="選擇題目">${QUIZ.eras.map((g, gi) => `<optgroup label="${g.juan} · ${esc(g.title)}">${list.filter(y => y.ei === gi).map(y => `<option value="${gi * 5 + y.i}" ${gi * 5 + y.i === show.n ? 'selected' : ''}>${star.includes(y) ? '★ ' : ''}${esc(y.r.label)}</option>`).join('')}</optgroup>`).join('')}</select>
+    ${star.length ? '<span>★ 全班分歧最大</span>' : ''}<button data-act="showEnd">結束投影</button></div>`;
+  if (focus) stage.querySelector(`[data-act=${focus}]:not(:disabled)`)?.focus();
+}
+function startShow(n) {
+  const best = topSplit(tally(rows().filter(x => x.r).map(x => x.r)))[0];
+  show = { n: n ?? (best ? best.ei * 5 + best.i : 0), step: 0 };
+  stage.hidden = false;
+  behind.forEach(x => { x.inert = true; });
+  document.body.style.overflow = 'hidden';
+  renderShow();
+  stage.focus();
+  stage.requestFullscreen?.().catch(() => {});   /* 不支援全螢幕的裝置照樣可用 */
+}
+function endShow() {
+  if (!show) return;
+  show = null;
+  stage.hidden = true; stage.innerHTML = '';
+  behind.forEach(x => { x.inert = false; });
+  document.body.style.overflow = '';
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  app.querySelector('[data-act=show]')?.focus();
+}
+function moveShow(d) {
+  const at = show.n * 3 + show.step + d;
+  if (at < 0 || at >= QUIZ.eras.length * 15) return;
+  show = { n: Math.floor(at / 3), step: at % 3 };
+  renderShow();
+  stage.scrollTop = 0;
+}
+stage.addEventListener('change', e => { show = { n: +e.target.value, step: 0 }; renderShow(); });
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) endShow(); });
+document.addEventListener('keydown', e => {
+  if (!show || e.target.tagName === 'SELECT') return;
+  if (e.key === 'Escape') endShow();
+  else if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); moveShow(1); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); moveShow(-1); }
+});
 
 function classForm(c) {
   const now = Date.now(), y = +isoDay(now).slice(0, 4), aug = `${y}-08-31`, ends = c ? isoDay(c.ends) : isoDay(now) > `${y}-07-15` ? `${y + 1}-08-31` : aug;
@@ -193,6 +256,10 @@ const ACTIONS = {
   pick: async b => { current = classes.find(c => c.code === b.dataset.code); data = null; filter = ''; render(); await refresh(); },
   filter: b => { filter = filter === b.dataset.k ? '' : b.dataset.k; render(); },
   csv: exportCsv,
+  show: b => startShow(b.dataset.n === undefined ? undefined : +b.dataset.n),
+  showNext: () => moveShow(1),
+  showBack: () => moveShow(-1),
+  showEnd: endShow,
   link: async b => {
     const url = `${location.origin}/?c=${current.code}`;
     try { await navigator.clipboard.writeText(url); b.textContent = '✔ 已複製'; setTimeout(() => { b.textContent = '複製學生連結'; }, 1800); } catch { prompt('請複製以下連結：', url); }
