@@ -2649,7 +2649,7 @@ window.addEventListener('pagehide', saveGame);
    沒有加入課堂，或網站沒有課堂後端，下面的程式都不會上傳任何資料。 */
 const CLASS_KEY = 'tsClass';
 const randomId = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), b=>b.toString(16).padStart(2,'0')).join('');
-let cloud = null, cloudReady = false, cloudState = '', cloudTimer = 0, cloudSending = false, cloudLast = '', cloudSentAt = 0, cloudLoading = false, cloudResuming = false;
+let cloud = null, cloudReady = false, cloudState = '', cloudTimer = 0, cloudSending = false, cloudLast = '', cloudSentAt = 0, cloudLoading = false, cloudResuming = false, cloudAgain = false;
 try{ cloud = JSON.parse(localStorage.getItem(CLASS_KEY)); }catch(e){}
 const deviceId = (()=>{ try{ let d = localStorage.getItem('tsDevice'); if(!d) localStorage.setItem('tsDevice', d = randomId()); return d; }catch(e){ return randomId(); } })();
 function cloudStore(){ try{ localStorage.setItem(CLASS_KEY, JSON.stringify(cloud)); }catch(e){} }
@@ -2715,7 +2715,8 @@ function cloudQueue(wait){
   cloudTimer = setTimeout(cloudPush, Math.max(0, wait - (Date.now() - cloudSentAt)));
 }
 async function cloudPush(leaving){
-  if(!cloud || !cloud.token || !cloud.dirty || cloudSending || document.getElementById('cloudAsk').open) return;
+  if(!cloud || !cloud.token || !cloud.dirty || document.getElementById('cloudAsk').open) return;
+  if(cloudSending){ cloudAgain = true; return; }   /* 上一次送完後立即補送 */
   const raw = localStorage.getItem(SAVE_KEY);
   if(!raw) return;
   cloudSending = true; cloudSentAt = Date.now(); cloud.dirty = false;
@@ -2735,7 +2736,8 @@ async function cloudPush(leaving){
     else { cloudState = 'offline'; clearTimeout(cloudTimer); cloudTimer = setTimeout(cloudPush, 30000); }
   }finally{
     cloudSending = false;
-    if(cloud){ cloudStore(); renderCloud(); if(cloud.dirty && cloudState === 'ok') cloudQueue(15000); }
+    if(cloud){ cloudStore(); renderCloud(); if(cloud.dirty && cloudState === 'ok') cloudQueue(cloudAgain ? 0 : 15000); }
+    cloudAgain = false;
   }
 }
 /* 登入失效：老師重設了密碼，或課堂已刪除。這部裝置的進度不受影響 */
