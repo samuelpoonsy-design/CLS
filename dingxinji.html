@@ -1019,6 +1019,34 @@
   @keyframes reEdict{0%{transform:translateY(-70px) rotate(-30deg); opacity:0;}30%{transform:none; opacity:1;}80%{opacity:1;}100%{opacity:0;}}
   @keyframes reUp{0%{transform:translateY(16px); opacity:0;}20%{transform:none; opacity:1;}75%{opacity:1;}100%{transform:translateY(-22px); opacity:0;}}
   @keyframes birthStar{0%{transform:translate(-190px,-130px) scale(.6); opacity:0;}25%{opacity:1;}80%{transform:none; opacity:1;}100%{transform:scale(3.4); opacity:0;}}
+
+  /* 史料依據、史實對照、回顧題、前後測、音效按鈕 */
+  .ev{scroll-margin-bottom:84px;}
+  .ev:not(:empty){margin-top:14px; padding-top:12px; border-top:1px dashed var(--line);}
+  .ev-h{font-weight:700; font-size:0.92rem; color:var(--indigo-deep); margin-bottom:8px;}
+  .ev-opts{display:flex; flex-wrap:wrap; gap:8px;}
+  .ev-opt{padding:8px 14px; border:1.5px solid var(--line); border-radius:18px; background:var(--paper); color:var(--ink); font-family:inherit; font-size:0.88rem; line-height:1.5; text-align:left; cursor:pointer;}
+  .ev-opt:hover{border-color:var(--indigo);}
+  .ev-opt.selected{border-color:var(--indigo); background:var(--indigo); color:var(--parchment);}
+  .ev-r{margin:10px 0; font-size:0.9rem; line-height:1.7; color:var(--ink-soft);}
+  .ev-r.ok{color:var(--jade-deep); font-weight:700;}
+  .hist{margin:14px 0; padding:14px 16px; border-radius:8px; background:var(--indigo-tint); line-height:1.8; font-size:0.96rem;}
+  .hist b{display:block; color:var(--indigo-deep);}
+  .hist cite{display:block; margin-top:4px; font-style:normal; font-size:0.78rem; color:var(--ink-soft);}
+  .rv + .rv{margin-top:22px; padding-top:18px; border-top:1px solid var(--line);}
+  .rv{scroll-margin:110px 0 30px;}
+  .sm-q.big{font-size:1.15rem; margin:6px 0 14px;}
+  .sm-card .quiz-opt{font-size:0.95rem; padding:11px 14px; border-radius:8px;}
+  .sm-card .quiz-why{font-size:0.92rem;}
+  .fs-list{margin:8px 0 0; padding-left:1.4em;} .fs-list li{margin:6px 0;} .fs-list b{display:block; color:var(--jade-deep);}
+  #finScore .wi{margin:0 0 10px; padding:0; border:0;}
+  #soundBtn{font-size:0.85rem; line-height:1; border:1px solid var(--line); padding:5px 9px; border-radius:14px; cursor:pointer; background:transparent; color:var(--ink);}
+  #soundBtn[aria-pressed="true"]{border-color:var(--jade); background:var(--indigo-tint);}
+  @media (prefers-reduced-motion: no-preference){
+    .ev-opts .ev-opt{animation:optIn .3s ease-out both;} .ev-opts .ev-opt:nth-child(2){animation-delay:.07s;} .ev-opts .ev-opt:nth-child(3){animation-delay:.14s;}
+    .hist{animation:resultIn .5s .15s ease-out both;}
+  }
+  @media (max-width:640px){ #soundBtn{padding:4px 7px;} .hist{padding:12px 13px;} }
 </style>
 </head>
 <body>
@@ -1041,6 +1069,7 @@
 
 <div id="rail">
   <div class="dot-group" id="dotGroup"></div>
+  <button id="soundBtn" data-sound="short" onclick="toggleSound()">🔇</button>
   <button id="resetLink" onclick="resetGame()" title="重新開始">↺<span class="rl-t"> 重新開始</span></button>
 </div>
 <div id="dashboard">
@@ -1109,6 +1138,7 @@
       <div id="hxCta"></div>
       <div class="hx-links">
         <button class="hx-link" onclick="openTeacher()">👩‍🏫 教師專區</button>
+        <button class="hx-link" data-sound="long" onclick="toggleSound()">🔇 音效：關</button>
       </div>
     </div>
     <div class="hx-right">
@@ -1129,6 +1159,9 @@
   <div class="frame sm">
     <div class="sm-head"><span class="sm-seal">終</span><div><div class="sm-juan">終卷</div><h2>旅程完結</h2></div></div>
     <div class="px-frame" id="finParade"></div>
+    <div class="sm-card hidden" id="finTest"></div>
+    <div id="finBody">
+    <div class="sm-card" id="finScore"></div>
     <div class="fin-title" id="finTitle"></div>
     <div class="st-grid" id="finMeters"></div>
     <div class="sm-label" style="margin-top:24px;">🕯️ 你走過的每一世</div>
@@ -1202,14 +1235,15 @@
       <summary>📚 眾生篇大事年表 · 資料來源與說明</summary>
       <p>眾生篇中的出身比例與壽數屬教學推估；人生事件屬遊戲推演，並非史實。各卷「時代大事」的主要依據如下，標示「約」或「據史家考訂」者，為後世史家的繫年，原始史料未有寫明確切年份。</p>
       <ul>
-        <li><b>各卷代表年份</b>：秦平嶺南設南海郡（前214）、屯門設鎮（約 736，據史家考訂）、設益州交子務（1023）、虎門銷煙（1839）、深圳經濟特區成立（1980）。</li>
+        <li><b>各卷代表年份</b>：秦平嶺南設南海郡（前214）、屯門設鎮（736，見《唐會要》卷七十三）、設益州交子務（1023）、虎門銷煙（1839）、深圳經濟特區成立（1980）。</li>
         <li><b>秦</b>：設三郡（前214）見《史記·秦始皇本紀》；趙佗封關、南越建國、陸賈出使（前196）、呂后禁鐵器、文帝再遣陸賈（前179）、趙佗去世（前137）見《史記·南越列傳》。男子名「黑夫」「驚」「衷」取材自雲夢睡虎地秦簡家書。</li>
-        <li><b>唐</b>：改元開元見《舊唐書·玄宗紀》；市舶使見《新唐書·柳澤傳》（設置地點與年份學界說法不一）；開大庾嶺路（716）見張九齡〈開大庾嶺路記〉；屯門鎮兵見《新唐書·地理志》，736 年設鎮之說據香港史家考訂；鑒真經廣州（750）見《唐大和上東征傳》；安史之亂見《資治通鑑》。</li>
+        <li><b>唐</b>：改元開元見《舊唐書·玄宗紀》；市舶使見《新唐書·柳澤傳》（設置地點與年份學界說法不一）；開大庾嶺路（716）見張九齡〈開大庾嶺路記〉；屯門鎮於開元二十四年（736）正月設置，見《唐會要》卷七十三；鑒真經廣州（750）見《唐大和上東征傳》；安史之亂見《資治通鑑》。</li>
         <li><b>宋</b>：益州交子務（1023）及翌年發行官交子見《宋史·食貨志》、《續資治通鑑長編》；慶曆新政、州縣立學（1044）、熙寧變法見《宋史》。</li>
         <li><b>清</b>：虎門銷煙、《南京條約》、《北京條約》、《展拓香港界址專條》見條約及中國歷史科通行史實；中央書院（1862）、東華醫院（1870 年立例、1872 年落成）、香港華人西醫書院（1887）、鼠疫（1894）可參考香港歷史博物館、東華三院及香港大學校史資料。</li>
         <li><b>改革開放</b>：免費教育（1971、1978）、廉政公署（1974）、蛇口工業區（1979）、深圳經濟特區（1980）、《中英聯合聲明》（1984）、大亞灣核電站動工（1987）及投產（1994）、《基本法》（1990）、深圳證券交易所試業（1990）、僱員再培訓局（1992）、回歸（1997）、CEPA（2003）、北京奧運（2008）均為官方公布日期。</li>
       </ul>
     </details>
+    </div>
     <div class="sm-next"><button class="hx-link" onclick="openTeacher()">👩‍🏫 教師專區</button></div>
   </div>
 </section>
@@ -1222,14 +1256,186 @@ const meterMeta = {
   min:{name:'💰 民生經濟', short:'💰 民生'},
   wen:{name:'🌸 文化凝聚', short:'🌸 文化'}
 };
+/* ---------- 學習元素：史料依據、史實對照、卷末回顧、前後測 ---------- */
+/* 每題三項資料，各自最能支持一個方案（鍵即方案代號） */
+const evidenceData = {
+m1:[
+  {A:'《語書》說要用法度「矯端民心」', B:'越人「各有鄉俗」，難以即時推行', C:'條文繁密，要有人講解才會明白'},
+  {A:'沿途民力已經十分緊張', B:'嶺南糧餉短缺，急需運到', C:'百姓既要耕作，又要服役'},
+  {A:'戍卒久戍思歸，軍心浮動', B:'徵女子南遷，會令骨肉離散', C:'中原疲憊，越人熟悉本地'},
+  {A:'新移民要有田地才能立足', B:'兩族語言習俗不同，易起爭執', C:'《史記》記移民「與越雜處」'},
+  {A:'部族不肯歸附，郡縣不安', B:'秦軍不熟地形，長期相持', C:'部族自有首領與舊俗'}],
+m2:[
+  {A:'「同類自相犯者，各依本俗法」', B:'「異類相犯者，以法律論」', C:'唐律把同族與異族糾紛分開處理'},
+  {A:'屯門扼守珠江口，番舶必經', B:'駐軍糧餉耗費龐大', C:'糧船常受風浪所阻'},
+  {A:'番商聯名請求官府護航', B:'屯門鎮兵力有限，不宜分散', C:'官船不足，番商急需保護'},
+  {A:'番商可以轉往其他港口', B:'海防與驛道都需要經費', C:'貨物有貴有賤，利潤不同'},
+  {A:'有鄉鄰擔心番商落戶', B:'有鄉鄰歡迎，往來已久', C:'番商長住，財產婚姻要有憑據'}],
+m3:[
+  {A:'邊境軍費告急', B:'紙幣一旦濫發便會失去信用', C:'庫中鐵錢只夠兌換約三成'},
+  {A:'申請出海的商人愈來愈多', B:'違禁貨物可能混出海外', C:'公憑列明貨物與目的地'},
+  {A:'海外訂單日增，窯工有工開', B:'山林光禿，下游農田受沖刷', C:'北宋汴京已普遍使用石炭'},
+  {A:'百姓說有人囤糧抬價', B:'米商說路途難行，成本高', C:'官府的常平倉存有糧食'},
+  {A:'朝廷想有穩定的收入', B:'採珠煮鹽是當地人的生計', C:'海產與鹽田收成時好時壞'}],
+m4:[
+  {A:'白銀大量外流', B:'國內吸食者眾多', C:'鴉片由外商船隻運來'},
+  {A:'沿海防務未備，不宜生事', B:'外商要求增開口岸', C:'行商欠債、官吏勒索的投訴日多'},
+  {A:'具結寫明「永不夾帶鴉片」', B:'茶葉與絲綢是正當貿易', C:'朝廷對英國所知甚少'},
+  {A:'官府正與英軍議和', B:'鄉民自發集結，士氣高昂', C:'各鄉缺乏糧械與統一號令'},
+  {A:'戰敗之後，民心不安', B:'舊制度應付不了新局面', C:'英軍船堅炮利，值得學習'}],
+m5:[
+  {A:'百業待興，急需創造就業', B:'特區是首次嘗試，沒有先例', C:'投資者重視清楚的規則'},
+  {A:'訂單不斷，工廠要靈活生產', B:'工人希望盡快改善待遇', C:'工人要保障，廠方要時間適應'},
+  {A:'內地土地人手充足，可以分工', B:'本地工人一時難以轉行', C:'工人需要學習新技能'},
+  {A:'特區用電急增，需要快速決定', B:'沒有電力，工廠便不能開工', C:'深港兩地都需要穩定電力'},
+  {A:'企業急需集資', B:'內地仍未有證券法規', C:'香港有證券市場經驗可以借鑑'}]
+};
+/* 真實歷史：每題一段，附出處 */
+const historyData = {
+m1:[
+  ['秦平定嶺南後，設桂林、象郡、南海三郡，與中原一樣由朝廷派官治理。秦律在當地怎樣推行，留下的記載不多。','《史記·秦始皇本紀》'],
+  ['秦真的開渠運糧：「使監祿鑿渠運糧，深入越」。這條水道就是今日的靈渠。','《史記·平津侯主父列傳》'],
+  ['趙佗請求三萬名未有夫家的女子南下，「以為士卒衣補」，秦始皇准了一萬五千人。','《史記·淮南衡山列傳》'],
+  ['秦把中原人遷到嶺南，「與越雜處十三歲」。兩族確實長期同住。','《史記·南越列傳》'],
+  ['秦軍長期相持，「三年不解甲弛弩」。後來趙佗建立南越國，漢高祖派使者立他為王，「和集百越」。','《淮南子·人間訓》、《史記·南越列傳》']],
+m2:[
+  ['唐律確實把「同類相犯」與「異類相犯」分開處理。宋人亦記載，廣州蕃坊設「蕃長」一人，管理坊內事務。','《唐律疏議》、朱彧《萍洲可談》'],
+  ['開元二十四年（736年）正月，朝廷在廣州寶安縣新置屯門鎮，「領兵二千人，以防海口」。','《唐會要》卷七十三'],
+  ['744年，南海太守劉巨鱗擊破海賊吳令光。方志記載，他所用的正是屯門鎮兵。','《舊唐書·玄宗紀》、《廣東通志》'],
+  ['834年，唐文宗下詔善待番商：除「舶腳」、收市與進奉之外，任其往來貿易，不得加重稅率。','《全唐文·太和八年疾愈德音》'],
+  ['唐代政策前後不同。廣州番漢本來「婚娶相通」，到九世紀三十年代，節度使盧鈞才禁止通婚和番人置田宅。','《舊唐書·盧鈞傳》']],
+m3:[
+  ['1023年，朝廷設益州交子務，其後規定每一界的發行上限約為一百二十五萬貫，期滿換發新券。','《宋史·食貨志》'],
+  ['宋代《編敕》規定，商船出海要由三名「物力戶」作保，官府才發給公憑。','蘇軾奏議引《熙寧編敕》'],
+  ['宋人莊綽記載：「汴都數百萬家，盡仰石炭，無一家燃薪者。」可見汴京已普遍燒煤。','《雞肋編》卷中'],
+  ['宋初趁京城豐收，加價買糧入倉，名為「常平」；到了歉收，便減價賣給百姓。','《宋史·食貨志》'],
+  ['972年，宋太祖廢除官營採珠的「媚川都」，並禁止百姓採珠。史書一般認為，今日大埔吐露港一帶也是採珠地。','《續資治通鑑長編》卷十三']],
+m4:[
+  ['許乃濟主張「仍用舊制納稅，以貨易貨」，黃爵滋主張限一年戒絕。最後道光帝派林則徐到廣東，1839年虎門銷煙。','《清史稿·黃爵滋傳》'],
+  ['《南京條約》（1842年）廢除行商專營，英商可以自由選擇交易對象，十三行時代從此結束。','《南京條約》'],
+  ['有外商願意具結：1839年底停止英國貿易之前，查無鴉片、具結進口的外國商船已有六十二艘。','楊國楨論文，引林則徐奏報'],
+  ['1841年5月底，三元里一帶鄉民包圍英軍。當時官府已與英軍議和，廣州知府余保純出面，民眾才散去。','茅海建《天朝的崩潰》'],
+  ['二十年後，清廷推行洋務運動：1862年設京師同文館，1865年設江南製造總局，造船、譯書、育才。','中國歷史科課程通行史實']],
+m5:[
+  ['1980年8月26日，《廣東省經濟特區條例》獲得批准，深圳經濟特區正式成立。','新華網'],
+  ['1980年，深圳竹園賓館等企業率先試行勞動合同；1983年深圳訂立暫行辦法；1994年全國通過《勞動法》。','深圳新聞網'],
+  ['1992年，香港成立僱員再培訓局，協助工人學習新技能、投身新行業。','香港立法會文件'],
+  ['大亞灣核電站1987年動工，1994年投產，由內地與香港中電合資興建，約七成電力供應香港。','當代中國'],
+  ['1990年12月1日，深圳證券交易所開始試營業；同月19日，上海證券交易所開業。','證券時報']]
+};
+/* 卷末回顧：題目、選項、答案、解釋 */
+const reviewData = {
+m1:[
+  {q:'秦朝開鑿靈渠，主要是為了甚麼？', opts:['把糧餉運到嶺南','把瓷器運往海外','灌溉北方的農田'], ans:0, why:'《史記》說「使監祿鑿渠運糧」。'},
+  {q:'秦平定嶺南後，怎樣管治當地？', opts:['分封諸侯王','設南海、桂林、象郡三郡','交給番長管理'], ans:1, why:'三郡由朝廷派官治理，香港地區屬南海郡番禺縣。'}],
+m2:[
+  {q:'《唐會要》說，朝廷設置屯門鎮是為了甚麼？', opts:['開採珍珠','種植稻米','「以防海口」'], ans:2, why:'屯門扼守珠江口，736年置鎮，領兵二千人。'},
+  {q:'834年唐文宗的詔令，怎樣對待番商？', opts:['任其往來，不得加重稅率','一律禁止入境','稅項全部加倍'], ans:0, why:'詔令要求善待番商，反映唐代開放的態度。'}],
+m3:[
+  {q:'交子要限額發行，並備有準備金，是為了甚麼？', opts:['令紙幣更美觀','維持紙幣的信用','增加軍費'], ans:1, why:'濫發而無法兌換，紙幣便會貶值。'},
+  {q:'「常平倉」怎樣穩定米價？', opts:['禁止米商賣米','規定人人買一樣多','豐收時買入，歉收時平價賣出'], ans:2, why:'一買一賣，令米價不會大起大落。'}],
+m4:[
+  {q:'《南京條約》對廣州十三行有甚麼影響？', opts:['行商專營被廢除','行商專營擴大到五口','行商遷往香港島'], ans:0, why:'條約容許英商自由選擇交易對象，行商專營結束。'},
+  {q:'「師夷長技以制夷」是甚麼意思？', opts:['完全拒絕外國事物','學習西方長處，抵禦外敵','廢除一切舊制度'], ans:1, why:'這是魏源在《海國圖志》提出的主張。'}],
+m5:[
+  {q:'《廣東省經濟特區條例》有甚麼作用？', opts:['規定特區只可以務農','限制港商到內地設廠','為投資者訂明規則，增加信心'], ans:2, why:'1980年通過，土地、稅務與勞工安排都有章可循。'},
+  {q:'大亞灣核電站怎樣體現深港合作？', opts:['兩地合資興建，電力供兩地使用','由香港獨力興建','只供應深圳使用'], ans:0, why:'由內地與香港中電合資，約七成電力供應香港。'}]
+};
+/* 前測與後測用同一組題目，比較玩完之後的進步 */
+const prePost = [
+  {q:'香港地區最早在哪個朝代納入郡縣管治？', opts:['唐代','秦代','宋代'], ans:1},
+  {q:'唐代的屯門為甚麼重要？', opts:['扼守珠江口，是番舶必經之地','盛產石炭','是全國最大的糧倉'], ans:0},
+  {q:'宋代的「交子」是甚麼？', opts:['鐵錢','出海許可證','紙幣'], ans:2},
+  {q:'香港島在哪一條條約中被割讓？', opts:['《北京條約》','《南京條約》','《展拓香港界址專條》'], ans:1},
+  {q:'在「前店後廠」中，香港主要負責甚麼？', opts:['開墾農田','提供廠房與工人','資金、技術、接單與銷售'], ans:2}
+];
 const state = {
   meters:{fa:50,guo:50,min:50,wen:50},
   charName:'',
   merit:0, inventory:[],
   revealed:{}, chosen:{}, stamped:{}, dlgIndex:{}, roundIndex:{}, typing:{}, missionStart:{}, missionMeritStart:{}, domainsFound:{},
-  order:{}, bestCount:{}, quiz:{}, echoDone:{}, 
+  order:{}, bestCount:{}, quiz:{}, echoDone:{}, ev:{}, review:{}, retry:{}, pre:[], post:[],
   lives:{}, lifeSpeed:1, step:{}, lastResult:{}, echoHtml:{}, verdicts:{}, stop:0
 };
+/* ---------- 音效：全部由瀏覽器即時合成，預設靜音 ---------- */
+const SOUND_KEY = 'tsSound';
+let soundOn = false, audio = null, lastSfx = {};
+try{ soundOn = localStorage.getItem(SOUND_KEY) === '1'; }catch(e){}
+function audioCtx(){
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC) return null;
+  if(!audio){
+    audio = new AC();
+    audio.out = audio.createGain();
+    audio.out.gain.value = 0.5;
+    audio.out.connect(audio.destination);
+  }
+  if(audio.state === 'suspended') audio.resume();
+  return audio;
+}
+function note(freq, at, dur, vol, type, to){
+  const t = audio.currentTime + at, o = audio.createOscillator(), g = audio.createGain();
+  o.type = type || 'triangle';
+  o.frequency.setValueAtTime(freq, t);
+  if(to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(audio.out);
+  o.start(t); o.stop(t + dur + 0.02);
+}
+function noise(at, dur, vol, from, to){
+  const t = audio.currentTime + at, len = Math.ceil(audio.sampleRate*dur), buf = audio.createBuffer(1, len, audio.sampleRate), d = buf.getChannelData(0);
+  for(let i=0; i<len; i++) d[i] = Math.random()*2 - 1;
+  const src = audio.createBufferSource(), f = audio.createBiquadFilter(), g = audio.createGain();
+  src.buffer = buf; f.type = 'lowpass';
+  f.frequency.setValueAtTime(from, t);
+  f.frequency.exponentialRampToValueAtTime(to, t + dur);
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  src.connect(f).connect(g).connect(audio.out);
+  src.start(t);
+}
+/* 旋律用五聲音階（宮商角徵羽） */
+const sounds = {
+  tap:()=>note(620, 0, 0.06, 0.12, 'sine'),
+  lot:()=>note(880, 0, 0.04, 0.08, 'square'),
+  stamp:()=>{ note(150, 0, 0.28, 0.9, 'sine', 45); noise(0, 0.16, 0.5, 1400, 160); },
+  good:()=>[523, 659, 784, 1047].forEach((f,i)=>note(f, i*0.09, 0.3, 0.25)),
+  mid:()=>[523, 587].forEach((f,i)=>note(f, i*0.12, 0.25, 0.2)),
+  bad:()=>[330, 262].forEach((f,i)=>note(f, i*0.16, 0.32, 0.22)),
+  travel:()=>{ noise(0, 1.4, 0.16, 300, 3200); [262, 294, 330, 392, 440, 523].forEach((f,i)=>note(f, i*0.2, 0.3, 0.12)); },
+  edict:()=>{ [196, 294, 523].forEach((f,i)=>note(f, 0, 1.5 - i*0.3, 0.3 - i*0.07, 'sine')); note(784, 0.18, 0.5, 0.14); },
+  up:()=>[659, 784].forEach((f,i)=>note(f, i*0.07, 0.16, 0.14)),
+  down:()=>note(294, 0, 0.22, 0.14, 'triangle', 220),
+  birth:()=>[784, 880, 1047, 1319].forEach((f,i)=>note(f, i*0.13, 0.5, 0.16, 'sine')),
+  rest:()=>[440, 392, 330, 262].forEach((f,i)=>note(f, i*0.32, 0.8, 0.18, 'sine')),
+  finale:()=>[523, 587, 659, 784, 880, 1047].forEach((f,i)=>{ note(f, i*0.14, 0.5, 0.2); if(i === 5) note(523, i*0.14, 1, 0.18); })
+};
+function sfx(name){
+  if(!soundOn || document.hidden) return;
+  const now = Date.now();
+  if(now - (lastSfx[name] || 0) < 110) return;
+  lastSfx[name] = now;
+  try{ if(audioCtx()) sounds[name](); }catch(e){}
+}
+function renderSound(){
+  document.querySelectorAll('[data-sound]').forEach(b=>{
+    b.textContent = (soundOn ? '🔊' : '🔇') + (b.dataset.sound === 'long' ? (soundOn ? ' 音效：開' : ' 音效：關') : '');
+    b.setAttribute('aria-pressed', soundOn);
+    b.title = soundOn ? '關閉音效' : '開啟音效';
+    b.setAttribute('aria-label', b.title);
+  });
+}
+function toggleSound(){
+  soundOn = !soundOn;
+  try{ localStorage.setItem(SOUND_KEY, soundOn ? '1' : '0'); }catch(e){}
+  renderSound();
+  if(soundOn) sfx('good');
+}
+document.addEventListener('click', e=>{
+  if(e.target.closest('.sm-opt, .ev-opt, .quiz-opt, .lc-opt, .btn, .hx-link') && !e.target.closest('[data-sound], [id^="stampbtn-"]')) sfx('tap');
+});
 /* 每回合的方案顯示次序隨機打亂：資料中最佳方案固定排在最後，若照原序顯示，學生很快會摸出「揀最後一個就啱」 */
 function optionOrder(rkey, options){
   if(!state.order[rkey]){
@@ -1539,10 +1745,10 @@ function renderDashboard(){
   }).join('');
 }
 function rankTitle(merit){
-  if(merit>=780) return '太傅';
-  if(merit>=600) return '上卿';
-  if(merit>=450) return '卿';
-  if(merit>=300) return '令使';
+  if(merit>=900) return '太傅';
+  if(merit>=700) return '上卿';
+  if(merit>=520) return '卿';
+  if(merit>=340) return '令使';
   return '見習司使';
 }
 
@@ -1630,7 +1836,7 @@ function missionShortTitle(m){ return m.title.split('：')[0]; }
 /* 各卷的代表年份，以該卷的核心史事為準（眾生篇角色的出生年份另計，會早於此年） */
 const eraKeyYear = {
   m1:[-214, '秦平嶺南，設南海郡'],
-  m2:[736, '屯門設鎮（約，據史家考訂）'],
+  m2:[736, '屯門設鎮'],
   m3:[1023, '設益州交子務'],
   m4:[1839, '林則徐虎門銷煙'],
   m5:[1980, '深圳經濟特區成立']
@@ -1658,8 +1864,8 @@ function renderMissions(resume){
 function renderPips(mid){
   const m = missionData.find(x=>x.id===mid);
   const step = state.step[mid], ridx = state.roundIndex[mid] || 0;
-  const pos = step === 'intro' ? 0 : step === 'quiz' ? 1 : (step === 'round' || step === 'result') ? 2 + ridx : step === 'settle' ? 2 + m.rounds.length : 3 + m.rounds.length;
-  const labels = ['境','史'].concat(m.rounds.map((r,i)=>String(i+1))).concat(['結','生']);
+  const pos = step === 'intro' ? 0 : step === 'quiz' ? 1 : (step === 'round' || step === 'result') ? 2 + ridx : step === 'settle' ? 2 + m.rounds.length : step === 'review' ? 3 + m.rounds.length : 4 + m.rounds.length;
+  const labels = ['境','史'].concat(m.rounds.map((r,i)=>String(i+1))).concat(['結','溫','生']);
   document.getElementById('pips-'+mid).innerHTML = labels.map((l,i)=>
     `<span class="pip${i < pos ? ' done' : ''}${i === pos ? ' now' : ''}">${l}</span>`).join('');
 }
@@ -1673,7 +1879,9 @@ function renderStep(mid){
   document.getElementById(mid).classList.toggle('compact', step !== 'intro');
   document.getElementById(mid).classList.toggle('cut', step === 'result' || step === 'settle');
   renderArt(mid);
-  if(step === 'intro'){
+  if(step === 'intro' && mid === 'm1' && state.pre.length < prePost.length){
+    card.innerHTML = testHtml('pre');
+  } else if(step === 'intro'){
     card.innerHTML = `${state.echoHtml[mid] || ''}
       <p class="sm-text">${m.context}</p>
       <div class="sm-next"><button class="btn ember" onclick="goStep('${mid}','quiz')">📜 讀史料 →</button></div>`;
@@ -1685,6 +1893,8 @@ function renderStep(mid){
     card.innerHTML = resultHtml(mid);
   } else if(step === 'settle'){
     card.innerHTML = settleHtml(mid);
+  } else if(step === 'review'){
+    card.innerHTML = reviewHtml(mid);
   } else {
     card.innerHTML = '';
   }
@@ -1761,6 +1971,7 @@ function answerQuiz(mid, i){
   if(state.quiz[mid]) return;
   const ok = i === scrollQuiz[mid].ans;
   state.quiz[mid] = {pick:i, ok};
+  sfx(ok ? 'good' : 'bad');
   if(ok){ state.merit += 10; renderDashboard(); verdictFlash('明　察', true); }
   renderStep(mid);
   saveGame();
@@ -1780,21 +1991,118 @@ function roundHtml(mid){
         <span class="so-body"><b>${o.label}</b><small>${o.summary}</small></span>
       </button>`).join('')}
     </div>
-    <div class="sm-next sticky"><button class="btn ember" id="stampbtn-${mid}" ${chosen ? '' : 'disabled'} onclick="stampChoice('${mid}')">🔴 蓋印確定</button></div>`;
+    <div class="ev" id="ev-${mid}">${chosen ? evidenceHtml(mid) : ''}</div>
+    <div class="sm-next sticky"><button class="btn ember" id="stampbtn-${mid}" ${chosen && state.ev[rkey] ? '' : 'disabled'} onclick="stampChoice('${mid}')">🔴 蓋印確定</button></div>`;
 }
 function chooseOption(mid, key){
   const rkey = mid+'#'+(state.roundIndex[mid] || 0);
   if(state.stamped[rkey]) return;
   state.chosen[rkey] = key;
   document.querySelectorAll(`#card-${mid} .sm-opt`).forEach(b=>b.classList.toggle('selected', b.dataset.key===key));
+  const box = document.getElementById('ev-'+mid);
+  if(!box.innerHTML){
+    box.innerHTML = evidenceHtml(mid);
+    box.scrollIntoView({behavior:REDUCED_MOTION ? 'auto' : 'smooth', block:'nearest'});
+  }
+}
+/* 「你憑甚麼這樣揀？」：蓋印前選一項資料支持自己的決定 */
+function evidenceHtml(mid){
+  const ridx = state.roundIndex[mid] || 0, rkey = mid+'#'+ridx, ev = evidenceData[mid][ridx];
+  return `<div class="ev-h">🔎 你憑甚麼這樣揀？選一項資料</div>
+    <div class="ev-opts">${optionOrder('ev'+rkey, ['A','B','C'].map(key=>({key}))).map(o=>
+      `<button class="ev-opt${state.ev[rkey] === o.key ? ' selected' : ''}" data-ev="${o.key}" onclick="chooseEvidence('${mid}','${o.key}')">${ev[o.key]}</button>`).join('')}</div>`;
+}
+function chooseEvidence(mid, key){
+  const rkey = mid+'#'+(state.roundIndex[mid] || 0);
+  if(state.stamped[rkey]) return;
+  state.ev[rkey] = key;
+  document.querySelectorAll(`#ev-${mid} .ev-opt`).forEach(b=>b.classList.toggle('selected', b.dataset.ev === key));
   document.getElementById('stampbtn-'+mid).disabled = false;
+}
+/* 一組順序作答的題目：前測不顯示對錯，免得影響後測 */
+function testHtml(kind){
+  const i = state[kind].length, q = prePost[i];
+  return `<div class="sm-label">${kind === 'pre' ? '🧭 出發前先試 5 題 · 不計分，估也可以' : '🎓 完成旅程，再答同一組 5 題'}　${i+1} / ${prePost.length}</div>
+    <div class="sm-q big">${q.q}</div>
+    <div class="quiz-opts">${q.opts.map((o,k)=>`<button class="quiz-opt" onclick="answerTest('${kind}',${i},${k})"><span class="qo-mark">${'甲乙丙'[k]}</span>${o}</button>`).join('')}</div>`;
+}
+function answerTest(kind, i, k){
+  if(state[kind].length !== i) return;
+  state[kind].push(k);
+  saveGame();
+  if(kind === 'pre') renderStep('m1'); else renderFinalTest();
+}
+const testScore = kind => state[kind].filter((k,i)=>k === prePost[i].ans).length;
+/* 卷末回顧兩題，答錯的會在終卷再出現 */
+function reviewHtml(mid){
+  const picks = state.review[mid] || [], qs = reviewData[mid];
+  const shown = qs.slice(0, picks.length + 1).map((q,i)=>questionHtml(q, picks[i], `answerReview('${mid}',${i},`, `回顧 ${i+1} / ${qs.length}`)).join('');
+  return shown + (picks.length === qs.length ? `<div class="sm-next"><button class="btn ember" onclick="finishMission('${mid}')">🌏 投胎做這個時代的普通人 →</button></div>` : '');
+}
+function questionHtml(q, pick, call, label){
+  const done = pick !== undefined;
+  return `<div class="rv"><div class="sm-label">✏️ ${label}</div><div class="sm-q">${q.q}</div>
+    <div class="quiz-opts">${q.opts.map((o,k)=>`<button class="quiz-opt${done ? (k === q.ans ? ' right' : k === pick ? ' wrong' : '') : ''}" ${done ? 'disabled' : ''} onclick="${call}${k})"><span class="qo-mark">${'甲乙丙'[k]}</span>${o}</button>`).join('')}</div>
+    ${done ? `<div class="quiz-why ${pick === q.ans ? 'ok' : 'no'}">${pick === q.ans ? '✔ 答對！' : '✘ 再記一次：'}${q.why}</div>` : ''}</div>`;
+}
+function answerReview(mid, i, k){
+  const picks = state.review[mid] = state.review[mid] || [];
+  if(picks.length !== i) return;
+  picks.push(k);
+  const ok = k === reviewData[mid][i].ans;
+  if(ok) state.merit += 5;
+  sfx(ok ? 'good' : 'bad');
+  document.getElementById('card-'+mid).innerHTML = reviewHtml(mid);
+  [...document.querySelectorAll(`#card-${mid} .rv`)].pop().scrollIntoView({behavior:REDUCED_MOTION ? 'auto' : 'smooth', block:'nearest'});
+  saveGame();
+}
+/* 終卷：先後測，再重溫答錯的回顧題，最後才顯示旅程總結 */
+function wrongReviews(){
+  return missionData.flatMap(m=>(state.review[m.id] || []).map((k,i)=>({id:m.id+'#'+i, m, q:reviewData[m.id][i], ok:k === reviewData[m.id][i].ans}))).filter(x=>!x.ok);
+}
+function renderFinalTest(){
+  const box = document.getElementById('finTest'), body = document.getElementById('finBody');
+  const wrong = wrongReviews(), open = wrong.find(x=>!state.retry[x.id] || !state.retry[x.id].seen);
+  const testing = state.post.length < prePost.length;
+  box.classList.toggle('hidden', !testing && !open);
+  body.classList.toggle('hidden', testing || !!open);
+  if(testing){ box.innerHTML = testHtml('post'); return; }
+  if(open){
+    const r = state.retry[open.id];
+    box.innerHTML = questionHtml(open.q, r ? r.pick : undefined, `answerRetry('${open.id}',`, `溫故知新 · ${open.m.era}（之前答錯的題目 ${wrong.indexOf(open)+1} / ${wrong.length}）`) +
+      (r ? `<div class="sm-next"><button class="btn ember" onclick="nextRetry('${open.id}')">繼續 →</button></div>` : '');
+    return;
+  }
+  box.innerHTML = '';
+  renderScore();
+}
+function answerRetry(id, k){
+  if(state.retry[id]) return;
+  const x = wrongReviews().find(w=>w.id === id);
+  state.retry[id] = {pick:k, ok:k === x.q.ans};
+  sfx(state.retry[id].ok ? 'good' : 'bad');
+  renderFinalTest();
+  saveGame();
+}
+function nextRetry(id){ state.retry[id].seen = true; saveGame(); renderFinalTest(); }
+/* 前後測對比；舊存檔沒有前測時只顯示後測 */
+function renderScore(){
+  const n = prePost.length, post = testScore('post'), hasPre = state.pre.length === n, pre = testScore('pre');
+  const bar = (l, v, c)=>`<div class="wi-row ${c}"><span>${l}</span><span class="wi-track"><i style="width:${v/n*100}%"></i></span><b>${v}/${n}</b></div>`;
+  const evN = Object.keys(state.stamped).filter(k=>state.ev[k]).length, evOk = Object.keys(state.stamped).filter(k=>state.ev[k] === state.chosen[k]).length;
+  const msg = !hasPre ? '' : post > pre ? `比出發前多答對 ${post - pre} 題！` : post === n ? '出發前後都全部答對，很穩！' : '看看下面的正確答案，再記一次。';
+  document.getElementById('finScore').innerHTML = `<div class="sm-label">🎓 你學到多少？</div>
+    <div class="wi">${hasPre ? bar('出發前', pre, '') : ''}${bar('旅程後', post, 'best')}</div>
+    <p class="sm-text"><b>${msg}</b> 抉擇有理據：${evOk} / ${evN} 次。</p>
+    <details class="sm-more"${post < n ? ' open' : ''}><summary>逐題答案</summary><ol class="fs-list">${prePost.map((q,i)=>`<li>${state.post[i] === q.ans ? '✔' : '✘'} ${q.q}<b>${q.opts[q.ans]}</b></li>`).join('')}</ol></details>`;
+  watchGrow(document.getElementById('finScore'));
 }
 function stampChoice(mid){
   const missionIdx = missionData.findIndex(x=>x.id===mid);
   const m = missionData[missionIdx];
   const ridx = state.roundIndex[mid] || 0, round = m.rounds[ridx], rkey = mid+'#'+ridx;
   const key = state.chosen[rkey];
-  if(!key || state.stamped[rkey]) return;
+  if(!key || !state.ev[rkey] || state.stamped[rkey]) return;
   const opt = round.options.find(o=>o.key===key);
   if(ridx === 0){
     state.missionStart[mid] = Object.assign({}, state.meters);
@@ -1804,6 +2112,7 @@ function stampChoice(mid){
   Object.keys(opt.delta).forEach(k=>{ state.meters[k] = Math.max(0,Math.min(100, state.meters[k]+opt.delta[k])); });
   const wasBest = isBestOption(round, key, before);
   state.merit += wasBest ? 30 : 15;
+  if(state.ev[rkey] === key) state.merit += 5;
   state.bestCount[mid] = (state.bestCount[mid] || 0) + (wasBest ? 1 : 0);
   state.stamped[rkey] = true;
   state.lastResult[mid] = {key, before, wasBest};
@@ -1821,6 +2130,7 @@ function stampChoice(mid){
     renderDashboard();
     popMeterDeltas(opt.delta);
     const v = state.verdicts[rkey];
+    sfx(v[1]);
     if(v[1] === 'good') verdictFlash('上　策', true);
     else if(round.dilemma) verdictFlash('有得有失', false);
     else if(v[1] === 'bad'){ verdictFlash('失　策', false); shakeScreen(); }
@@ -1829,7 +2139,8 @@ function stampChoice(mid){
 }
 /* 大印由上而下蓋落，濺起印泥 */
 function stampSlam(ch, done){
-  if(REDUCED_MOTION){ done(); return; }
+  if(REDUCED_MOTION){ sfx('stamp'); done(); return; }
+  setTimeout(()=>sfx('stamp'), 230);
   const el = document.createElement('div');
   el.className = 'slam';
   el.innerHTML = `<div class="slam-seal">${ch}</div>` + Array.from({length:12}, (_,i)=>`<i style="--a:${i*30}deg; --d:${90 + (i%3)*34}px"></i>`).join('');
@@ -1864,8 +2175,18 @@ function resultHtml(mid){
     <div class="deltas sm-chips">${chips}</div>
     <p class="sm-text">${opt.feedback}</p>
     ${dil}
+    ${evidenceResult(mid, ridx, rkey, opt)}
+    <div class="hist"><b>📜 真實歷史</b>${historyData[mid][ridx][0]}<cite>${historyData[mid][ridx][1]}</cite></div>
     <details class="sm-more"><summary>看看其他方案</summary>${others}</details>
     <div class="sm-next"><button class="btn ember" onclick="nextRound('${mid}')">${last ? '看本卷結果 →' : '下一題 →'}</button></div>`;
+}
+function evidenceResult(mid, ridx, rkey, opt){
+  const ev = state.ev[rkey];
+  if(!ev) return '';
+  const text = `「${evidenceData[mid][ridx][ev]}」`;
+  if(ev === opt.key) return `<div class="ev-r ok">🔎 你的依據${text}支持這個方案，有理有據。德望 +5</div>`;
+  const other = missionData.find(x=>x.id===mid).rounds[ridx].options.find(o=>o.key===ev);
+  return `<div class="ev-r">🔎 你的依據${text}其實較支持「${other.label}」。</div>`;
 }
 function nextRound(mid){
   const m = missionData.find(x=>x.id===mid);
@@ -1881,7 +2202,7 @@ function settleHtml(mid){
     const d = state.meters[k] - start[k];
     return `<div class="st-meter"><span>${meterMeta[k].name}</span><b>${state.meters[k]}</b><em class="${d>0?'up':(d<0?'down':'')}">${d>0?'+':''}${d}</em></div>`;
   }).join('');
-  const next = `<button class="btn ember" onclick="finishMission('${mid}')">🌏 投胎做這個時代的普通人 →</button>`;
+  const next = `<button class="btn ember" onclick="goStep('${mid}','review')">✏️ 回顧兩題 →</button>`;
   /* 五個抉擇的結果一覽 */
   const picks = m.rounds.map((r,i)=>{
     const rkey = mid+'#'+i, opt = r.options.find(o=>o.key===state.chosen[rkey]);
@@ -2035,6 +2356,7 @@ function goTo(n){
   run.innerHTML = runner(prev ? prev.id : 'm5');
   el.classList.toggle('back', y1 < y0);
   el.classList.add('show');
+  sfx('travel');
   const t0 = performance.now(), dur = 1500;
   let swapped = false, over = false;
   const finish = ()=>{
@@ -2112,8 +2434,10 @@ function genCert(){
   const quizOk = Object.values(state.quiz).filter(q=>q.ok).length;
   document.getElementById('certRole').innerHTML =
     `上策 ${bestTotal} / ${totalRounds}　· 史料題 ${quizOk} / ${missionData.length}　· 信物 ${state.inventory.length} 件` +
+    (state.pre.length ? `　· 前測 ${testScore('pre')} → 後測 ${testScore('post')} / ${prePost.length}` : '') +
     livesCertLine();
   document.getElementById('certBox').classList.remove('hidden');
+  sfx('finale');
   document.getElementById('codeOut').value = makeCode(name);
   document.getElementById('codeBox').classList.remove('hidden');
 }
@@ -2122,6 +2446,9 @@ function makeCode(name){
   const data = {v:3, n:name,
     ch: missionData.map(m=>m.rounds.map((r,i)=>{ const k=m.id+'#'+i; return state.stamped[k] ? state.chosen[k] : '-'; }).join('')),
     q: missionData.map(m=>state.quiz[m.id] ? (state.quiz[m.id].ok?'1':'0') : '-').join(''),
+    p: state.pre.map((k,i)=>k === prePost[i].ans ? 1 : 0).join(''), t: state.post.map((k,i)=>k === prePost[i].ans ? 1 : 0).join(''),
+    e: missionData.map(m=>m.rounds.map((r,i)=>{ const k = m.id+'#'+i; return !state.stamped[k] || !state.ev[k] ? '-' : state.ev[k] === state.chosen[k] ? '1' : '0'; }).join('')),
+    r: missionData.map(m=>(state.review[m.id] || []).map((k,i)=>k === reviewData[m.id][i].ans ? 1 : 0).join('')),
     m: [state.meters.fa, state.meters.guo, state.meters.min, state.meters.wen],
     L: missionData.map(m=>{
       const R = state.lives[m.id];
@@ -2154,6 +2481,24 @@ function openTeacher(){
   document.getElementById('teacherPanel').classList.add('show');
 }
 function closeTeacher(){ document.getElementById('teacherPanel').classList.remove('show'); }
+/* 全班學習成效：前後測、依據、最多人答錯的回顧題（舊代碼沒有這些資料，會略過） */
+function summarizeLearning(rows){
+  const n = prePost.length, both = rows.filter(r=>(r.p||'').length === n && (r.t||'').length === n);
+  const rate = (list, key, i)=>Math.round(100*list.filter(r=>r[key][i] === '1').length/list.length);
+  const mean = key => (both.reduce((a,r)=>a + [...r[key]].filter(x=>x === '1').length, 0)/both.length).toFixed(1);
+  const ev = rows.flatMap(r=>(r.e || []).join('').split('')).filter(x=>x === '0' || x === '1');
+  const rv = missionData.flatMap((m,mi)=>reviewData[m.id].map((q,i)=>{
+    const a = rows.map(r=>((r.r || [])[mi] || '')[i]).filter(Boolean);
+    return {q:q.q, era:m.era, n:a.length, wrong:a.length ? Math.round(100*a.filter(x=>x === '0').length/a.length) : 0};
+  })).filter(x=>x.n && x.wrong).sort((a,b)=>b.wrong - a.wrong).slice(0, 3);
+  if(!both.length && !ev.length) return '';
+  return `<details class="tr-mission" open><summary>🎓 學習成效</summary>
+    ${both.length ? `<div class="tr-round"><div class="tr-label">前測平均 ${mean('p')} → 後測平均 ${mean('t')}（滿分 ${n}，${both.length} 位學生）</div>${prePost.map((q,i)=>
+      `<div class="tr-bar"><span class="tr-opt">${q.q}</span><span class="tr-track"><span style="width:${rate(both,'t',i)}%"></span></span><span class="tr-pct">${rate(both,'p',i)}% → ${rate(both,'t',i)}%</span></div>`).join('')}</div>` : ''}
+    ${ev.length ? `<div class="tr-round"><div class="tr-label">抉擇時選用的依據與方案吻合：${Math.round(100*ev.filter(x=>x === '1').length/ev.length)}%</div></div>` : ''}
+    ${rv.length ? `<div class="tr-round"><div class="tr-label">最多人答錯的回顧題</div>${rv.map(x=>`<div class="tr-bar"><span class="tr-opt">${x.era}・${x.q}</span><span class="tr-track"><span style="width:${x.wrong}%"></span></span><span class="tr-pct">${x.wrong}% 答錯</span></div>`).join('')}</div>` : ''}
+  </details>`;
+}
 function summarizeClass(){
   const lines = document.getElementById('teacherIn').value.split(/\s+/).filter(x=>/^TS3-/.test(x));
   const rows = lines.map(readCode).filter(Boolean);
@@ -2185,7 +2530,7 @@ function summarizeClass(){
       <div><b>${N}</b> 位學生</div>
       <div>平均四維：${meterMeta.fa.name} ${avg(0)}　${meterMeta.guo.name} ${avg(1)}　${meterMeta.min.name} ${avg(2)}　${meterMeta.wen.name} ${avg(3)}</div>
       <div class="tr-div">🔥 分歧最大、最值得討論的回合：${divergent.slice(0,3).map(d=>d.name).join('、')}</div>
-    </div>${missionHtml}${summarizeLives(rows)}`;
+    </div>${summarizeLearning(rows)}${missionHtml}${summarizeLives(rows)}`;
 }
 
 /* ---------- 重新開始 ---------- */
@@ -2198,6 +2543,7 @@ function resetGame(){
   state.meters = {fa:50,guo:50,min:50,wen:50};
   state.merit = 0; state.inventory = [];
   state.chosen = {}; state.stamped = {}; state.roundIndex = {}; state.missionStart = {}; state.missionMeritStart = {}; state.domainsFound = {};
+  state.ev = {}; state.review = {}; state.retry = {}; state.pre = []; state.post = [];
   state.order = {}; state.bestCount = {}; state.quiz = {}; state.echoDone = {}; state.echoHtml = {}; state.step = {}; state.lastResult = {}; state.verdicts = {};
   renderDashboard();
   renderCodex();
@@ -2245,7 +2591,7 @@ function progressText(st){
   const m = missionData[st.stop-1];
   if(!m) return '終卷';
   const step = st.step[m.id], r = (st.roundIndex[m.id] || 0) + 1;
-  return `${m.juan} · ` + ({intro:'情境', quiz:'史料題', round:`抉擇 ${r}`, result:`抉擇 ${r}`, settle:'結算', life:'眾生篇'}[step] || '');
+  return `${m.juan} · ` + ({intro:'情境', quiz:'史料題', round:`抉擇 ${r}`, result:`抉擇 ${r}`, settle:'結算', review:'回顧題', life:'眾生篇'}[step] || '');
 }
 document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'hidden') saveGame(); });
 window.addEventListener('pagehide', saveGame);
@@ -2312,6 +2658,7 @@ function renderFinal(){
     `<div class="st-meter"><span>${meterMeta[k].name}</span><b>${state.meters[k]}</b></div>`).join('');
   renderLifeHall();
   renderJourney();
+  renderFinalTest();
 }
 
 /* ======================================================================
@@ -2434,7 +2781,7 @@ m2:{
     [713, '唐玄宗即位不久，改元開元，天下承平。'],
     [714, '約開元初年，史籍已見朝廷委派「市舶使」管理南海的海舶貿易。', {eff:{w:3}, flags:['trade']}],
     [716, '張九齡奉命開鑿大庾嶺新道，嶺南與中原往來更便捷。'],
-    [736, '據史家考訂，朝廷約於此年在屯門設鎮駐兵，守護珠江口的海路。'],
+    [736, '朝廷在屯門設鎮，「領兵二千人，以防海口」。'],
     [750, '鑒真和尚東渡途中經過廣州，見江中番舶雲集、香藥珍寶堆積如山。'],
     [755, '北方爆發安史之亂；嶺南遠離戰場，不少北方人南遷避亂。'],
     [763, '安史之亂平定。']
@@ -3690,6 +4037,7 @@ function castLot(mid){
     if(!alive()) return;
     document.querySelectorAll(`#lotList-${mid} .lot-row`).forEach(r=>r.classList.remove('hit'));
     document.getElementById(`lot-${mid}-${n % rows}`).classList.add('hit');
+    sfx('lot');
     n++;
     if(n < steps) setTimeout(spin, 50 + 260*Math.pow(n/steps, 3));
     else setTimeout(()=>{
@@ -3710,6 +4058,7 @@ function peerView(P, age){
 }
 
 function renderBirth(mid){
+  sfx('birth');
   const R = state.lives[mid], L = R.L, st = lifeStratum(L);
   document.getElementById('life-'+mid).innerHTML = lifeHeadHtml(mid) + `
     <div class="sm-card birth-card">
@@ -3879,9 +4228,11 @@ function lifeTick(mid){
 function lifeReact(mid, events){
   const sc = document.getElementById('lsc-'+mid);
   const hit = events.filter(e=>e.eff);
-  if(REDUCED_MOTION || !sc || !hit.length) return;
+  if(!sc || !hit.length) return;
   const pol = hit.find(e=>e.pol !== undefined), e = pol || hit[hit.length-1];
   const good = Object.values(e.eff).reduce((a,b)=>a+b, 0) >= 0;
+  sfx(pol ? 'edict' : good ? 'up' : 'down');
+  if(REDUCED_MOTION) return;
   sc.classList.remove('hop', 'shiver', 'edict');
   void sc.offsetWidth;
   sc.classList.add(good ? 'hop' : 'shiver');
@@ -3987,6 +4338,7 @@ function answerThirty(mid, i){
 function endLife(mid){
   const R = state.lives[mid];
   R.phase = 'ended';
+  sfx('rest');
   clearTimeout(lifeTimers[mid]);
   R.welfare = lifeWelfare(R.L);
   R.gain = Math.round(R.welfare/4);
@@ -4250,6 +4602,7 @@ function summarizeLives(rows){
 
 /* ---------- 初始化 ---------- */
 buildDots();
+renderSound();
 renderDashboard();
 renderCodex();
 renderMissions();
