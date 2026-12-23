@@ -477,18 +477,13 @@
   @keyframes cursorBob{0%,100%{transform:translateX(0);}50%{transform:translateX(3px);}}
 
   /* 卷卷轉場：淡出→章名→淡入 */
-  #chapterTransition{
-    position:fixed; inset:0; z-index:200; background:var(--ink);
-    display:flex; align-items:center; justify-content:center;
-    opacity:0; pointer-events:none; transition:opacity .35s ease;
-  }
+  #chapterTransition{position:fixed; inset:0; z-index:200; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; overflow:hidden; background:#131A2B; color:#F4EFE0; opacity:0; pointer-events:none; transition:opacity .28s ease; cursor:pointer;}
   #chapterTransition.show{opacity:1; pointer-events:auto;}
-  #chapterTransition .ct-text{
-    color:var(--parchment); font-size:1.6rem; letter-spacing:0.3em; text-align:center;
-    opacity:0; transform:translateY(10px); transition:opacity .4s ease .15s, transform .4s ease .15s;
-  }
-  #chapterTransition.show .ct-text{opacity:1; transform:translateY(0);}
-  #chapterTransition .ct-sub{display:block; font-size:0.85rem; letter-spacing:0.15em; margin-top:10px; color:var(--parchment); opacity:0.7;}
+  .ct-text{position:relative; text-align:center; font-size:1.25rem; letter-spacing:0.12em;}
+  .tt-year{display:block; font-size:clamp(3rem, 12vw, 6rem); font-weight:900; line-height:1.15; letter-spacing:0.02em; color:#F2C14E; font-variant-numeric:tabular-nums;}
+  .tt-run{position:relative; width:96px;} .tt-run svg{display:block; width:100%; height:auto;}
+  .back .tt-run{transform:scaleX(-1);}
+  .tt-warp{position:absolute; inset:0; opacity:.55; background-image:linear-gradient(90deg,#F2C14E 0 60px,transparent 60px),linear-gradient(90deg,#6CB4D4 0 100px,transparent 100px),linear-gradient(90deg,#E4574B 0 40px,transparent 40px),linear-gradient(90deg,#F4EFE0 0 24px,transparent 24px); background-size:420px 4px,640px 4px,360px 4px,280px 3px; background-position:0 14%,120px 31%,40px 72%,200px 88%; background-repeat:repeat-x;}
 
   /* 魔法森林：序卷背景 */
 
@@ -962,6 +957,68 @@
   .wi-track{height:12px; border-radius:6px; background:var(--paper-deep); overflow:hidden;}
   .wi-track i{display:block; height:100%; border-radius:6px; background:var(--ink-soft);}
   .wi-row.best i{background:var(--jade);} .wi-row.mine i{background:var(--vermillion);} .wi-row.mine{font-weight:700;}
+
+  /* ---------- 動畫：蓋印、國策小劇場、人生反應、終卷同行 ---------- */
+  .cut .sm-art{height:auto; display:block;}
+  .cut .sm-art .px-cap{display:block;}
+  .slam{position:fixed; inset:0; z-index:120; display:flex; align-items:center; justify-content:center; pointer-events:none;}
+  .slam-seal{width:170px; height:170px; border:9px solid #A6342B; border-radius:10px; background:#A6342B; color:#FAF6EA; display:flex; align-items:center; justify-content:center; font-size:104px; font-weight:700; font-family:"Kaiti TC","STKaiti",serif; box-shadow:inset 0 0 0 4px #FAF6EA;}
+  .slam i{position:absolute; width:12px; height:12px; background:#A6342B; opacity:0;}
+  .react{position:absolute; left:50%; top:26%; transform:translateX(-50%); display:flex; gap:6px; align-items:center; pointer-events:none; z-index:2;}
+  .re-face{font-size:1.7rem;}
+  .re-edict{font-size:2rem;}
+  .re-n{font-weight:700; font-size:0.95rem; padding:2px 9px; border-radius:10px; background:#FAF6EA; color:#2A4A3D; box-shadow:0 2px 6px rgba(0,0,0,.25); white-space:nowrap;}
+  .re-n.down{color:#A6342B;}
+  .birth-star{position:absolute; left:50%; top:62%; color:#F7D35A; font-size:1.8rem; opacity:0;}
+  .wi-track i{transform-origin:0 50%;}
+  #finParade{margin-bottom:16px;} #finParade:empty{display:none;}
+  @media (prefers-reduced-motion: no-preference){
+    .slam-seal{animation:slamDown .85s cubic-bezier(.3,0,.2,1) both;}
+    .slam i{animation:slamDust .55s .26s ease-out both;}
+    .tt-warp{animation:warp .7s linear infinite;} .back .tt-warp{animation-direction:reverse;}
+    .tt-run .px-bob{animation-duration:.28s;}
+    .fx-cart{animation:fxCart 6s linear infinite;}
+    .fx-march{animation:fxCart 8s linear infinite;}
+    .fx-up{animation:fxUp 2.8s ease-out infinite;}
+    .fx-leaf{animation:fxLeaf 3.6s linear infinite;}
+    .fx-paper{animation:fxPaper 3.2s ease-in infinite;}
+    .fx-bolt{animation:fxBolt 4s steps(1) infinite;}
+    .fx-shiver, .shiver .px-me{animation:fxShiver .24s steps(2) infinite;}
+    .shiver .px-me{animation-iteration-count:5;}
+    .fx-drop{animation:fxDrop 5s cubic-bezier(.3,1.5,.5,1) infinite;}
+    .fx-pop, .fx-heart{transform-box:fill-box; transform-origin:50% 100%; animation:fxPop 2.4s ease-in-out infinite;}
+    .fx-meetL{animation:fxMeet 3.6s ease-in-out infinite; --x:-24px;} .fx-meetR{animation:fxMeet 3.6s ease-in-out infinite; --x:24px;}
+    .fx-partL{animation:fxMeet 3.6s ease-in-out infinite reverse; --x:-24px;} .fx-partR{animation:fxMeet 3.6s ease-in-out infinite reverse; --x:24px;}
+    .fx-parade{animation:fxParade 16s linear infinite;}
+    .hop .px-me{animation:fxHop .45s ease-out 2;}
+    .edict{animation:edictGlow 1.8s ease-out;}
+    .re-face{animation:rePop 2s ease-out both;}
+    .re-edict{animation:reEdict 2s ease-out both;}
+    .re-n{animation:reUp 1.9s ease-out both; animation-delay:calc(var(--i) * .12s + .15s);}
+    .birth-star{animation:birthStar 1.5s ease-in both;}
+    .wi-track i{transform:scaleX(0); transition:transform 1s cubic-bezier(.2,.8,.3,1);} .wi.in .wi-track i{transform:none;}
+    .wi.in .wi-row:nth-of-type(3) i{transition-delay:.2s;} .wi.in .wi-row:nth-of-type(4) i{transition-delay:.4s;}
+    .pi-list li{opacity:0; transform:translateY(14px); transition:opacity .45s ease, transform .45s ease;} .pi-list li.in{opacity:1; transform:none;}
+  }
+  @keyframes slamDown{0%{transform:scale(3.2) rotate(-14deg); opacity:0;}30%{transform:scale(1) rotate(-6deg); opacity:1;}38%{transform:scale(1.07) rotate(-6deg);}46%,78%{transform:scale(1) rotate(-6deg); opacity:1;}100%{transform:scale(1) rotate(-6deg); opacity:0;}}
+  @keyframes slamDust{0%{opacity:1; transform:rotate(var(--a)) translateX(60px);}100%{opacity:0; transform:rotate(var(--a)) translateX(calc(60px + var(--d))) scale(.3);}}
+  @keyframes warp{to{background-position:420px 14%,760px 31%,400px 72%,480px 88%;}}
+  @keyframes fxCart{from{transform:translateX(0);}to{transform:translateX(200px);}}
+  @keyframes fxUp{0%{transform:translateY(8px); opacity:0;}25%{opacity:1;}100%{transform:translateY(-18px); opacity:0;}}
+  @keyframes fxLeaf{from{transform:translate(0,-6px);}to{transform:translate(-26px,40px);}}
+  @keyframes fxPaper{0%{transform:none; opacity:1;}100%{transform:translate(46px,-34px) rotate(28deg); opacity:0;}}
+  @keyframes fxBolt{0%,100%{opacity:0;}50%{opacity:1;}58%{opacity:0;}}
+  @keyframes fxShiver{0%{transform:translateX(0);}50%{transform:translateX(1px);}100%{transform:translateX(-1px);}}
+  @keyframes fxDrop{0%{transform:translateY(-50px);}14%,92%{transform:none; opacity:1;}100%{transform:none; opacity:0;}}
+  @keyframes fxPop{0%,100%{transform:scale(.9);}50%{transform:scale(1.15) translateY(-2px);}}
+  @keyframes fxMeet{0%{transform:translateX(var(--x));}45%,100%{transform:none;}}
+  @keyframes fxParade{from{transform:translateX(-135px);}to{transform:translateX(130px);}}
+  @keyframes fxHop{0%,100%{transform:none;}45%{transform:translateY(-6px);}}
+  @keyframes edictGlow{0%,100%{box-shadow:none;}25%{box-shadow:0 0 0 4px #F2C14E, 0 0 26px #F2C14E;}}
+  @keyframes rePop{0%{transform:scale(0);}18%{transform:scale(1.3);}28%,80%{transform:scale(1); opacity:1;}100%{opacity:0;}}
+  @keyframes reEdict{0%{transform:translateY(-70px) rotate(-30deg); opacity:0;}30%{transform:none; opacity:1;}80%{opacity:1;}100%{opacity:0;}}
+  @keyframes reUp{0%{transform:translateY(16px); opacity:0;}20%{transform:none; opacity:1;}75%{opacity:1;}100%{transform:translateY(-22px); opacity:0;}}
+  @keyframes birthStar{0%{transform:translate(-190px,-130px) scale(.6); opacity:0;}25%{opacity:1;}80%{transform:none; opacity:1;}100%{transform:scale(3.4); opacity:0;}}
 </style>
 </head>
 <body>
@@ -994,10 +1051,12 @@
   </div>
 </div>
 <div class="pop-layer" id="popLayer" aria-hidden="true"></div>
-<div id="chapterTransition" aria-hidden="true">
+<div id="chapterTransition" aria-hidden="true" onclick="skipTravel()">
+  <div class="tt-warp"></div>
+  <div class="tt-run" id="ttRun"></div>
   <div class="ct-text">
+    <span class="tt-year" id="ttYear"></span>
     <span id="ctJuan"></span>：<span id="ctTitle"></span>
-    <span class="ct-sub" id="ctEra"></span>
   </div>
 </div>
 
@@ -1069,6 +1128,7 @@
 <section id="final" data-stop="6">
   <div class="frame sm">
     <div class="sm-head"><span class="sm-seal">終</span><div><div class="sm-juan">終卷</div><h2>旅程完結</h2></div></div>
+    <div class="px-frame" id="finParade"></div>
     <div class="fin-title" id="finTitle"></div>
     <div class="st-grid" id="finMeters"></div>
     <div class="sm-label" style="margin-top:24px;">🕯️ 你走過的每一世</div>
@@ -1585,7 +1645,7 @@ function renderMissions(resume){
           <div><div class="sm-juan">${m.juan} · ${m.loc.split(' · ')[0]} · ${lifeYearLabel(eraKeyYear[m.id][0])}</div><h2>${missionShortTitle(m)}</h2></div>
         </div>
         <div class="sm-pips" id="pips-${m.id}"></div>
-        <div class="sm-art px-frame" id="art-${m.id}">${pxCityScene(m.id)}<span class="px-cap">🏙️ ${pxCityName[m.id]}</span></div>
+        <div class="sm-art px-frame" id="art-${m.id}"></div>
         <div class="sm-card" id="card-${m.id}"></div>
         <div class="life-wrap" id="life-${m.id}"></div>
       </div>
@@ -1611,6 +1671,8 @@ function renderStep(mid){
   const art = document.getElementById('art-'+mid);
   art.classList.toggle('hide', step === 'life');
   document.getElementById(mid).classList.toggle('compact', step !== 'intro');
+  document.getElementById(mid).classList.toggle('cut', step === 'result' || step === 'settle');
+  renderArt(mid);
   if(step === 'intro'){
     card.innerHTML = `${state.echoHtml[mid] || ''}
       <p class="sm-text">${m.context}</p>
@@ -1627,6 +1689,23 @@ function renderStep(mid){
     card.innerHTML = '';
   }
   card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap');
+}
+/* 卷首城市圖：隨四維變化；結果一步加演百姓的反應 */
+function renderArt(mid){
+  const art = document.getElementById('art-'+mid), step = state.step[mid];
+  if(step === 'life') return;
+  const m = missionData.find(x=>x.id===mid), res = state.lastResult[mid];
+  let fx = '', cap = `🏙️ ${pxCityName[mid]}`;
+  if(step === 'result'){
+    const opt = m.rounds[state.roundIndex[mid] || 0].options.find(o=>o.key === res.key);
+    fx = pxOutcomeFx(mid, opt.delta);
+    cap = '🎬 國策推行之後……';
+  } else if(step === 'settle') cap = `🏙️ 你治理下的${pxCityName[mid].split(' · ')[1]}`;
+  /* 只有內容改變才重畫，免得動畫重頭開始 */
+  const sig = [step === 'result' ? 'r' + state.roundIndex[mid] : step === 'settle' ? 's' : 'n', Object.values(state.meters).map(v=>Math.round(v/8)).join('.')].join('|');
+  if(art.dataset.sig === sig) return;
+  art.dataset.sig = sig;
+  art.innerHTML = pxLiveCity(mid, state.meters, fx) + `<span class="px-cap">${cap}</span>`;
 }
 function goStep(mid, step){
   state.step[mid] = step;
@@ -1731,16 +1810,33 @@ function stampChoice(mid){
   state.verdicts[rkey] = verdictOf(round, opt, wasBest);
   const fresh = (round.domains || []).filter(k=>!state.domainsFound[k]);
   fresh.forEach(k=>{ state.domainsFound[k] = true; });
-  if(fresh.length) unlockToast(fresh);
-  renderCodex();
-  renderDashboard();
-  popMeterDeltas(opt.delta);
-  const v = state.verdicts[rkey];
-  if(v[1] === 'good') verdictFlash('上　策', true);
-  else if(round.dilemma) verdictFlash('有得有失', false);
-  else if(v[1] === 'bad'){ verdictFlash('失　策', false); shakeScreen(); }
   if(ridx === m.rounds.length-1) state.inventory.push(m.item);
-  goStep(mid, 'result');
+  /* 先儲存結果再播蓋印動畫，中途關閉頁面亦不會卡住 */
+  state.step[mid] = 'result';
+  saveGame();
+  stampSlam(m.era, ()=>{
+    if(!state.stamped[rkey]) return;
+    if(fresh.length) unlockToast(fresh);
+    renderCodex();
+    renderDashboard();
+    popMeterDeltas(opt.delta);
+    const v = state.verdicts[rkey];
+    if(v[1] === 'good') verdictFlash('上　策', true);
+    else if(round.dilemma) verdictFlash('有得有失', false);
+    else if(v[1] === 'bad'){ verdictFlash('失　策', false); shakeScreen(); }
+    goStep(mid, 'result');
+  });
+}
+/* 大印由上而下蓋落，濺起印泥 */
+function stampSlam(ch, done){
+  if(REDUCED_MOTION){ done(); return; }
+  const el = document.createElement('div');
+  el.className = 'slam';
+  el.innerHTML = `<div class="slam-seal">${ch}</div>` + Array.from({length:12}, (_,i)=>`<i style="--a:${i*30}deg; --d:${90 + (i%3)*34}px"></i>`).join('');
+  document.body.appendChild(el);
+  setTimeout(shakeScreen, 260);
+  setTimeout(done, 620);
+  setTimeout(()=>el.remove(), 900);
 }
 /* 判定：上策／有得有失（兩難題）／失策／可行 */
 function verdictOf(round, opt, wasBest){
@@ -1922,23 +2018,42 @@ function unlockDot(n){
   const dot=document.querySelector(`.dot[data-d="${n}"]`);
   if(dot) dot.classList.add('unlocked');
 }
+let travelEnd = null;
+function skipTravel(){ if(travelEnd) travelEnd(); }
+/* 時空穿梭：年份由上一個時代滾到下一個時代，按一下可略過 */
 function goTo(n){
+  skipTravel();
   const mission = missionData[n-1];
-  const fromStop = document.querySelector('section.active')?.dataset.stop;
-  const isChapterHop = mission && fromStop !== undefined && Number(fromStop) !== n;
-  if(isChapterHop && !REDUCED_MOTION){
-    const el = document.getElementById('chapterTransition');
-    document.getElementById('ctJuan').textContent = mission.juan;
-    document.getElementById('ctTitle').textContent = missionShortTitle(mission);
-    document.getElementById('ctEra').textContent = mission.loc.split(' · ')[0];
-    el.classList.add('show');
-    setTimeout(()=>{
-      reallyGoTo(n);
-      setTimeout(()=>el.classList.remove('show'), 450);
-    }, 500);
-    return;
-  }
-  reallyGoTo(n);
+  const from = Number(document.querySelector('section.active')?.dataset.stop || 0);
+  if(!mission || from === n || REDUCED_MOTION){ reallyGoTo(n); return; }
+  const prev = missionData[from-1];
+  const y0 = prev ? eraKeyYear[prev.id][0] : new Date().getFullYear(), y1 = eraKeyYear[mission.id][0];
+  const el = document.getElementById('chapterTransition'), year = document.getElementById('ttYear'), run = document.getElementById('ttRun');
+  document.getElementById('ctJuan').textContent = mission.juan;
+  document.getElementById('ctTitle').textContent = missionShortTitle(mission);
+  const runner = mid => `<svg viewBox="-2 ${PXF-16} 12 20" shape-rendering="crispEdges"><g class="px-bob">${pxPerson(0, pxPersonPal(77, mid, 'm'), 'adult')}</g></svg>`;
+  run.innerHTML = runner(prev ? prev.id : 'm5');
+  el.classList.toggle('back', y1 < y0);
+  el.classList.add('show');
+  const t0 = performance.now(), dur = 1500;
+  let swapped = false, over = false;
+  const finish = ()=>{
+    if(over) return;
+    over = true; travelEnd = null;
+    year.textContent = lifeYearLabel(y1);
+    if(!swapped) reallyGoTo(n);
+    el.classList.remove('show');
+  };
+  travelEnd = finish;
+  const step = now=>{
+    if(over) return;
+    const t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);
+    year.textContent = lifeYearLabel(Math.round(y0 + (y1 - y0) * e) || 1);
+    if(t > 0.45 && !swapped){ swapped = true; run.innerHTML = runner(mission.id); reallyGoTo(n); }
+    if(t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+  setTimeout(finish, dur + 450);
 }
 function reallyGoTo(n){
   lifePauseAll();
@@ -2184,7 +2299,14 @@ function renderHeroCta(){
   }
 }
 /* ---------- 終卷 ---------- */
+/* 對比棒形圖捲到眼前才升起 */
+const growSeen = 'IntersectionObserver' in window ? new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); growSeen.unobserve(e.target); } }), {threshold:0.4}) : null;
+function watchGrow(root){
+  root.querySelectorAll('.wi, .pi-list li').forEach(x=>{ if(growSeen && !REDUCED_MOTION) growSeen.observe(x); else x.classList.add('in'); });
+}
 function renderFinal(){
+  const lives = missionData.map(m=>state.lives[m.id]).filter(R=>R && R.phase === 'ended').map(R=>R.L);
+  document.getElementById('finParade').innerHTML = lives.length ? pxParade(lives) + '<span class="px-cap">🎉 你走過的每一世，與你同行</span>' : '';
   document.getElementById('finTitle').textContent = governanceTitle();
   document.getElementById('finMeters').innerHTML = Object.keys(meterMeta).map(k=>
     `<div class="st-meter"><span>${meterMeta[k].name}</span><b>${state.meters[k]}</b></div>`).join('');
@@ -3249,7 +3371,7 @@ function pxPeople(list, cx){
   const total = list.reduce((a,x)=>a + pxWidthOf(x.kind) + 1, 0);
   let x = Math.round(cx - total/2), s = '';
   list.forEach((m,i)=>{
-    s += `<g class="px-bob" style="animation-delay:-${(i*0.37).toFixed(2)}s">${pxPerson(x, m.p, m.kind)}</g>`;
+    s += `<g class="${m.me ? 'px-me' : ''}"><g class="px-bob" style="animation-delay:-${(i*0.37).toFixed(2)}s">${pxPerson(x, m.p, m.kind)}</g></g>`;
     x += pxWidthOf(m.kind) + 1;
   });
   return s;
@@ -3425,6 +3547,49 @@ function pxCityScene(mid){
   const seed = pxHash('city' + mid);
   return pxScene(pxCityKey[mid], {mid, seed, walkers:pxWalkers(mid, seed, 4), aria:pxCityName[mid]});
 }
+/* 城市隨四維變化：民生旺則行人多，文化高則張燈，國安高則插旗、低則烏雲聚集 */
+function pxLiveCity(mid, M, fx){
+  const seed = pxHash('city' + mid);
+  let extra = '';
+  if(M.wen >= 58) extra += pxLanterns(0, PXW, 1);
+  if(M.guo >= 58) extra += pxBanner(3) + pxBanner(PXW - 14);
+  if(M.guo < 42) extra += pxStormCloud(20, 3) + pxStormCloud(104, 5);
+  const crowd = Math.max(1, Math.min(8, Math.round((M.min - 20) / 9)));
+  return pxScene(pxCityKey[mid], {mid, seed, walkers:extra + pxWalkers(mid, seed, crowd) + (fx || ''), aria:pxCityName[mid]});
+}
+function pxStormCloud(x, y){
+  return `<g class="px-cloud"><g transform="translate(${x} ${y})">${pr(4,0,14,3,'#7C8794')}${pr(0,3,26,4,'#6B7683')}${pr(2,7,20,1,'#59636F')}</g></g>`;
+}
+/* 抉擇後的小劇場：以升跌最大的兩項指標，演出百姓的反應 */
+function pxOutcomeFx(mid, delta){
+  const seed = pxHash('fx' + mid);
+  const man = (i, x, kind)=>`<g transform="translate(${x} 0)">${pxPerson(0, pxPersonPal(seed + i*31, mid, i%2 ? 'f' : 'm'), kind || 'adult')}</g>`;
+  const act = {
+    'min+':()=>`<g class="fx-cart"><g transform="translate(-30 ${PXF-7})">${pr(0,2,16,5,'#8B5E34')}${pr(2,-2,5,4,'#E2B33B')}${pr(8,-3,6,5,'#C8473A')}${pr(2,7,4,3,'#3A2A20')}${pr(10,7,4,3,'#3A2A20')}</g>${man(1,-12)}</g>`
+      + [38,72,104,128].map((x,i)=>`<g class="fx-up" style="animation-delay:-${i*0.7}s">${pr(x,22,4,4,'#E2B33B')}${pr(x+1,23,2,2,'#FFF1B8')}</g>`).join(''),
+    'min-':()=>[14,40,66,98,122,146].map((x,i)=>`<g class="fx-leaf" style="animation-delay:-${i*0.6}s">${pr(x,4,3,2,i%2 ? '#A0703C' : '#8B6B4A')}</g>`).join('')
+      + man(2,58) + man(3,92,'child') + pxBubble(56, 14, '#59636F', '…'),
+    'guo+':()=>`<g class="fx-march">${[0,11,22].map((x,i)=>`<g class="px-bob" style="animation-duration:.6s; animation-delay:-${i*0.2}s">${man(4+i, x)}${mid === 'm5' ? '' : pr(x+8,PXF-16,1,18,'#6B4E2E') + pr(x+7,PXF-18,3,3,'#C9CED3')}</g>`).join('')}<g transform="translate(34 0)">${pxBanner(0)}</g></g>`,
+    'guo-':()=>pxStormCloud(28, 2) + pxStormCloud(84, 4) + (mid === 'm5' ? '' : `<g class="fx-bolt">${pr(48,11,3,5,'#FFF1B8')}${pr(46,16,3,5,'#FFF1B8')}${pr(44,21,2,5,'#FFF1B8')}</g>`) + `<g class="fx-shiver">${man(7,66)}${man(8,76)}</g>`,
+    'fa+':()=>`<g class="fx-drop">${pr(72,PXF-24,2,26,'#6B4E2E')}${pr(94,PXF-24,2,26,'#6B4E2E')}${pr(70,PXF-26,28,17,'#8B5E34')}${pr(72,PXF-24,24,13,'#FAF6EA')}${pr(75,PXF-21,14,1,'#59636F')}${pr(75,PXF-18,16,1,'#59636F')}${pr(75,PXF-15,9,1,'#59636F')}${pr(89,PXF-17,5,5,'#C8473A')}</g>` + man(9,58) + man(10,102) + man(11,112,'child'),
+    'fa-':()=>[30,58,86,114].map((x,i)=>`<g class="fx-paper" style="animation-delay:-${i*0.8}s">${pr(x,PXF-8,6,7,'#FAF6EA')}${pr(x+1,PXF-6,4,1,'#8A94A0')}${pr(x+1,PXF-4,3,1,'#8A94A0')}</g>`).join('') + man(12,74),
+    'wen+':()=>`<g class="fx-meetL">${man(13,64)}</g><g class="fx-meetR">${man(14,88)}</g><g class="fx-heart">${pr(76,14,3,3,'#E4574B')}${pr(81,14,3,3,'#E4574B')}${pr(75,16,10,3,'#E4574B')}${pr(77,19,6,2,'#E4574B')}${pr(79,21,2,1,'#E4574B')}</g>`,
+    'wen-':()=>`<g class="fx-partL">${man(15,68)}</g><g class="fx-partR">${man(16,86)}</g>` + pxBubble(74, 12, '#C8473A', '×')
+  };
+  return Object.keys(delta).filter(k=>delta[k]).sort((a,b)=>Math.abs(delta[b]) - Math.abs(delta[a])).slice(0, 2)
+    .map(k=>act[k + (delta[k] > 0 ? '+' : '-')]()).join('');
+}
+function pxBubble(x, y, col, mark){
+  const dots = mark === '×'
+    ? pr(4,2,1,1,col)+pr(8,2,1,1,col)+pr(5,3,1,1,col)+pr(7,3,1,1,col)+pr(6,4,1,1,col)+pr(5,5,1,1,col)+pr(7,5,1,1,col)+pr(4,6,1,1,col)+pr(8,6,1,1,col)
+    : pr(3,4,2,2,col)+pr(6,4,2,2,col)+pr(9,4,2,2,col);
+  return `<g class="fx-pop"><g transform="translate(${x} ${y})">${pr(1,0,12,9,'#FFFFFF')}${pr(0,1,14,7,'#FFFFFF')}${pr(5,9,3,2,'#FFFFFF')}${dots}</g></g>`;
+}
+/* 終卷：玩過的每一世，由小孩到長者排隊同行 */
+function pxParade(lives){
+  const people = lives.map((L,i)=>`<g class="px-bob" style="animation-duration:.8s; animation-delay:-${i*0.17}s">${pxPerson(40 + i*17, pxPersonPal(pxHash(L.name + L.mid), L.mid, L.sex), ['child','adult','adult','adult','elder'][i] || 'adult')}</g>`).join('');
+  return pxScene('village', {mid:'m3', seed:21, walkers:pxConfetti(mulberry32(5)), people:`<g class="fx-parade">${people}</g>`, aria:'你走過的每一世同行'});
+}
 /* 單人立像（頭像位置用） */
 function pxSoloSvg(L, age){
   const v = pxViewOf(L, age);
@@ -3548,7 +3713,7 @@ function renderBirth(mid){
   const R = state.lives[mid], L = R.L, st = lifeStratum(L);
   document.getElementById('life-'+mid).innerHTML = lifeHeadHtml(mid) + `
     <div class="sm-card birth-card">
-      <div class="px-frame">${pxLifeScene(L, 0)}<span class="px-cap">👶 ${lifeYearLabel(L.birth)}</span></div>
+      <div class="px-frame">${pxLifeScene(L, 0)}<span class="birth-star" aria-hidden="true">✦</span><span class="px-cap">👶 ${lifeYearLabel(L.birth)}</span></div>
       <div class="bc-name">${L.name}<small>${L.sex==='m'?'男':'女'}</small></div>
       <div class="bc-origin">生於${st.place}，${st.n}出身。</div>
       <div class="bc-odds">每 100 個同年出生的孩子，約 <b>${st.w}</b> 個有這樣的出身。</div>
@@ -3703,11 +3868,31 @@ function lifeTick(mid){
   const res = lifeStep(R.L, R.M, R.rng);
   renderLifeEvents(mid, R.L.log.slice(before));
   renderLifeHud(mid);
+  lifeReact(mid, res.events);
   if(lifeAfterStep(mid, res)) return;
   const base = 650 / state.lifeSpeed;
   /* 國策落到身上時停留較久，讓學生看清楚 */
   const hasPolicy = res.events.some(e=>e.pol !== undefined);
   lifeSchedule(mid, hasPolicy ? base*(state.lifeSpeed > 1 ? 10 : 5) : res.events.length ? base*2.2 : base);
+}
+/* 人物即時反應：好事跳起、難關發抖，得失由人物頭上升起；國策事件有詔書飄落 */
+function lifeReact(mid, events){
+  const sc = document.getElementById('lsc-'+mid);
+  const hit = events.filter(e=>e.eff);
+  if(REDUCED_MOTION || !sc || !hit.length) return;
+  const pol = hit.find(e=>e.pol !== undefined), e = pol || hit[hit.length-1];
+  const good = Object.values(e.eff).reduce((a,b)=>a+b, 0) >= 0;
+  sc.classList.remove('hop', 'shiver', 'edict');
+  void sc.offsetWidth;
+  sc.classList.add(good ? 'hop' : 'shiver');
+  if(pol) sc.classList.add('edict');
+  const box = document.createElement('div');
+  box.className = 'react';
+  box.innerHTML = `<span class="re-face">${good ? '😊' : '😟'}</span>` + (pol ? '<span class="re-edict">📜</span>' : '') +
+    Object.keys(e.eff).map((k,i)=>`<span class="re-n ${e.eff[k] > 0 ? 'up' : 'down'}" style="--i:${i}">${lifeStatMeta[k].ico} ${e.eff[k] > 0 ? '+' : ''}${e.eff[k]}</span>`).join('');
+  sc.querySelectorAll('.react').forEach(x=>x.remove());
+  sc.appendChild(box);
+  setTimeout(()=>box.remove(), 2000);
 }
 /* 回傳 true 表示人生暫停（抉擇、三十而立或辭世） */
 function lifeAfterStep(mid, res){
@@ -3761,6 +3946,7 @@ function pickLife(mid, idx){
   saveGame();
   renderLifeEvents(mid, L.log.slice(before));
   renderLifeHud(mid);
+  lifeReact(mid, [{eff:res.eff}]);
   const chips = effChips(res.eff);
   document.getElementById('lchoice-'+mid).innerHTML = `
     <div class="lc-result ${res.tone}">
@@ -3847,6 +4033,7 @@ function renderLifeEnd(mid){
       <div class="sm-next"><button class="btn ember" onclick="goTo(${missionIdx+2})">${isLast ? '前往終卷 →' : '下一個時代 →'}</button></div>
     </div>`;
   document.getElementById('lifeNote-'+mid).value = R.note || '';
+  watchGrow(document.getElementById('lend-'+mid));
 }
 /* 由自動儲存還原某一卷的眾生篇畫面 */
 function restoreLife(mid){
