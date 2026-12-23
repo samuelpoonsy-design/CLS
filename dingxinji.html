@@ -741,7 +741,7 @@
 
   /* ---------- 簡化版版面：首頁、一步一卡、精簡頂部欄 ---------- */
   body.on-hero #rail, body.on-hero #dashboard, body.on-hero #bgArt{display:none !important;}
-  section{padding:118px 20px 70px; justify-content:flex-start;}
+  section{padding:104px 20px 70px; justify-content:flex-start;}
   #rail{padding:7px 12px; gap:10px;}
   .dot{width:28px; height:28px; font-size:0.8rem;}
   #dashboard{top:44px; padding:6px 12px; gap:14px;}
@@ -752,35 +752,16 @@
 
   /* 首頁（版式參考「80億分之1」） */
   #hero{padding:56px 24px 40px; align-items:stretch; justify-content:center;}
-  .hx{max-width:1080px; width:100%; margin:0 auto; display:grid; grid-template-columns:1.05fr 0.95fr; gap:40px; align-items:start;}
+  .hx{max-width:1160px; width:100%; margin:0 auto; display:grid; grid-template-columns:0.9fr 1.1fr; gap:44px; align-items:center;}
   .hx-badge{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.74rem; color:var(--jade-deep); letter-spacing:0.02em;}
   body.on-hero{background-image:none;}
-  #hero .hx-title{font-size:clamp(4rem, 11vw, 7.4rem); line-height:0.98; letter-spacing:0.02em; margin:14px 0 22px; color:var(--ink); font-weight:900;}
+  #hero .hx-title{font-size:clamp(3.4rem, min(9vw, 15vh), 6.6rem); line-height:0.98; letter-spacing:0.02em; margin:14px 0 22px; color:var(--ink); font-weight:900;}
   #hero .hx-title em{font-style:normal; color:var(--vermillion);}
   .hx-tag{font-size:1.08rem; line-height:1.85; color:var(--ink-soft); max-width:30em; margin:0;}
-  .hx-stats{display:flex; gap:36px; margin:24px 0 8px; flex-wrap:wrap;}
-  .hx-stats b{display:block; font-size:1.9rem; line-height:1.1; font-variant-numeric:tabular-nums; color:var(--ink);}
-  .hx-stats span{font-size:0.78rem; color:var(--ink-soft);}
   .hx-sub{margin:24px 0 10px; font-size:0.8rem; color:var(--ink-soft);}
-  .hx-cards{display:grid; grid-template-columns:repeat(3,1fr); gap:12px;}
+  .hx-cards{display:grid; grid-template-columns:repeat(4,1fr); gap:12px;}
   .hx-right{display:flex; flex-direction:column; gap:16px;}
-  .hx-panel{background:var(--parchment); border:1px solid var(--line); border-radius:6px; padding:20px 22px; box-shadow:0 4px 18px var(--shadow);}
-  .hx-panel h3{font-size:1.15rem; margin:0;}
-  .hx-panel p{font-size:0.8rem; color:var(--ink-soft); margin:4px 0 12px;}
-  .hx-eras{list-style:none; margin:0; padding:0;}
-  .hx-eras li{display:grid; grid-template-columns:34px 1fr auto; gap:10px; align-items:center; padding:7px 4px; border-bottom:1px solid var(--line); font-size:0.9rem; transition:background .3s ease;}
-  .hx-eras li:last-child{border-bottom:none;}
-  .hx-eras li.on{background:var(--indigo-tint);}
-  .he-seal{width:30px; height:30px; border-radius:50%; border:1.5px solid var(--vermillion); color:var(--vermillion-deep); display:flex; align-items:center; justify-content:center; font-weight:700; font-family:"Kaiti TC","STKaiti",serif;}
-  .he-name small{display:block; font-size:0.72rem; color:var(--ink-soft); line-height:1.4;}
-  .he-year{font-size:0.76rem; color:var(--ink-soft); font-variant-numeric:tabular-nums;}
-  .hx-cta{max-width:520px; width:100%; margin:34px auto 0; display:flex; gap:10px; padding:10px; background:var(--parchment); border:1px solid var(--line); border-radius:8px; box-shadow:0 8px 24px var(--shadow);}
-  .hx-cta input{flex:1; min-width:0; border:none; background:transparent; font-size:1rem;}
-  .hx-cta input:focus{outline:none;}
   .hx-go{padding:12px 34px; font-size:1.1rem; letter-spacing:0.2em;}
-  .hx-links{display:flex; justify-content:center; align-items:center; gap:18px; flex-wrap:wrap; margin-top:14px; font-size:0.82rem; color:var(--ink-soft);}
-  .hx-links label{display:flex; gap:6px; align-items:center; cursor:pointer;}
-  .hx-links input{width:auto;}
   .hx-link{background:none; border:1px solid var(--line); border-radius:14px; padding:4px 12px; color:var(--ink-soft); font-family:inherit; font-size:0.8rem; cursor:pointer;}
   .hx-link:hover{border-color:var(--indigo); color:var(--indigo-deep);}
   .hx-foot{text-align:center; font-size:0.7rem; color:var(--ink-soft); margin-top:22px;}
@@ -847,19 +828,16 @@
     .sm-card.swap{animation:resultIn .35s ease-out;}
     .sm-opt{animation:optIn .35s ease-out both; animation-delay:calc(var(--i) * 0.06s);}
     .hx-title{animation:resultIn .7s ease-out;}
-    .hx-eras li{animation:optIn .4s ease-out both; animation-delay:calc(var(--i) * 0.07s);}
   }
   @media(max-width:860px){
     .hx{grid-template-columns:1fr; gap:24px;}
   }
   @media(max-width:600px){
-    section{padding:112px 16px 60px;}
+    section{padding:92px 16px 60px;}
     #hero{padding:36px 16px 30px;}
     #hero .hx-title{font-size:4.2rem;}
     .hx-tag{font-size:0.98rem;}
-    .hx-stats{gap:22px;}
-    .hx-stats b{font-size:1.5rem;}
-    .hx-cards{grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px;}
+    .hx-cards{grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px;}
     .hx-cards .pxc-info{padding:6px 7px 8px;}
     .hx-cards .pxc-name{font-size:0.78rem;}
     .hx-cards .pxc-sub{font-size:0.64rem;}
@@ -879,7 +857,6 @@
     .rl-t{display:none;}
     #resetLink{padding:3px 9px;}
     #dashboard{top:40px;}
-    .hx-cta{position:sticky; bottom:12px; z-index:5;}
   }
 
   /* 卷末結果一覽、國安知識、人生紀錄框 */
@@ -911,6 +888,53 @@
   .lh-log li.lg-death{color:var(--ink-soft); font-style:italic;}
   .lh-log li:first-child{background:linear-gradient(90deg, var(--indigo-tint), transparent);}
   @media (prefers-reduced-motion: no-preference){ .lh-log li:first-child{animation:optIn .35s ease-out;} }
+
+  /* 首頁：行動按鈕在首屏，城市圖為主角 */
+  .hx-cta{display:flex; gap:8px; padding:8px; margin-top:22px; max-width:440px; background:var(--parchment); border:1px solid var(--line); border-radius:10px; box-shadow:0 8px 24px var(--shadow);}
+  .hx-cta input{flex:1; min-width:0; border:none; background:transparent; font-size:1rem; padding:8px 12px;}
+  .hx-cta input:focus{outline:none;}
+  .hx-cta:focus-within{border-color:var(--vermillion);}
+  .hx-back{flex:1; min-width:0; padding:4px 12px; line-height:1.4;}
+  .hx-back b{display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .hx-back small, .hx-hint{color:var(--ink-soft); font-size:0.8rem;}
+  .hx-hint{margin:8px 0 0;}
+  .hx-text{background:none; border:none; padding:0; font:inherit; color:var(--vermillion-deep); text-decoration:underline; cursor:pointer;}
+  .hx-links{display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:14px; font-size:0.82rem; color:var(--ink-soft);}
+  .hx-links label{display:flex; gap:6px; align-items:center; cursor:pointer;}
+  .hx-links input{width:auto;}
+  .hx-eras{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,1fr); position:relative;}
+  .hx-eras::before{content:""; position:absolute; left:10%; right:10%; top:19px; height:2px; background:var(--line);}
+  .hx-eras button{position:relative; width:100%; background:none; border:none; padding:0 2px; font-family:inherit; color:var(--ink); cursor:pointer; text-align:center;}
+  .hx-eras b{display:block; font-size:0.86rem; margin-top:6px;}
+  .hx-eras small{font-size:0.74rem; color:var(--ink-soft);}
+  .he-seal{width:40px; height:40px; margin:0 auto; border-radius:50%; border:2px solid var(--line); background:var(--parchment); color:var(--ink-soft); display:flex; align-items:center; justify-content:center; font-weight:700; font-family:"Kaiti TC","STKaiti",serif; transition:all .3s ease;}
+  .hx-eras li.on .he-seal{background:var(--vermillion); border-color:var(--vermillion); color:#fff;}
+  .hx-more{max-width:1160px; width:100%; margin:44px auto 0;}
+  .hx-sub b{color:var(--vermillion-deep); font-variant-numeric:tabular-nums;}
+  /* 抉擇時城市圖縮細，令方案與蓋印按鈕同屏出現 */
+  .compact .sm-art{height:92px; display:flex; align-items:flex-end; margin-bottom:10px;}
+  .compact .sm-art .px-scene{flex:none;}
+  .compact .sm-art .px-cap{display:none;}
+  .compact .sm-seal{width:34px; height:34px; font-size:1rem;}
+  .compact .sm-head{margin-bottom:4px;}
+  .compact .sm-head h2{font-size:1.15rem;}
+  .compact .sm-pips{margin:4px 0 10px;}
+  .sm-next.sticky{position:sticky; bottom:10px; z-index:4; pointer-events:none;}
+  .sm-next.sticky .btn{pointer-events:auto; box-shadow:0 0 0 6px var(--parchment);}
+  .sm-next.sticky .btn[disabled]{opacity:1; background:var(--paper-deep); color:var(--ink-soft);}
+  .mshort{display:none;}
+  @media(max-width:600px){
+    .compact .sm-art{height:56px;}
+    .meter .mlabel{display:none;}
+    .mshort{display:inline; font-size:0.66rem; color:var(--ink-soft); white-space:nowrap;}
+    .meter{gap:3px;} .meter .mval{width:auto;}
+    #dashboard{flex-wrap:nowrap; justify-content:space-between; gap:6px; padding:6px 10px;}
+    #meterRow{flex-wrap:nowrap; gap:7px;}
+    .dash-btns{gap:4px;}
+    #codexBtn, #bookBtn{padding:2px 6px; font-size:0.66rem; white-space:nowrap;}
+    .hx-eras b{font-size:0.74rem;}
+    .hx-more{margin-top:30px;}
+  }
 </style>
 </head>
 <body>
@@ -953,8 +977,8 @@
 <div id="teacherPanel" role="dialog" aria-label="教師專區">
   <div class="teacher-inner">
     <h4>👩‍🏫 教師專區 · 全班抉擇彙整 <button onclick="closeTeacher()">✕</button></h4>
-    <p class="codex-intro">請學生完成旅程後，在終卷「領取結業卷軸」取得以 <b>TS2-</b>（舊版為 TS1-）開頭的代碼，交到 Google Classroom 或表單。把全班代碼貼到下方（每行一個，或以空格分隔），即可看到每個回合的選擇分佈、史料判斷正確率、分歧最大的回合，以及眾生篇的「班級碑林」與出身對照。所有運算都在本機進行，不會上傳任何資料。</p>
-    <textarea id="teacherIn" rows="5" placeholder="TS1-……&#10;TS1-……"></textarea>
+    <p class="codex-intro">請學生完成旅程後，在終卷「領取結業卷軸」取得以 <b>TS3-</b>開頭的代碼，交到 Google Classroom 或表單。把全班代碼貼到下方（每行一個，或以空格分隔），即可看到每個回合的選擇分佈、史料判斷正確率、分歧最大的回合，以及眾生篇的「班級碑林」與出身對照。所有運算都在本機進行，不會上傳任何資料。</p>
+    <textarea id="teacherIn" rows="5" placeholder="TS3-……&#10;TS3-……"></textarea>
     <div style="margin-top:10px; text-align:right;"><button class="btn ember" onclick="summarizeClass()">彙整</button></div>
     <div id="teacherOut"></div>
     <div class="tr-summary" style="margin-top:18px;">
@@ -993,34 +1017,25 @@
 <section id="hero" class="active" data-stop="0">
   <div class="hx">
     <div class="hx-left">
-      <div class="hx-badge">中國歷史 × 公民與社會發展 · 互動人生模擬 · 五個時代</div>
+      <div class="hx-badge">中國歷史 × 公民與社會發展 · 互動人生模擬</div>
       <h1 class="hx-title">時空<br>掌舵<em>人</em></h1>
-      <p class="hx-tag">由秦代嶺南走到改革開放的深圳特區。你先替國家定策，再投胎成為那個時代的一個普通人——在哪裡出生、成為誰的孩子，都無法選擇。</p>
-      <div class="hx-stats">
-        <div><b id="hxBorn">0</b><span>打開這頁後，全國出生的嬰兒</span></div>
-        <div><b>5</b><span>個時代 · 25 個抉擇 · 5 段人生</span></div>
+      <p class="hx-tag">先替國家定策，再投胎成為那個時代的一個普通人。<br>由秦代嶺南，走到 1980 年的深圳。</p>
+      <div id="hxCta"></div>
+      <div class="hx-links">
+        <label><input type="checkbox" id="lifeModeChk" checked onchange="state.lifeMode=this.checked"> 包含眾生篇</label>
+        <button class="hx-link" onclick="openTeacher()">👩‍🏫 教師專區</button>
       </div>
-      <div class="hx-sub">歷史長河中的人生</div>
-      <div class="hx-cards" id="hxCards"></div>
     </div>
     <div class="hx-right">
       <div class="px-frame hx-city" id="hxCity"></div>
-      <div class="hx-panel">
-        <h3>你將走過的五個時代</h3>
-        <p>每個時代：讀一段史料 · 作五個抉擇 · 活一生</p>
-        <ol class="hx-eras" id="hxEras"></ol>
-      </div>
+      <ol class="hx-eras" id="hxEras"></ol>
     </div>
   </div>
-  <div class="hx-cta">
-    <input type="text" id="charName" placeholder="你的名字（可留空）" maxlength="12" onkeydown="if(event.key==='Enter') startJourney()">
-    <button class="btn ember hx-go" onclick="startJourney()">出發</button>
+  <div class="hx-more">
+    <div class="hx-sub">歷史長河中的人生 <span>· 打開這頁後，全國已有 <b id="hxBorn">0</b> 個嬰兒出生</span></div>
+    <div class="hx-cards" id="hxCards"></div>
+    <p class="hx-foot">路德會協同中學公民與社會發展科 x 歷史科 · 出生人數按國家統計局 2024 年數據推算 · 出身比例與壽數屬教學推估</p>
   </div>
-  <div class="hx-links">
-    <label><input type="checkbox" id="lifeModeChk" checked onchange="state.lifeMode=this.checked"> 包含眾生篇（每卷之後活一生）</label>
-    <button class="hx-link" onclick="openTeacher()">👩‍🏫 教師專區</button>
-  </div>
-  <p class="hx-foot">路德會協同中學公民與社會發展科 x 歷史科 · 出生人數按國家統計局 2024 年數據推算 · 出身比例與壽數屬教學推估</p>
 </section>
 
 <div id="missionsRoot"></div>
@@ -1034,7 +1049,7 @@
     <div id="lifeHall"></div>
     <div class="sm-card">
       <div class="sm-label">📜 領取結業卷軸</div>
-      <input type="text" id="certName" placeholder="你的姓名">
+      <input type="text" id="certName" placeholder="班別及學號，例如 4A12">
       <div class="sm-next"><button class="btn ember" onclick="genCert()">生成卷軸</button></div>
       <div class="cert hidden" id="certBox">
         <span class="tag">結業卷軸</span>
@@ -1116,10 +1131,10 @@
 <script>
 /* ---------- 資料：邦本四維 ---------- */
 const meterMeta = {
-  fa:{name:'⚖️ 法治值'},
-  guo:{name:'🛡️ 國安穩定'},
-  min:{name:'💰 民生經濟'},
-  wen:{name:'🌸 文化凝聚'}
+  fa:{name:'⚖️ 法治值', short:'⚖️ 法治'},
+  guo:{name:'🛡️ 國安穩定', short:'🛡️ 國安'},
+  min:{name:'💰 民生經濟', short:'💰 民生'},
+  wen:{name:'🌸 文化凝聚', short:'🌸 文化'}
 };
 const state = {
   meters:{fa:50,guo:50,min:50,wen:50},
@@ -1127,7 +1142,7 @@ const state = {
   merit:0, inventory:[],
   revealed:{}, chosen:{}, stamped:{}, dlgIndex:{}, roundIndex:{}, typing:{}, missionStart:{}, missionMeritStart:{}, domainsFound:{},
   order:{}, bestCount:{}, quiz:{}, echoDone:{}, 
-  lives:{}, lifeMode:true, lifeSpeed:1, step:{}, lastResult:{}, echoHtml:{}, verdicts:{}
+  lives:{}, lifeMode:true, lifeSpeed:1, step:{}, lastResult:{}, echoHtml:{}, verdicts:{}, stop:0
 };
 /* 每回合的方案顯示次序隨機打亂：資料中最佳方案固定排在最後，若照原序顯示，學生很快會摸出「揀最後一個就啱」 */
 function optionOrder(rkey, options){
@@ -1196,29 +1211,29 @@ const missionData = [
   title:'嶺南初定：郡縣與教化', loc:'秦代 · 南海郡番禺縣 · 中央集權與郡縣制',
   context:'秦始皇統一六國後，派兵平定嶺南，於此設南海郡番禺縣——香港地區自此正式納入中國版圖。然而，中原法制與本地俚越風俗差異甚大，加上山林阻隔、交通不便，如何治理這片新附之地，成為你上任後的第一道難題。',
   knowledge:'郡縣制取代分封制，是秦代中央集權的重要基石，也奠定了此後兩千年中國「大一統」政治格局的雛形——香港自秦代納入南海郡番禺縣起，便已是中國版圖不可分割的一部分，這正是高中公民科探討香港憲制基礎時的歷史起點。「禮法並用」的治理智慧，也呼應了中華文化兼容並蓄的天下觀。',
-  scrollTitle:'史料卷軸 · 雲夢睡虎地秦簡（節錄大意）',
-  scrollText:'「……什伍連坐，度量衡、文字皆依秦制，不得自為……」\n——秦簡所載的什伍連坐與統一制度，反映秦代以嚴密法制鞏固中央集權的治理邏輯。',
+  scrollTitle:'史料卷軸 · 睡虎地秦簡《語書》（前227年）',
+  scrollText:'「古者，民各有鄉俗，其所利及好惡不同，或不便於民，害於邦。是以聖王作為法度，以矯端民心，去其邪僻，除其惡俗。」\n——南郡郡守騰發給屬縣的文書。大意：各地風俗不同，有些對百姓與國家不利，所以要訂立法度來統一。',
   item:{name:'秦篆量衡令牌', flavor:'刻著統一文字與度量衡的木牘，見證嶺南初定。', icon:'tablet'},
   rounds:[
-    { label:'法制推行方式', domains:['zhengzhi', 'guotu'], stampLabel:'蓋史料依據印', gated:false, options:[
-      {key:'A', speaker:'執政專員', label:'嚴刑峻法，強制推行', summary:'全面移植秦律，不作在地調適，並徵發勞役開鑿道路運河。', quote:'「亂世用重典，唯有嚴法方能鎮服四方。」', delta:{fa:2,guo:5,min:-3,wen:-5}, feedback:'秩序雖立，但越人風俗遭強行壓制，民怨積聚，「文化凝聚」與「民生經濟」明顯受損。'},
-      {key:'B', speaker:'文教與文化使者', label:'放任自治，不加干預', summary:'暫緩推行秦律與度量衡統一，尊重越人原有習俗。', quote:'「風俗不可強改，且容其自安。」', delta:{fa:-5,guo:-5,min:0,wen:3}, feedback:'地方自主雖獲一時安穩，但中央法制未能落地，「法治值」與「國安穩定」雙雙下滑。'},
-      {key:'C', speaker:'律令專員', label:'禮法並用，因地制宜', summary:'推行秦律基本框架，保留若干因地制宜條款；派文教官推廣文字度量衡，同時尊重越人風俗。', quote:'「禮法並用，方能法立而人心歸附。」', delta:{fa:5,guo:3,min:0,wen:5}, feedback:'法制得以確立，風俗亦獲尊重——這正是「禮法並用」的治理智慧，為嶺南長治久安奠定基礎。'}
+    { label:'法制推行方式', domains:['zhengzhi', 'guotu'], situation:'南海郡剛剛設立。官吏上書：越人各有鄉俗，秦律條文繁密，有些在當地難以執行。', options:[
+      {key:'A', label:'秦律全文，即日施行', summary:'各縣即時按秦律全文辦事，違者依律論處，以示天下一法。', delta:{fa:4,guo:3,min:-3,wen:-6}, feedback:'法度統一、政令即達；但官吏不通越語，百姓不明條文，觸法者眾，「文化凝聚」大跌。'},
+      {key:'B', label:'暫依越俗，十年再議', summary:'郡縣先收貢賦，民間糾紛交由越人長老按舊俗處理。', delta:{fa:-5,guo:-2,min:3,wen:5}, feedback:'民間安定，越人親近；但郡縣形同虛設，日後要推行法度更加困難，「法治值」受損。'},
+      {key:'C', label:'先頒要律，並設譯吏', summary:'先行戶籍、度量衡等要律，由譯吏向越人講解，其餘緩行。', delta:{fa:5,guo:2,min:-3,wen:1}, feedback:'既守住「一法度」，又給越人適應的時間；代價是譯吏與文書開支不少，「民生經濟」稍受影響。'}
     ]},
-    { label:'徵役與交通建設', domains:['shehui', 'ziyuan'], situation:'為連通中原與嶺南，秦廷徵發民伕開鑿靈渠、修築馳道，工程浩大，民伕死傷枕藉，沿途郡縣糧秣轉運壓力沉重。度支專員憂心民力難以為繼，執政專員則堅持工程不可中斷。', stampLabel:'蓋史料依據印', gated:false, options:[
-      {key:'A', speaker:'度支專員', label:'暫緩工程，休養民力', summary:'立即停止靈渠與馳道工程，讓民伕返鄉休息，日後再議。', quote:'「民力已竭，若不休養，恐生民變。」', delta:{fa:0,guo:-3,min:3,wen:2}, feedback:'民力稍緩，但南北交通遲遲未通，中央對嶺南的掌控力，「國安穩定」持續受限。'},
-      {key:'B', speaker:'執政專員', label:'嚴令趕工，不恤民力', summary:'不顧民伕死傷，嚴令限期完工，違者連坐。', quote:'「工程一日不成，南疆一日不穩，敢有懈怠者斬！」', delta:{fa:2,guo:5,min:-6,wen:-3}, feedback:'交通雖提前打通，但民伕死傷慘重，民怨沸騰，「民生經濟」與「文化凝聚」大幅受損。'},
-      {key:'C', speaker:'度支專員', label:'分段施工，以工代賑', summary:'將工程分段推進，並發放糧餉「以工代賑」，兼顧交通建設與民力恢復。', quote:'「工程可緩，民心不可失；以工代賑，兩全其美。」', delta:{fa:2,guo:3,min:3,wen:2}, feedback:'靈渠、馳道次第完工，民伕亦得溫飽——「以工代賑」的智慧，讓建設與民生並行不悖。'}
+    { label:'徵役與交通建設', domains:['shehui', 'ziyuan'], situation:'五嶺阻隔，糧餉難以運到嶺南。朝廷要開鑿靈渠，連接湘江與灕江，但沿途民力已十分緊張。', options:[
+      {key:'A', label:'停工三年，先養民力', summary:'民伕全部返鄉耕作，軍糧暫由人力翻山越嶺接濟。', delta:{fa:-1,guo:-5,min:4,wen:2}, feedback:'百姓得以休息；但糧道不通，嶺南守軍補給困難，「國安穩定」明顯下滑。'},
+      {key:'B', label:'增派民伕，一年完工', summary:'加倍徵調沿途民伕，日夜輪班，務求在雨季前通航。', delta:{fa:2,guo:6,min:-7,wen:-3}, feedback:'水道迅速貫通，軍糧直達嶺南；但農田荒廢、民怨四起，「民生經濟」重挫。'},
+      {key:'C', label:'分段開鑿，發糧代賑', summary:'按農時分段動工，民伕做工可領口糧，工期因而延長。', delta:{fa:2,guo:-1,min:3,wen:2}, feedback:'民伕不誤農時，又有口糧，工程得以持續；代價是工期較長，守軍的糧餉仍要緊張一段日子。'}
     ]},
-    { label:'移民實邊政策', domains:['guotu', 'shehui', 'wenhua'], situation:'秦廷議決遷徙中原罪犯、商人與貧民南下嶺南「與越雜處」，充實邊地人口。文教與文化使者關注移民與百越原居民能否和睦共處，律令專員則須確立移民與原居民的法律地位。', stampLabel:'蓋史料依據印', gated:false, options:[
-      {key:'A', speaker:'律令專員', label:'移民凌駕，越人為役', summary:'規定移民享有優先土地與法律地位，百越原居民淪為附庸勞役。', quote:'「移民乃我族之本，越人自當為其所用。」', delta:{fa:3,guo:2,min:2,wen:-6}, feedback:'移民雖迅速站穩腳跟，但百越原居民淪為次等，「文化凝聚」嚴重受損，埋下長期民族矛盾。'},
-      {key:'B', speaker:'文教與文化使者', label:'禁止通婚，隔離而治', summary:'嚴禁移民與越人通婚往來，兩族分居而治，互不干涉。', quote:'「兩族風俗迥異，不如分居而治，各安其份。」', delta:{fa:-2,guo:-3,min:-2,wen:0}, feedback:'表面相安無事，實則兩族長期隔閡，難以真正融合，「國安穩定」與「民生經濟」皆未見起色。'},
-      {key:'C', speaker:'執政專員', label:'雜居通婚，一視同仁', summary:'鼓勵移民與越人雜居通婚，法律上一視同仁，共享土地與資源。', quote:'「與越雜處，一視同仁，方能化異為同。」', delta:{fa:3,guo:3,min:3,wen:5}, feedback:'移民與百越逐漸融合，嶺南人口日增，經濟漸興——這正是後世嶺南族群融合的歷史根源。'}
+    { label:'移民實邊政策', domains:['guotu', 'shehui', 'wenhua'], situation:'朝廷把中原人口遷往嶺南。《史記》記載，移民「與越雜處」。新來的移民與世居的越人，應該怎樣相處？', options:[
+      {key:'A', label:'移民授田，越人代耕', summary:'移民分得熟地，由越人代為耕作，以吸引更多人南下。', delta:{fa:-1,guo:2,min:4,wen:-7}, feedback:'移民很快站穩腳跟，糧產上升；但越人失去土地，積怨日深，「文化凝聚」重挫。'},
+      {key:'B', label:'劃分村落，各有市集', summary:'移民與越人分區居住，由官吏居中傳話，避免爭執。', delta:{fa:3,guo:2,min:-2,wen:-3}, feedback:'爭執減少，管理清楚；但兩族長年互不往來，互相猜疑，買賣亦難以做大。'},
+      {key:'C', label:'同村共井，許可通婚', summary:'兩族編入同一戶籍，同村居住，爭田爭水由縣吏裁斷。', delta:{fa:-2,guo:1,min:2,wen:4}, feedback:'起初爭訟增多，縣吏疲於應付；但日子久了，兩族互通有無，嶺南族群逐漸融和。'}
     ]},
-    { label:'羈縻部族首領', domains:['zhengzhi', 'junshi'], situation:'深山中仍有百越部族首領未完全臣服，時而反抗秦吏。執政專員須決定如何處置這些「化外」勢力，以穩定嶺南全局。', stampLabel:'蓋史料依據印', gated:false, options:[
-      {key:'A', speaker:'執政專員', label:'派兵清剿，斬草除根', summary:'派遣重兵深入山林，武力鎮壓所有未臣服部族。', quote:'「不服王化者，唯有兵戈以服之。」', delta:{fa:-2,guo:3,min:-5,wen:-6}, feedback:'部分部族雖被鎮壓，但山林游擊不斷，秦軍疲於奔命，「民生經濟」與「文化凝聚」持續流失。'},
-      {key:'B', speaker:'度支專員', label:'置之不理，任其自生自滅', summary:'對深山部族不聞不問，任由其自治自理。', quote:'「山高路遠，何必勞師遠征？」', delta:{fa:-3,guo:-5,min:0,wen:2}, feedback:'表面無事，但邊防隱患未除，中央權威在深山地帶形同虛設，「法治值」與「國安穩定」下滑。'},
-      {key:'C', speaker:'律令專員', label:'冊封首領，以夷制夷', summary:'冊封歸順的部族首領為地方吏員，賦予有限自治權，以夷制夷、以撫代剿。', quote:'「冊封其酋，以夷制夷，不戰而屈人之兵，方為上策。」', delta:{fa:3,guo:5,min:2,wen:5}, feedback:'羈縻政策奏效，部族首領歸心，嶺南終告底定——這正是後世歷代治理邊疆民族的重要智慧源頭。'}
+    { label:'山林部族的歸附', domains:['zhengzhi', 'junshi'], situation:'仍有部族不肯歸附。秦軍不熟地形，《淮南子》說越人「皆入叢薄中」，雙方長期相持。', options:[
+      {key:'A', label:'封鎖山口，迫其歸附', summary:'派大軍守住各處山口，斷絕鹽糧往來，直至部族出山。', delta:{fa:2,guo:4,min:-5,wen:-4}, feedback:'山口固守，外圍安穩；但越人熟悉山林，封鎖耗費巨大，部族對朝廷更加反感。'},
+      {key:'B', label:'劃定界線，互不相犯', summary:'以山口為界，部族自理其事，郡縣只管平地城邑。', delta:{fa:-4,guo:-2,min:4,wen:3}, feedback:'省下軍費，邊界一時平靜；但政令止於山口，郡縣始終管不到山區。'},
+      {key:'C', label:'授官首領，許其自理', summary:'首領接受秦官印，按年朝貢，仍可按舊俗管理本族。', delta:{fa:-2,guo:4,min:1,wen:2}, feedback:'首領願意歸附，山區漸趨安定；代價是部分地方不能完全按秦律辦事，「法治值」稍降。'}
     ]}
   ]
 },
@@ -1231,25 +1246,25 @@ const missionData = [
   scrollText:'「諸化外人，同類自相犯者，各依本俗法；異類相犯者，以法律論。」\n——唐律容許外商依本俗自理內部糾紛，異族相犯則依唐律論處，體現開放與法治並存的氣度。',
   item:{name:'番坊敕令拓本', flavor:'屯門市舶敕令的拓印，記錄開放與治安並重的智慧。', icon:'stamp'},
   rounds:[
-    { label:'番坊管理體制', domains:['shehui', 'wenhua'], stampLabel:'蓋史料依據印', gated:false, options:[
-      {key:'A', speaker:'度支專員', label:'全面開放，不設監管', summary:'任由番坊自治，不設市舶司稅收與治安監管。', quote:'「開放通商，利莫大焉，何必自縛？」', delta:{fa:-3,guo:-5,min:3,wen:5}, feedback:'商貿與文化交流蓬勃，但走私與治安風險上升，「國安穩定」明顯下滑。'},
-      {key:'B', speaker:'執政專員', label:'嚴格鎖港，重兵戒備', summary:'限制外商往來，屯門重兵駐守，大幅收緊貿易。', quote:'「海防為重，寧可少些商賈，不可讓宵小可乘之機。」', delta:{fa:2,guo:5,min:-6,wen:-3}, feedback:'海防雖固，但貿易萎縮、番坊生計受挫，「民生經濟」與「文化凝聚」大幅受損。'},
-      {key:'C', speaker:'律令專員', label:'訂立《番坊管理敕令》', summary:'設市舶司統一徵稅與管理，屯門駐軍護航貿易，同時容許番坊依本俗自理內部事務。', quote:'「立敕令以定規矩，開海路以通有無，二者可並行不悖。」', delta:{fa:5,guo:3,min:5,wen:3}, feedback:'秩序、稅收、文化交流三者兼顧——這正是唐代「兼收並蓄」大國氣度的體現。'}
+    { label:'番坊管理體制', domains:['shehui', 'wenhua'], situation:'番商聚居廣州，語言、信仰、習俗各異。地方官問：番坊之內的事務，應該由誰來管？', options:[
+      {key:'A', label:'坊內坊外，全歸番長', summary:'由番商推舉番長，一切糾紛與稅務都由番長作主。', delta:{fa:-6,guo:-2,min:4,wen:4}, feedback:'番商方便，生意興旺；但本地人與番商起爭執時無法可依，「法治值」大跌。'},
+      {key:'B', label:'撤去番長，全歸州縣', summary:'坊內大小事務一律由州縣官吏按照唐律直接處理。', delta:{fa:4,guo:3,min:-4,wen:-5}, feedback:'法度一致；但官吏不懂番語與本俗，連家事也要告官，番商漸生去意。'},
+      {key:'C', label:'番長理坊，州縣掌律', summary:'同族糾紛由番長按本俗處理，涉及異族便交州縣審理。', delta:{fa:4,guo:1,min:-2,wen:2}, feedback:'正合《唐律》「同類依本俗，異類依法律」的原則；代價是要增設通譯與文書，開支上升。'}
     ]},
-    { label:'屯門鎮駐軍規模', domains:['junshi', 'guotu'], situation:'屯門鎮地當要衝，朝廷須決定駐軍規模。兵力過少恐難禦海寇，兵力過多則耗費軍餉、擾民生。', stampLabel:'蓋史料依據印', gated:false, options:[
-      {key:'A', speaker:'執政專員', label:'重兵長駐，不計軍費', summary:'大興屯門駐軍，不惜耗費國庫。', quote:'「海防重於一切，軍費在所不惜。」', delta:{fa:0,guo:6,min:-6,wen:-2}, feedback:'海防固若金湯，但軍費耗費過巨，「民生經濟」重挫。'},
-      {key:'B', speaker:'度支專員', label:'裁減駐軍，節省軍費', summary:'大幅裁減屯門駐軍，以節省開支。', quote:'「軍費浩繁，不如裁軍節流。」', delta:{fa:0,guo:-6,min:3,wen:0}, feedback:'國庫暫緩壓力，但海防空虛，海寇趁虛而入的風險大增，「國安穩定」下滑。'},
-      {key:'C', speaker:'執政專員', label:'寓兵於民，兵農合一', summary:'採府兵制，寓兵於農，平時屯田，戰時徵召。', quote:'「兵農合一，寓兵於民，既固海防，又省軍費。」', delta:{fa:3,guo:5,min:3,wen:0}, feedback:'屯門鎮兵力可持續維持，海防與財政得以兼顧——府兵制的智慧，正是唐代軍事制度的重要創舉。'}
+    { label:'屯門鎮駐軍規模', domains:['junshi', 'guotu'], situation:'屯門扼守珠江口，番舶必經。駐軍的糧食要靠內地運來，糧船常受風浪所阻。', options:[
+      {key:'A', label:'加派重兵，糧餉內運', summary:'駐軍增至原來兩倍，所需糧餉全數由內地水路運來。', delta:{fa:0,guo:6,min:-7,wen:-1}, feedback:'海防固若金湯；但糧餉耗費驚人，遇上風浪更會斷糧，「民生經濟」重挫。'},
+      {key:'B', label:'精簡駐軍，有警增援', summary:'只留少量守軍瞭望，遇有警報才由廣州調兵支援。', delta:{fa:1,guo:-5,min:5,wen:0}, feedback:'省下大筆軍費；但援兵遠水難救近火，海路一有變故便應付不來。'},
+      {key:'C', label:'定額駐軍，就地屯田', summary:'兵額不增不減，守軍輪流開墾荒地，自給部分軍糧。', delta:{fa:1,guo:3,min:2,wen:-1}, feedback:'守軍有糧，不必全靠內運；代價是偶爾與鄉民爭用水土，需要官府調停。'}
     ]},
-    { label:'市舶司關稅則例', domains:['jingji', 'haiwai'], situation:'市舶司統一徵稅後，關稅稅率該如何釐定？稅率過高恐令番商卻步，過低則國庫收益有限。', stampLabel:'蓋史料依據印', gated:false, options:[
-      {key:'A', speaker:'度支專員', label:'輕稅招徠，不計庫收', summary:'大幅降低關稅，以招徠更多番商。', quote:'「稅輕則商聚，何必計較一時稅收？」', delta:{fa:-2,guo:0,min:2,wen:5}, feedback:'番商雲集，文化交流興盛，然而國庫關稅收入銳減，「民生經濟」未如預期增長。'},
-      {key:'B', speaker:'執政專員', label:'重稅盤剝，充盈國庫', summary:'大幅提高關稅，榨取最大稅收。', quote:'「番商求利而來，重稅何妨？」', delta:{fa:0,guo:0,min:5,wen:-5}, feedback:'短期稅收大增，但番商紛紛轉往他港，長遠而言「文化凝聚」與商貿活力受損。'},
-      {key:'C', speaker:'律令專員', label:'則例分級，依貨論稅', summary:'依貨物種類與價值訂立分級稅則，量力而徵。', quote:'「則例分明，依貨論稅，商賈與國庫兩利。」', delta:{fa:5,guo:2,min:5,wen:2}, feedback:'稅則清晰公平，商賈樂於前來，國庫稅收亦穩步增長——這正是唐代市舶司制度化管理的智慧。'}
+    { label:'市舶司關稅則例', domains:['jingji', 'haiwai'], situation:'番舶帶來香藥、珠寶，也帶來日用雜貨。廣州要定下一套收稅的規矩。', options:[
+      {key:'A', label:'一律減半，廣招番舶', summary:'不分貨物一律減稅，吸引番舶捨他港而來廣州。', delta:{fa:-2,guo:-1,min:-1,wen:5}, feedback:'番舶雲集，交流頻繁；但珍貴香藥也大幅減稅，官府收入反而下降。'},
+      {key:'B', label:'一律加倍，充實海防', summary:'不分貨物一律加稅，所得專款用於海防與驛道。', delta:{fa:1,guo:4,min:-4,wen:-4}, feedback:'海防經費充足；但薄利的日用貨物無利可圖，番舶紛紛轉往他港。'},
+      {key:'C', label:'分列貨類，各定稅率', summary:'香藥珠寶稅率較高，日用貨物較低，稅目張榜公布。', delta:{fa:4,guo:-1,min:4,wen:-1}, feedback:'稅目清楚，商人心中有數；代價是逐船查驗費時，須抽調人手，偶有番商抱怨等候太久。'}
     ]},
-    { label:'番商宗教與婚俗融入', domains:['wenhua', 'shehui'], situation:'番坊中信奉伊斯蘭教、祆教等異域宗教的商人日增，並有番商欲與本地人通婚定居。文教與文化使者須議定政策。', stampLabel:'蓋史料依據印', gated:false, options:[
-      {key:'A', speaker:'文教與文化使者', label:'禁止異教，不准通婚', summary:'嚴禁番商在境內傳教，亦不准與本地人通婚。', quote:'「異教異俗，不可使其蔓延。」', delta:{fa:-2,guo:2,min:-3,wen:-5}, feedback:'表面維持「純正」，實則番商離心，貿易與文化交流雙雙受挫。'},
-      {key:'B', speaker:'度支專員', label:'全然放任，不加規範', summary:'對番坊宗教與婚俗全然不加干涉或登記管理。', quote:'「信仰婚俗，悉聽尊便，官府何必多管？」', delta:{fa:-5,guo:-2,min:3,wen:3}, feedback:'番坊自治雖獲好感，但缺乏管理令部分糾紛無從仲裁，「法治值」下滑。'},
-      {key:'C', speaker:'文教與文化使者', label:'容教許婚，依法登記', summary:'容許番商保有信仰並與本地人通婚，但須向官府登記備案。', quote:'「兼容並蓄，依法備案，方顯大國氣度。」', delta:{fa:3,guo:2,min:3,wen:6}, feedback:'番坊安居樂業，中外通婚漸成風氣——這正是唐代「胡漢交融」盛世氣象的生動寫照。'}
+    { label:'番商落戶與通婚', domains:['wenhua', 'shehui'], situation:'不少番商在廣州住了多年，想建寺禮拜，也想與本地人成家。鄉鄰有人歡迎，有人擔心。', options:[
+      {key:'A', label:'只准經商，不准落戶', summary:'番商隨季風來去，不得購地、成婚或在坊內建寺。', delta:{fa:3,guo:3,min:-5,wen:-4}, feedback:'管理簡單；但番商無法安居，不少人把生意帶走，廣州漸見冷清。'},
+      {key:'B', label:'來去成家，悉聽尊便', summary:'官府不設限制，也不作登記，由番商與鄉里自行商量。', delta:{fa:-5,guo:-2,min:3,wen:5}, feedback:'往來融洽；但婚姻、財產全無紀錄，一旦有爭執，官府無從判斷。'},
+      {key:'C', label:'登記戶口，准其成家', summary:'在官府登記之後，可以建寺、成婚，並須遵守唐律。', delta:{fa:3,guo:1,min:-2,wen:3}, feedback:'番商安心落戶，有事亦有案可查；代價是登記造冊需要人手與經費。'}
     ]}
   ]
 },
@@ -1262,56 +1277,56 @@ const missionData = [
   scrollText:'北宋政府接手交子發行後，規定須備有約三分之一的鈔本（準備金）方可流通，並限定發行總額，以維持交子的信用與幣值穩定。',
   item:{name:'交子鈔本', flavor:'一枚保存完好的北宋紙鈔，信用未失。', icon:'note'},
   rounds:[
-    { label:'交子準備金比例', domains:['jinrong', 'jingji'], stampLabel:'蓋史料依據印', gated:false, options:[
-      {key:'A', speaker:'執政專員', label:'大量超發，應急軍費', summary:'不顧準備金比例，大量加印交子以應付開支。', quote:'「軍費告急，先印鈔應急，後患且待後論。」', delta:{fa:-3,guo:-3,min:-6,wen:0}, feedback:'交子迅速貶值，通貨膨脹侵蝕民生，「民生經濟」與「國安穩定」同步惡化——正是「不誠信商道」的教訓。'},
-      {key:'B', speaker:'文教與文化使者', label:'拒用紙幣，固守鐵錢', summary:'堅持笨重鐵錢，限制海外貿易規模，不予創新。', quote:'「祖宗成法不可輕廢，鐵錢雖重，穩妥為上。」', delta:{fa:0,guo:0,min:-5,wen:-3}, feedback:'雖無通脹之虞，但交易成本高昂、錯失海外貿易良機，「民生經濟」與「文化凝聚」停滯不前。'},
-      {key:'C', speaker:'度支專員', label:'恪守準備金，規範瓷路貿易', summary:'依約三分之一準備金發行交子，並設市舶司規範茶絲瓷貿易與稅收。', quote:'「量入為出，鈔本三一，方能取信於民。」', delta:{fa:3,guo:2,min:6,wen:3}, feedback:'誠信立本，貿易暢旺——「義利之辨」的智慧，讓經濟繁榮與信用穩固並行不悖。'}
+    { label:'交子的發行數量', domains:['jinrong', 'jingji'], situation:'邊境軍費告急，有人提議多印交子應付。但庫中的鐵錢，只夠應付約三成兌換。', options:[
+      {key:'A', label:'加印一倍，先解軍需', summary:'趁交子信用正好，加印一倍應付軍費，日後再補鐵錢。', delta:{fa:-3,guo:4,min:-6,wen:2}, feedback:'軍費即時有着落；但市面交子太多，人人爭相兌換鐵錢，幣值急跌。'},
+      {key:'B', label:'停發紙幣，重用鐵錢', summary:'收回市面上的交子，買賣一律使用鐵錢，杜絕濫發。', delta:{fa:4,guo:1,min:-5,wen:0}, feedback:'再無濫發之憂；但鐵錢沉重，遠途生意難做，商業活動大減。'},
+      {key:'C', label:'限額發行，按期換界', summary:'按庫存鐵錢訂明發行上限，每界期滿換發新券。', delta:{fa:4,guo:-2,min:4,wen:0}, feedback:'交子信用穩固，商旅便利；代價是不能靠印鈔應急，軍費要另想辦法。'}
     ]},
-    { label:'海外貿易船引配額', domains:['haiwai', 'jingji', 'shenhai'], situation:'市舶司對出海貿易商船發放「船引」（許可證），數量該如何管制？', stampLabel:'蓋史料依據印', gated:false, options:[
-      {key:'A', speaker:'度支專員', label:'船引不設限，自由出海', summary:'取消船引配額限制，任何商船皆可自由出海貿易。', quote:'「貿易自由，何必設限？」', delta:{fa:-5,guo:-3,min:5,wen:3}, feedback:'貿易蓬勃一時，但走私與海盜船隻混雜其中難以稽查，「國安穩定」與「法治值」受損。'},
-      {key:'B', speaker:'執政專員', label:'嚴格限額，寧缺勿濫', summary:'大幅削減船引發放數量，僅許少數官商出海。', quote:'「商船氾濫難管，不如嚴格限額。」', delta:{fa:2,guo:3,min:-6,wen:-3}, feedback:'管理雖見成效，但海外貿易萎縮，商賈怨聲載道，「民生經濟」與「文化凝聚」下滑。'},
-      {key:'C', speaker:'律令專員', label:'船引登記，按額核發', summary:'建立船引登記制度，依港口容量與商船信譽核發配額。', quote:'「按額核發，有序管理，方能行之久遠。」', delta:{fa:5,guo:3,min:5,wen:2}, feedback:'海外貿易井然有序，港口秩序與商貿活力兼備——這正是宋代市舶制度成熟的體現。'}
+    { label:'出海公憑的發放', domains:['haiwai', 'jingji', 'shenhai'], situation:'宋代商船出海，要先領取「公憑」，列明貨物與目的地。申請的商人愈來愈多。', options:[
+      {key:'A', label:'不用公憑，自由出海', summary:'取消申領手續，任何商船備好貨物便可以揚帆。', delta:{fa:-5,guo:-4,min:6,wen:3}, feedback:'海貿空前熱鬧；但官府不知船隻去向，違禁貨物也混了出去。'},
+      {key:'B', label:'公憑只發，官方船隊', summary:'民間商人把貨物交由官船代運，統一往返海外各國。', delta:{fa:3,guo:4,min:-6,wen:-3}, feedback:'容易管理；但官船數量有限，手續繁複，大批民間海商失去生計。'},
+      {key:'C', label:'有人作保，方發公憑', summary:'須由三名富戶擔保，列明貨物去處，回港時再核對。', delta:{fa:4,guo:2,min:1,wen:-2}, feedback:'與宋代《編敕》的做法相近，貿易有序；代價是小商人難覓保人，出海機會較少。'}
     ]},
-    { label:'汴京物價與囤積居奇', domains:['liangshi', 'shehui'], situation:'汴京米糧因富商囤積居奇，價格飛漲，民怨四起。度支專員須決定平抑物價之法。', stampLabel:'蓋史料依據印', gated:false, options:[
-      {key:'A', speaker:'執政專員', label:'放任市場，不加干預', summary:'堅信市場自會調節，不設任何平抑措施。', quote:'「物價漲跌，市場自有其道。」', delta:{fa:0,guo:-5,min:-5,wen:-2}, feedback:'米價持續飛漲，民生困苦，民怨累積，「國安穩定」與「民生經濟」雙雙下滑。'},
-      {key:'B', speaker:'律令專員', label:'強制徵收，平價配售', summary:'強行徵收富商糧倉存糧，由官府平價配售。', quote:'「糧價失控，唯有強徵平糶。」', delta:{fa:-5,guo:2,min:2,wen:-3}, feedback:'米價暫時回穩，但強徵引發商界不滿與法治爭議，「法治值」明顯受損。'},
-      {key:'C', speaker:'度支專員', label:'設常平倉，豐年儲糧', summary:'設立常平倉制度，豐年購入儲糧、荒年平價拋售，調節供需。', quote:'「常平倉制，豐儲歉糶，方是長治久安之道。」', delta:{fa:3,guo:3,min:5,wen:2}, feedback:'米價漸趨平穩，民生獲得保障——常平倉制度正是中國古代「調節供需、以豐補歉」治理智慧的典範。'}
+    { label:'汴京米價高漲', domains:['liangshi', 'shehui'], situation:'秋收欠佳，汴京米價一個月內升了一倍。米商說路途難行，百姓說有人囤糧。', options:[
+      {key:'A', label:'限定米價，違者重罰', summary:'官府張榜定價，米商不得以高於官價的價錢出售。', delta:{fa:-1,guo:2,min:-4,wen:1}, feedback:'價錢表面回落；但米商嫌無利可圖，索性不運米入京，米舖反而空空如也。'},
+      {key:'B', label:'任由買賣，讓價自平', summary:'官府不插手，相信高價自會吸引各地米商運糧入京。', delta:{fa:2,guo:-4,min:1,wen:1}, feedback:'數月後米糧陸續運到；但這段日子貧苦人家買不起米，城中人心不穩。'},
+      {key:'C', label:'開倉平糶，秋後補糧', summary:'先以常平倉存糧低價出售，待豐收時再買回補足。', delta:{fa:-1,guo:3,min:3,wen:1}, feedback:'米價回穩，百姓安心；代價是糧食層層經手，須嚴防官吏從中取利。'}
     ]},
-    { label:'香港採珠製鹽稅收', domains:['ziyuan', 'jingji'], situation:'香港地區的大埔採珠業與屯門一帶製鹽業日漸興旺，朝廷須決定如何徵稅與管理這些地方產業。', stampLabel:'蓋史料依據印', gated:false, options:[
-      {key:'A', speaker:'律令專員', label:'官營壟斷，重稅徵榷', summary:'將採珠、製鹽收歸官營壟斷，課以重稅。', quote:'「山海之利，豈可假手於民？」', delta:{fa:0,guo:2,min:3,wen:-5}, feedback:'國庫稅收增加，但漁民鹽戶生計大受打擊，「文化凝聚」與地方民心受損。'},
-      {key:'B', speaker:'文教與文化使者', label:'放任自產自銷，不加課稅', summary:'對採珠製鹽業完全不加管理課稅。', quote:'「民生小利，何必徵稅擾民？」', delta:{fa:-3,guo:0,min:-3,wen:2}, feedback:'民間雖獲喘息，但官府坐失財源，長遠而言難以支持地方建設，「民生經濟」停滯。'},
-      {key:'C', speaker:'度支專員', label:'官督民營，合理抽稅', summary:'採「官督民營」模式，容許民間經營，依比例合理抽稅。', quote:'「官督民營，稅賦合理，民生與國用兩不誤。」', delta:{fa:3,guo:2,min:5,wen:3}, feedback:'採珠製鹽業穩步發展，稅收亦見增長——香港地區的海洋經濟基礎，正由此奠定。'}
+    { label:'採珠與製鹽的稅收', domains:['ziyuan', 'jingji'], situation:'沿海採珠、煮鹽是當地人的生計。朝廷想增加收入，但海產與鹽田時好時壞。', options:[
+      {key:'A', label:'收歸官營，僱民生產', summary:'珠池與鹽場由官府經營，漁民鹽戶領取固定工錢。', delta:{fa:2,guo:3,min:-3,wen:-5}, feedback:'官府收入穩定；但漁民鹽戶失去自主，收成再好也與自己無關，怨聲漸起。'},
+      {key:'B', label:'免稅三年，任民自營', summary:'官府不設管理，讓民間自行開採，自行買賣。', delta:{fa:-4,guo:-1,min:3,wen:3}, feedback:'民間歡迎，產量上升；但人人爭採，水面與鹽田常起糾紛，無人裁斷。'},
+      {key:'C', label:'民間自營，按收成繳', summary:'珠戶鹽戶自行生產，每年按實際收成繳納一定比例。', delta:{fa:2,guo:-1,min:3,wen:1}, feedback:'豐年多繳、歉年少繳，生計較有保障；代價是官府收入時高時低，海防經費較難預算。'}
     ]}
   ]
 },
 {
   id:'m4', juan:'卷四', era:'清', chapterTag:'第二章 · 海上絲路的繁榮與近現代轉向',
   title:'虎門烽煙：存亡與氣節', loc:'清代 · 虎門銷煙 · 鴉片戰爭 ·《南京條約》',
-  context:'鴉片走私氾濫，白銀外流，國力日衰。林則徐奉命赴廣東禁煙，虎門銷煙震動中外，卻招致英國以武力發動鴉片戰爭。清政府戰敗，被迫簽訂《南京條約》，割讓香港島。你必須從這段沉痛歷史中，汲取對主權與國力的深刻反思。',
+  context:'鴉片走私氾濫，白銀外流，國力日衰。林則徐奉命赴廣東禁煙，虎門銷煙震動中外，卻招致英國以武力發動鴉片戰爭。清政府戰敗，被迫簽訂《南京條約》，割讓香港島。現在，你回到戰爭前後的關鍵時刻，重新審視每一個決定。',
   knowledge:'鴉片戰爭與《南京條約》是初中中國歷史科的重要課題，標誌著中國近代史的開端與香港被英國佔領的起點；高中公民科則透過這段歷史，說明國家於1997年恢復對香港行使主權的歷史必然性與正當性。林則徐的氣節，正是中華文化「捨生取義」「知恥而後勇」精神的具體體現。',
-  scrollTitle:'史料卷軸 · 林則徐奏摺與《南京條約》節錄',
+  scrollTitle:'史料卷軸 · 林則徐《諭各國夷人呈繳煙土稿》與《南京條約》',
   scrollText:'林則徐：「若鴉片一日未絕，本大臣一日不回，誓與此事相始終，斷無中止之理。」\n《南京條約》（1842）：中國割讓香港島予英國，開放五口通商，並賠款二千一百萬銀元。',
   item:{name:'林公奏摺抄本', flavor:'抄錄林則徐奏摺的片段，銘記氣節與教訓。', icon:'memo'},
   rounds:[
-    { label:'禁煙立場的歷史反思', domains:['zhengzhi', 'shehui', 'shengwu'], stampLabel:'蓋史料依據印', gated:false, options:[
-      {key:'A', speaker:'度支專員', label:'歸咎禁煙，主張妥協求和', summary:'認為戰爭全因禁煙操之過急，主張及早屈辱求和以避戰禍。', quote:'「戰事糜費甚巨，及早求和，保全元氣。」', delta:{fa:-3,guo:-5,min:2,wen:-6}, feedback:'求和雖暫緩戰事，卻抹煞禁煙的正當性，「文化凝聚」與「國安穩定」大受打擊——這並非歷史應有的教訓。'},
-      {key:'B', speaker:'執政專員', label:'不顧國力，力主死戰到底', summary:'無視雙方國力與軍備的巨大差距，主張不惜一切代價強硬對抗。', quote:'「縱使玉石俱焚，亦不能屈膝求和！」', delta:{fa:0,guo:-6,min:-5,wen:2}, feedback:'氣節可嘉，但盲目輕敵導致更慘重損失，「國安穩定」與「民生經濟」進一步惡化。'},
-      {key:'C', speaker:'文教與文化使者', label:'肯定禁煙，正視差距，以史為鑑', summary:'肯定林則徐禁煙的正當性與民族氣節，同時正視國力落後的根源，將此役視為近代改革與捍衛主權的歷史轉捩點。', quote:'「禁煙無罪，國弱受欺——當銘記此恥，發憤圖強。」', delta:{fa:3,guo:2,min:0,wen:6}, feedback:'銘記屈辱，不忘自強——這段歷史正是探討「國家恢復對香港行使主權」必然性的重要根基。'}
+    { label:'禁煙政策之爭', domains:['zhengzhi', 'shehui', 'shengwu'], situation:'鴉片走私令白銀外流。1836 至 1838 年間，朝中大臣對如何禁煙，意見分歧。', options:[
+      {key:'A', label:'准其納稅，以貨易貨', summary:'鴉片照藥材納稅入口，但只准以貨物交換，不准付銀。', delta:{fa:-4,guo:-2,min:5,wen:-4}, feedback:'白銀外流稍緩；但等於承認毒害合法，百姓身心受損，朝野大為不滿。'},
+      {key:'B', label:'嚴懲吸食，限期戒絕', summary:'先從國內的吸食者着手，限期一年戒絕，逾期重罰。', delta:{fa:3,guo:1,min:-3,wen:-1}, feedback:'國內吸食者減少；但源頭未絕，走私船仍在海上，牽連的人家亦多。'},
+      {key:'C', label:'查禁販運，收繳煙土', summary:'派欽差前往廣東，勒令外商交出鴉片，並當眾銷毀。', delta:{fa:4,guo:-2,min:-2,wen:5}, feedback:'從源頭入手，民心振奮，這正是林則徐的做法；代價是與英國關係急轉直下，海防壓力大增。'}
     ]},
-    { label:'廣州十三行貿易體制', domains:['jingji', 'haiwai'], situation:'鴉片戰爭前，廣州十三行壟斷對外貿易，外商屢屢抱怨體制僵化。度支專員須評估是否改革這套「一口通商」體制。', stampLabel:'蓋史料依據印', gated:false, options:[
-      {key:'A', speaker:'執政專員', label:'固守十三行，拒絕改革', summary:'堅持十三行壟斷體制，不作任何開放。', quote:'「祖宗成法，豈可輕言更張？」', delta:{fa:0,guo:2,min:-5,wen:-3}, feedback:'體制僵化引發外商積怨，埋下日後衝突的種子，「民生經濟」與「文化凝聚」受損。'},
-      {key:'B', speaker:'度支專員', label:'全面開放，廢除十三行', summary:'立即廢除十三行制度，全面開放通商口岸。', quote:'「不如順應潮流，全面開埠通商。」', delta:{fa:-5,guo:-5,min:3,wen:0}, feedback:'雖然一時貿易活絡，但朝廷倉促失去管控，「法治值」與「國安穩定」大幅下滑。'},
-      {key:'C', speaker:'律令專員', label:'漸進改良，擴大監管', summary:'保留基本管理架構，但逐步改良行商制度、增設監督機制。', quote:'「循序漸進，擴大監管，方能穩中求變。」', delta:{fa:3,guo:3,min:3,wen:2}, feedback:'貿易體制逐步現代化，惜為時已晚未能扭轉戰爭大勢——但這段歷史仍值得後世借鏡「穩中求變」的道理。'}
+    { label:'廣州十三行貿易體制', domains:['jingji', 'haiwai'], situation:'外商只准在廣州、經十三行買賣。行商欠債與官吏勒索的投訴日多，外商要求增開口岸。', options:[
+      {key:'A', label:'維持舊制，嚴守一口', summary:'一切照舊，外商的要求概不受理，以免節外生枝。', delta:{fa:0,guo:3,min:-4,wen:-2}, feedback:'沿海暫時平靜；但舊弊未除，行商相繼破產，外商怨氣愈積愈深。'},
+      {key:'B', label:'撤去行商，多口開放', summary:'即時取消十三行，沿海各大港口同時准許通商。', delta:{fa:-4,guo:-5,min:7,wen:2}, feedback:'貿易大增；但各口岸未有稅關與海防，官府一時難以管理。'},
+      {key:'C', label:'留用行商，清查積弊', summary:'仍限廣州一口，但公開規費，清理欠債，准外商申訴。', delta:{fa:4,guo:2,min:1,wen:-2}, feedback:'弊端減少，貿易較有秩序；代價是得罪不少既得利益的官吏與行商，阻力重重。'}
     ]},
-    { label:'三元里民眾抗英', domains:['junshi', 'zhengzhi'], situation:'英軍進犯廣州城郊，三元里一帶民眾自發組織團練抗擊英軍。執政專員須決定官府對民間抗英力量的態度。', stampLabel:'蓋史料依據印', gated:false, options:[
-      {key:'A', speaker:'執政專員', label:'嚴禁民團，恐生民變', summary:'擔心民間武裝坐大失控，嚴令解散三元里團練。', quote:'「民間擁兵，恐生尾大不掉之患。」', delta:{fa:-2,guo:-3,min:0,wen:-6}, feedback:'民心大失，錯失團結民力抗敵的良機，「文化凝聚」重挫。'},
-      {key:'B', speaker:'度支專員', label:'放任自行其是，官府置身事外', summary:'對民團抗英不聞不問，亦不予支援協調。', quote:'「民自為戰，官府何必插手？」', delta:{fa:-3,guo:-5,min:-2,wen:2}, feedback:'民團孤軍作戰，缺乏官方支援協調，抗敵成效有限，「國安穩定」持續下滑。'},
-      {key:'C', speaker:'文教與文化使者', label:'官民協同，因勢利導', summary:'官府因勢利導，協調民團與正規軍配合作戰，凝聚全民抗敵力量。', quote:'「軍民同心，協力抗敵，方顯民族氣節。」', delta:{fa:2,guo:3,min:0,wen:6}, feedback:'三元里軍民同仇敵愾的事蹟，成為近代中國民族氣節與愛國精神的重要象徵。'}
+    { label:'三元里民眾抗英', domains:['junshi', 'zhengzhi'], situation:'1841 年英軍進犯廣州城郊，三元里鄉民自發集結抵抗。官府應該怎樣回應？', options:[
+      {key:'A', label:'勸散鄉民，免生事端', summary:'派員勸鄉民回家，以免擴大衝突，影響雙方議和。', delta:{fa:1,guo:-2,min:3,wen:-6}, feedback:'城內暫得安寧；但鄉民大感失望，認為官府不肯保護百姓，民心大失。'},
+      {key:'B', label:'任由鄉民，自行守土', summary:'官府不勸阻也不支援，由各鄉自行籌措糧食器械。', delta:{fa:-3,guo:-2,min:0,wen:5}, feedback:'鄉民士氣高昂；但各鄉各自行動，既無補給亦無號令，難以持久。'},
+      {key:'C', label:'編入團練，統一調度', summary:'給予糧食器械，編成團練，聽從號令，協同防守。', delta:{fa:1,guo:4,min:-4,wen:4}, feedback:'軍民同心，防守較有把握；代價是糧械開支沉重，地方負擔增加。'}
     ]},
-    { label:'五口通商善後應對', domains:['guotu', 'keji'], situation:'《南京條約》既簽，五口通商已成定局。清廷須議定如何因應這場劇變，為日後自強圖存奠定基礎。', stampLabel:'蓋史料依據印', gated:false, options:[
-      {key:'A', speaker:'執政專員', label:'諱敗為勝，粉飾太平', summary:'對外宣稱議和乃「恩准通商」，對內掩蓋戰敗真相。', quote:'「對外宜言撫恤遠人，不必張揚戰事。」', delta:{fa:-5,guo:-3,min:0,wen:-6}, feedback:'粉飾太平無助於真正改革，錯失反省變革的契機，「文化凝聚」與「法治值」持續受損。'},
-      {key:'B', speaker:'文教與文化使者', label:'全盤西化，盡棄舊制', summary:'主張立即全盤仿效西方制度，盡棄中國傳統體制。', quote:'「舊制已然無用，不如全盤仿效泰西。」', delta:{fa:-3,guo:-5,min:2,wen:-3}, feedback:'操之過急引發朝野強烈反彈，改革難以落實，「國安穩定」與「文化凝聚」皆受衝擊。'},
-      {key:'C', speaker:'律令專員', label:'正視差距，師夷長技', summary:'正視戰敗根源，主張「師夷長技以制夷」，務實學習西方軍事科技以圖自強。', quote:'「知恥而後勇，師夷長技以制夷，方為自強之道。」', delta:{fa:3,guo:3,min:2,wen:5}, feedback:'「師夷長技以制夷」的主張，成為日後洋務運動自強圖存的重要思想先聲。'}
+    { label:'五口通商善後應對', domains:['guotu', 'keji'], situation:'《南京條約》已經簽訂，五口開放。戰敗之後，朝廷下一步應該做甚麼？', options:[
+      {key:'A', label:'安撫人心，淡化戰敗', summary:'對內宣稱已「恩准通商」，避免民心動搖、政局不穩。', delta:{fa:-2,guo:2,min:1,wen:-4}, feedback:'朝野一時平靜；但真相未明，錯過檢討的時機，日後更難取信於民。'},
+      {key:'B', label:'廢除舊制，全仿西方', summary:'軍事、官制、學校同時改用西方制度，一次過革新。', delta:{fa:-3,guo:3,min:3,wen:-3}, feedback:'部分新制頗有成效；但變得太急，朝野難以適應，傳統亦有所失落。'},
+      {key:'C', label:'設廠造船，譯書育才', summary:'保留典章制度，先學習西方的船炮與知識，逐步自強。', delta:{fa:1,guo:4,min:-3,wen:3}, feedback:'與魏源《海國圖志》「師夷長技以制夷」的主張相合；代價是設廠購械花費龐大，見效需時。'}
     ]}
   ]
 },
@@ -1324,25 +1339,25 @@ const missionData = [
   scrollText:'1978年，國家推行改革開放；1980年，深圳、珠海等地設立經濟特區。香港以「前店後廠」模式，結合內地土地勞力與香港資金技術，推動珠三角迅速崛起為「世界工廠」。',
   item:{name:'特區地契圖卷', flavor:'深圳經濟特區的規劃圖卷，見證改革開放的起點。', icon:'map'},
   rounds:[
-    { label:'特區發展路向', domains:['jingji', 'shengtai', 'ziyuan'], stampLabel:'蓋史料依據印', gated:false, options:[
-      {key:'A', speaker:'度支專員', label:'全速招商建廠，暫緩環保規劃', summary:'大舉引進工廠，生態與資源規劃留待日後。', quote:'「先把工廠建起來再說。」', delta:{fa:-5,guo:-3,min:6,wen:0}, feedback:'工廠拔地而起，經濟增長迅速；但規劃與環保未及跟上，日後要花更多力氣補救，「法治值」與「國安穩定」受壓。'},
-      {key:'B', speaker:'執政專員', label:'保守觀望，暫不設特區', summary:'維持原有模式，暫不劃設經濟特區。', quote:'「穩一穩，再看看。」', delta:{fa:0,guo:2,min:-5,wen:-3}, feedback:'局面平穩，但錯過了改革開放帶來的發展良機，「民生經濟」與「文化凝聚」停滯不前。'},
-      {key:'C', speaker:'律令專員', label:'設立特區，依法有序引資', summary:'劃設經濟特區，以法規保障投資，產業、生態與民生並重。', quote:'「敢為天下先，也要依法辦事。」', delta:{fa:3,guo:3,min:5,wen:5}, feedback:'深圳經濟特區於 1980 年成立，港資帶來資金、技術與管理經驗，邊陲小鎮迅速發展為現代化城市——這正是改革開放「敢闖敢試」的精神。'}
+    { label:'特區發展路向', domains:['jingji', 'shengtai', 'ziyuan'], situation:'1979 年，蛇口率先動工；1980 年，深圳設立經濟特區。百業待興，應該先做甚麼？', options:[
+      {key:'A', label:'先引工廠，再補規劃', summary:'盡快吸引工廠落戶，道路、排水與綠化其後補上。', delta:{fa:-4,guo:-1,min:7,wen:-1}, feedback:'工廠迅速落成，就業大增；其後要多花時間補建道路與排水，完善管理。'},
+      {key:'B', label:'先看成效，再定規模', summary:'先在小範圍試辦數年，總結經驗之後才擴大特區。', delta:{fa:3,guo:3,min:-4,wen:-2}, feedback:'步伐穩健，經驗扎實；但投資者等候較久，部分機會要留待下一輪。'},
+      {key:'C', label:'先立章程，再引外資', summary:'訂明土地、稅務與勞工章程，然後按規劃分區招商。', delta:{fa:5,guo:1,min:1,wen:-1}, feedback:'1980 年通過的《廣東省經濟特區條例》，正是這個思路，投資者信心大增；代價是初期招商稍慢。'}
     ]},
-    { label:'前店後廠勞工權益', domains:['shehui', 'jingji'], situation:'「前店後廠」模式下，大量內地勞工湧入珠三角工廠，勞動條件與權益保障備受關注。度支專員須權衡生產成本與勞工福祉。', stampLabel:'蓋憲法法理印', gated:false, options:[
-      {key:'A', speaker:'度支專員', label:'壓低成本，不顧勞權', summary:'壓低工資與福利以維持產業競爭力，不設勞工權益保障。', quote:'「成本才是競爭力的根本，勞權暫且擱置。」', delta:{fa:-5,guo:-2,min:5,wen:-5}, feedback:'短期成本優勢明顯，但勞資糾紛頻生，「文化凝聚」與「法治值」雙雙受損。'},
-      {key:'B', speaker:'律令專員', label:'嚴格管制，增加企業負擔', summary:'立即實施最嚴格的勞工保障法規，大幅增加企業經營成本。', quote:'「勞工權益優先，企業成本其次。」', delta:{fa:3,guo:0,min:-6,wen:2}, feedback:'勞工權益雖獲保障，但企業成本驟增，部分工廠外移，「民生經濟」明顯下滑。'},
-      {key:'C', speaker:'執政專員', label:'循序完善，勞資共贏', summary:'循序漸進完善勞動法規與社會保障，同時維持產業競爭力。', quote:'「勞資共贏，循序完善，方能行穩致遠。」', delta:{fa:5,guo:2,min:3,wen:5}, feedback:'勞工權益逐步改善，產業競爭力亦未受損——這正是改革開放「摸著石頭過河」漸進務實精神的體現。'}
+    { label:'前店後廠勞工權益', domains:['shehui', 'jingji'], situation:'來自各地的工人湧入珠三角，工廠訂單不斷。工人希望改善待遇，廠方關心成本。', options:[
+      {key:'A', label:'工資待遇，自行商議', summary:'由各廠與工人自行商定待遇，政府不另訂統一標準。', delta:{fa:-4,guo:-1,min:5,wen:0}, feedback:'生產靈活，訂單大增；各廠待遇不一，其後逐步補訂規範。'},
+      {key:'B', label:'全面提高，即時執行', summary:'工資、工時與宿舍標準一次過提高，各廠一律遵守。', delta:{fa:4,guo:1,min:-5,wen:1}, feedback:'工人生活迅速改善；部分小廠一時負擔較重，需要時間適應。'},
+      {key:'C', label:'先訂底線，逐年提高', summary:'先訂合約、工時與安全底線，再按經濟情況逐年提高。', delta:{fa:4,guo:1,min:-1,wen:2}, feedback:'工人有基本保障，廠方亦有時間調整，1994 年國家通過《勞動法》；代價是初期成本略為上升。'}
     ]},
-    { label:'深港基建與能源合作', domains:['ziyuan', 'guotu', 'he'], situation:'特區發展一日千里，電力與交通需求急增。深港兩地商議合作興建口岸、公路與發電設施，包括引入核電。', stampLabel:'蓋史料依據印', gated:false, options:[
-      {key:'A', speaker:'執政專員', label:'各自為政，互不協調', summary:'深港各自按自身規劃推進，不作聯合協調。', quote:'「各有各的規劃，何必事事協調？」', delta:{fa:0,guo:0,min:-5,wen:-5}, feedback:'口岸與電網銜接不暢，錯失協同效益，「民生經濟」與「文化凝聚」受損。'},
-      {key:'B', speaker:'度支專員', label:'倉促上馬，不作評估', summary:'為求盡快完成，不作充分的安全與規劃評估。', quote:'「宜早不宜遲，先建了再說。」', delta:{fa:-5,guo:0,min:-3,wen:0}, feedback:'工程雖快速推進，但安全與規劃評估不足，留下隱患，「法治值」明顯受損。'},
-      {key:'C', speaker:'律令專員', label:'聯合規劃，安全為先', summary:'兩地聯合規劃口岸與交通，核電項目按國際安全標準建設，分階段推進。', quote:'「聯合規劃，安全為先，方是務實之道。」', delta:{fa:5,guo:3,min:5,wen:3}, feedback:'大亞灣核電站於 1987 年動工、1994 年投入商業運行，為深港兩地供電；新口岸亦相繼啟用——深港合作令兩地發展更上一層樓。'}
+    { label:'深港基建與能源合作', domains:['ziyuan', 'guotu', 'he'], situation:'特區用電急增。深港兩地考慮在大亞灣興建核電站，同時擴建口岸與公路。', options:[
+      {key:'A', label:'各建電廠，各管口岸', summary:'兩地按自己的需要興建，互不牽制，決策較快。', delta:{fa:1,guo:2,min:-3,wen:0}, feedback:'兩地各自解決燃眉之急；但設施重複，成本較高，日後再逐步銜接。'},
+      {key:'B', label:'先建電廠，口岸延後', summary:'集中資金發展電力，口岸與公路留待下一階段。', delta:{fa:0,guo:1,min:2,wen:-2}, feedback:'電力供應迅速改善；兩地居民往來要稍等一段時間，才有新口岸可用。'},
+      {key:'C', label:'合資興建，共用電力', summary:'兩地合資，採用國際安全標準，電力由深港共用。', delta:{fa:2,guo:3,min:-2,wen:3}, feedback:'大亞灣核電站 1987 年動工、1994 年投產，為深港兩地供電；代價是前期投資龐大，回報需時。'}
     ]},
-    { label:'金融改革試點', domains:['jinrong', 'jingji'], situation:'特區經濟蓬勃，企業需要更多資金。內地醞釀設立證券市場，香港的金融經驗可作借鑑。', stampLabel:'蓋史料依據印', gated:false, options:[
-      {key:'A', speaker:'度支專員', label:'一步到位，全面放開', summary:'立即全面開放資本進出，不設監管配套。', quote:'「放開就是最好的改革。」', delta:{fa:-5,guo:-6,min:5,wen:0}, feedback:'資金一時湧入，但監管未備，金融風險急升，「國安穩定」與「法治值」重挫。'},
-      {key:'B', speaker:'執政專員', label:'嚴格管制，暫不試點', summary:'維持高度管制，暫不設立證券市場。', quote:'「金融之事，宜慢不宜快。」', delta:{fa:2,guo:5,min:-6,wen:-3}, feedback:'金融體系穩健，但企業融資困難，錯失發展機遇，「民生經濟」受限。'},
-      {key:'C', speaker:'律令專員', label:'先行先試，循序漸進', summary:'設立證券交易所作試點，參考香港經驗，逐步完善監管。', quote:'「先行先試，穩中求進。」', delta:{fa:5,guo:3,min:5,wen:3}, feedback:'深圳證券交易所於 1990 年 12 月開始試業，金融改革穩步推進；香港亦成為內地企業集資的重要平台——開放與穩健兼得。'}
+    { label:'金融改革試點', domains:['jinrong', 'jingji'], situation:'企業希望公開集資，市民想買股票，但內地仍未有相關的法規與經驗。', options:[
+      {key:'A', label:'即時開放，邊做邊改', summary:'容許各地企業自行發行股票，遇到問題再修訂規則。', delta:{fa:-5,guo:-2,min:7,wen:1}, feedback:'集資踴躍，市場活躍；規則其後逐步補上，市場漸趨規範。'},
+      {key:'B', label:'先訂法規，再議開市', summary:'待證券法規全部完成之後，才考慮開設交易所。', delta:{fa:4,guo:2,min:-4,wen:-2}, feedback:'法規周全；但企業集資要等候較長時間，發展步伐較慢。'},
+      {key:'C', label:'選定城市，先行試點', summary:'在深圳、上海設交易所，借鑑香港經驗訂立規則。', delta:{fa:2,guo:-1,min:4,wen:1}, feedback:'1990 年 12 月，深圳證券交易所開始試業；代價是試點初期經驗不足，要不斷修訂監管規則。'}
     ]}
   ]
 }
@@ -1392,9 +1407,9 @@ missionData.forEach(m=>{ if(dilemmaRounds[m.id]) m.rounds.splice(2, 0, dilemmaRo
 
 /* ---------- 資料：史料判斷題（展開史料卷軸後作答，答畢方可議決） ---------- */
 const scrollQuiz = {
-  m1:{ q:'根據秦簡「什伍連坐，度量衡、文字皆依秦制，不得自為」，以下哪項推論最恰當？',
-    opts:['秦代以統一法制與制度強化中央集權','秦代容許各郡自訂度量衡，以照顧地方特色','秦代以禮樂教化取代刑罰'], ans:0,
-    why:'「不得自為」即各地不得自行其是，度量衡、文字一律依秦制——這是以統一制度鞏固中央集權的明證。' },
+  m1:{ q:'根據《語書》，郡守騰認為朝廷訂立法度的主要目的是甚麼？',
+    opts:['矯正各地不良的風俗，令天下遵從同一法度','讓各地按照自己的鄉俗，自行訂立法度','減輕百姓的賦稅，鼓勵他們遷往邊地'], ans:0,
+    why:'原文說各地鄉俗「或不便於民，害於邦」，所以要「作為法度，以矯端民心」。南郡原屬楚地，情況與新設的南海郡相似，都要面對法度與鄉俗的矛盾。' },
   m2:{ q:'依《唐律疏議》「同類自相犯者，各依本俗法；異類相犯者，以法律論」，一名大食商人與一名波斯商人在廣州番坊發生糾紛，應如何處理？',
     opts:['依大食的本俗法處理','依唐律論處','交由兩國使節自行協商'], ans:1,
     why:'大食人與波斯人屬「異類相犯」，故須「以法律論」，即依唐律處理；只有同一族群內部的糾紛，才可依其本俗法。' },
@@ -1413,28 +1428,28 @@ const scrollQuiz = {
    遊戲推演，用以說明政策影響的延續性，並非史實因果。 */
 const echoData = {
   m2:{ from:'m1', label:'移民實邊政策', text:{
-      A:{t:'你在秦代令移民凌駕越人。數百年後，嶺南族群隔閡仍未消弭，番坊管理更須處處提防衝突。', d:{wen:-3,guo:-1}},
-      B:{t:'你在秦代隔離而治。漢越長期分隔，唐代廣州面對番商時，社會缺乏與「異類」共處的經驗。', d:{wen:-2,fa:-1}},
-      C:{t:'你在秦代讓移民與越人雜居通婚。嶺南漢越交融，唐代廣州已是華洋輻輳之地，番坊管理有深厚的共處基礎。', d:{wen:3,guo:1}} }},
+      A:{t:'你在秦代讓移民佔去越人的田地。數百年後，嶺南族群隔閡仍未消弭，番坊管理更須處處提防衝突。', d:{wen:-3,guo:-1}},
+      B:{t:'你在秦代讓兩族分區而居。漢越長期分隔，唐代廣州面對番商時，社會缺乏與「異類」共處的經驗。', d:{wen:-2,fa:-1}},
+      C:{t:'你在秦代讓移民與越人同村通婚。嶺南漢越交融，唐代廣州已是華洋輻輳之地，番坊管理有深厚的共處基礎。', d:{wen:3,guo:1}} }},
   m3:{ from:'m2', label:'市舶司關稅則例', text:{
-      A:{t:'你在唐代輕稅招徠、不計庫收。宋承唐制設市舶司，卻缺乏可依循的稅則，市舶收入難以支撐海防。', d:{min:-2,fa:-1}},
-      B:{t:'你在唐代重稅盤剝。番商對中國港口心存戒懼，宋初海路一度冷落。', d:{min:-2,wen:-1}},
+      A:{t:'你在唐代一律減稅。宋承唐制設市舶司，卻缺乏可依循的稅則，市舶收入難以支撐海防。', d:{min:-2,fa:-1}},
+      B:{t:'你在唐代一律加稅。番商對中國港口心存戒懼，宋初海路一度冷落。', d:{min:-2,wen:-1}},
       C:{t:'你在唐代訂立分級稅則。宋代市舶制度得以在你的則例上完善，海外貿易有法可依。', d:{fa:2,min:2}} }},
   m4:{ from:'m2', label:'屯門鎮駐軍規模', text:{
-      A:{t:'你在唐代以重兵長駐、不計軍費。海防長期依賴官兵，民間缺乏自衛的組織與經驗。', d:{guo:1,min:-1}},
+      A:{t:'你在唐代加派重兵、糧餉內運。海防長期依賴官兵，民間缺乏自衛的組織與經驗。', d:{guo:1,min:-1}},
       B:{t:'你在唐代裁減屯門駐軍。海防積弱的教訓，在千年後的鴉片戰爭中再次浮現。', d:{guo:-3}},
-      C:{t:'你在唐代寓兵於民。兵農合一的傳統延續於民間，三元里團練得以迅速集結。', d:{guo:2,wen:1}} }},
+      C:{t:'你在唐代讓守軍就地屯田。軍民長年相處，彼此信任，日後官民協力守土更有默契。', d:{guo:2,wen:1}} }},
   m5:{ from:'m4', label:'五口通商善後應對', text:{
-      A:{t:'你在清代諱敗為勝。封閉保守的思維延續多年，改革開放之初需要花更多力氣解放思想。', d:{min:-2,wen:-1}},
-      B:{t:'你在清代全盤西化、盡棄舊制。改革開放之時，需要重新尋回文化根基。', d:{wen:-3}},
-      C:{t:'你在清代正視差距、師夷長技。自強求變的傳統，令改革開放更快凝聚共識。', d:{wen:2,min:1}} }}
+      A:{t:'你在清代淡化戰敗。封閉保守的思維延續多年，改革開放之初需要花更多力氣解放思想。', d:{min:-2,wen:-1}},
+      B:{t:'你在清代廢除舊制、全仿西方。改革開放之時，需要重新尋回文化根基。', d:{wen:-3}},
+      C:{t:'你在清代設廠造船、譯書育才。自強求變的傳統，令改革開放更快凝聚共識。', d:{wen:2,min:1}} }}
 };
 
 /* ---------- 渲染：儀表 ---------- */
 function renderDashboard(){
   document.getElementById('meterRow').innerHTML = Object.keys(meterMeta).map(k=>{
     const v = Math.max(0,Math.min(100,state.meters[k]));
-    return `<div class="meter" title="${meterMeta[k].name}"><span class="mlabel">${meterMeta[k].name}</span><div class="mtrack"><div class="mfill${v<40?' warn':''}" style="width:${v}%"></div></div><span class="mval">${v}</span></div>`;
+    return `<div class="meter" title="${meterMeta[k].name}"><span class="mlabel">${meterMeta[k].name}</span><span class="mshort">${meterMeta[k].short}</span><div class="mtrack"><div class="mfill${v<40?' warn':''}" style="width:${v}%"></div></div><span class="mval">${v}</span></div>`;
   }).join('');
 }
 function rankTitle(merit){
@@ -1534,7 +1549,7 @@ const eraKeyYear = {
   m4:[1839, '林則徐虎門銷煙'],
   m5:[1980, '深圳經濟特區成立']
 };
-function renderMissions(){
+function renderMissions(resume){
   const root = document.getElementById('missionsRoot');
   root.innerHTML = missionData.map((m,i)=>`
     <section id="${m.id}" data-stop="${i+1}">
@@ -1550,8 +1565,7 @@ function renderMissions(){
       </div>
     </section>`).join('');
   missionData.forEach(m=>{
-    state.roundIndex[m.id] = 0;
-    state.step[m.id] = 'intro';
+    if(!resume || !state.step[m.id]){ state.roundIndex[m.id] = 0; state.step[m.id] = 'intro'; }
     renderStep(m.id);
   });
 }
@@ -1568,7 +1582,9 @@ function renderStep(mid){
   const step = state.step[mid];
   const card = document.getElementById('card-'+mid);
   renderPips(mid);
-  document.getElementById('art-'+mid).classList.toggle('hide', step === 'life');
+  const art = document.getElementById('art-'+mid);
+  art.classList.toggle('hide', step === 'life');
+  document.getElementById(mid).classList.toggle('compact', step !== 'intro');
   if(step === 'intro'){
     card.innerHTML = `${state.echoHtml[mid] || ''}
       <p class="sm-text">${m.context}</p>
@@ -1589,6 +1605,7 @@ function renderStep(mid){
 function goStep(mid, step){
   state.step[mid] = step;
   renderStep(mid);
+  saveGame();
   const sec = document.getElementById(mid);
   window.scrollTo({top:sec.offsetTop, behavior:REDUCED_MOTION ? 'auto' : 'smooth'});
 }
@@ -1641,6 +1658,7 @@ function answerQuiz(mid, i){
   state.quiz[mid] = {pick:i, ok};
   if(ok){ state.merit += 10; renderDashboard(); verdictFlash('明　察', true); }
   renderStep(mid);
+  saveGame();
 }
 
 /* ---------- 抉擇：揀一個方案，再蓋印確定；後果蓋印後才揭曉 ---------- */
@@ -1657,7 +1675,7 @@ function roundHtml(mid){
         <span class="so-body"><b>${o.label}</b><small>${o.summary}</small></span>
       </button>`).join('')}
     </div>
-    <div class="sm-next"><button class="btn ember" id="stampbtn-${mid}" ${chosen ? '' : 'disabled'} onclick="stampChoice('${mid}')">🔴 蓋印確定</button></div>`;
+    <div class="sm-next sticky"><button class="btn ember" id="stampbtn-${mid}" ${chosen ? '' : 'disabled'} onclick="stampChoice('${mid}')">🔴 蓋印確定</button></div>`;
 }
 function chooseOption(mid, key){
   const rkey = mid+'#'+(state.roundIndex[mid] || 0);
@@ -1691,10 +1709,10 @@ function stampChoice(mid){
   renderCodex();
   renderDashboard();
   popMeterDeltas(opt.delta);
-  const worst = Math.min(...Object.values(opt.delta));
-  if(wasBest) verdictFlash('上　策', true);
+  const v = state.verdicts[rkey];
+  if(v[1] === 'good') verdictFlash('上　策', true);
   else if(round.dilemma) verdictFlash('有得有失', false);
-  else if(worst <= -5){ verdictFlash('失　策', false); shakeScreen(); }
+  else if(v[1] === 'bad'){ verdictFlash('失　策', false); shakeScreen(); }
   if(ridx === m.rounds.length-1) state.inventory.push(m.item);
   goStep(mid, 'result');
 }
@@ -1702,7 +1720,7 @@ function stampChoice(mid){
 function verdictOf(round, opt, wasBest){
   if(wasBest) return ['上策', 'good'];
   if(round.dilemma) return ['有得有失', 'mid'];
-  return Math.min(...Object.values(opt.delta)) <= -5 ? ['失策', 'bad'] : ['可行', 'mid'];
+  return Object.values(opt.delta).reduce((a,b)=>a+b,0) < 0 ? ['失策', 'bad'] : ['可行', 'mid'];
 }
 function resultHtml(mid){
   const m = missionData.find(x=>x.id===mid);
@@ -1913,11 +1931,13 @@ function reallyGoTo(n){
   document.getElementById('dashboard').classList.toggle('show', n >= 1);
   document.getElementById('codexPanel').classList.remove('show');
   if(n === totalStops) renderFinal();
+  if(n === 0) renderHeroCta(); else state.stop = n;
   const mission = missionData[n-1];
   if(mission){
     if(state.step[mission.id] === 'intro' && !state.echoDone[mission.id]){ applyEcho(mission.id); renderStep(mission.id); }
     lifeResumeIfPaused(mission.id);
   }
+  if(n > 0) saveGame();
 }
 /* ---------- 反思留言牆 ---------- */
 function postWall(){
@@ -1937,9 +1957,9 @@ function governanceTitle(){
   const vals = Object.values(state.meters);
   const avg = vals.reduce((a,b)=>a+b,0)/vals.length;
   const min = Math.min(...vals);
-  if(avg>=90 && min>=80) return '繼往開來．一代傳承宗師';
-  if(avg>=75) return '大同永續．傳承良臣';
-  if(avg>=55) return '篳路藍縷．勤勉傳承人';
+  if(avg>=72 && min>=55) return '繼往開來．一代傳承宗師';
+  if(avg>=64) return '大同永續．傳承良臣';
+  if(avg>=54) return '篳路藍縷．勤勉傳承人';
   return '如履薄冰．見習傳承人';
 }
 function genCert(){
@@ -1962,7 +1982,7 @@ function genCert(){
 }
 /* ---------- 教師彙整：學生代碼 ---------- */
 function makeCode(name){
-  const data = {v:2, n:name, c:null,
+  const data = {v:3, n:name,
     ch: missionData.map(m=>m.rounds.map((r,i)=>{ const k=m.id+'#'+i; return state.stamped[k] ? state.chosen[k] : '-'; }).join('')),
     q: missionData.map(m=>state.quiz[m.id] ? (state.quiz[m.id].ok?'1':'0') : '-').join(''),
     m: [state.meters.fa, state.meters.guo, state.meters.min, state.meters.wen],
@@ -1974,14 +1994,14 @@ function makeCode(name){
     })};
   const bytes = new TextEncoder().encode(JSON.stringify(data));
   let bin = ''; bytes.forEach(b=>bin += String.fromCharCode(b));
-  return 'TS2-' + btoa(bin);
+  return 'TS3-' + btoa(bin);
 }
 function readCode(code){
   try{
-    const bin = atob(code.trim().replace(/^TS[12]-/, ''));
+    const bin = atob(code.trim().replace(/^TS3-/, ''));
     const bytes = Uint8Array.from(bin, ch=>ch.charCodeAt(0));
     const d = JSON.parse(new TextDecoder().decode(bytes));
-    return d && (d.v===1 || d.v===2) && Array.isArray(d.ch) ? d : null;
+    return d && d.v===3 && Array.isArray(d.ch) ? d : null;
   }catch(e){ return null; }
 }
 function copyCode(){
@@ -1994,13 +2014,12 @@ function copyCode(){
 function openTeacher(){ document.getElementById('teacherPanel').classList.add('show'); }
 function closeTeacher(){ document.getElementById('teacherPanel').classList.remove('show'); }
 function summarizeClass(){
-  const lines = document.getElementById('teacherIn').value.split(/\s+/).filter(x=>/^TS[12]-/.test(x));
+  const lines = document.getElementById('teacherIn').value.split(/\s+/).filter(x=>/^TS3-/.test(x));
   const rows = lines.map(readCode).filter(Boolean);
   const out = document.getElementById('teacherOut');
-  if(!rows.length){ out.innerHTML = '<p class="inv-empty">未讀到有效代碼。每位學生的代碼以「TS2-」（舊版為「TS1-」）開頭，可每行貼一個。</p>'; return; }
+  if(!rows.length){ out.innerHTML = '<p class="inv-empty">未讀到有效代碼。每位學生的代碼以「TS3-」開頭，可每行貼一個。舊版網站的 TS1-／TS2- 代碼，請在舊版網站的教師專區彙整。</p>'; return; }
   const N = rows.length;
   const avg = i => Math.round(rows.reduce((a,r)=>a+r.m[i],0)/N);
-  const rescued = rows.filter(r=>r.r).length;
   let divergent = [];
   const missionHtml = missionData.map((m,mi)=>{
     const qAns = rows.map(r=>r.q[mi]).filter(x=>x!=='-');
@@ -2024,7 +2043,6 @@ function summarizeClass(){
     <div class="tr-summary">
       <div><b>${N}</b> 位學生</div>
       <div>平均四維：${meterMeta.fa.name} ${avg(0)}　${meterMeta.guo.name} ${avg(1)}　${meterMeta.min.name} ${avg(2)}　${meterMeta.wen.name} ${avg(3)}</div>
-      ${rescued ? `<div>需緊急補救：${rescued} 人</div>` : ''}
       <div class="tr-div">🔥 分歧最大、最值得討論的回合：${divergent.slice(0,3).map(d=>d.name).join('、')}</div>
     </div>${missionHtml}${summarizeLives(rows)}`;
 }
@@ -2033,6 +2051,8 @@ function summarizeClass(){
 function resetGame(){
   if(!confirm('確定要重新開始嗎？目前的進度將會清空。')) return;
   lifePauseAll();
+  clearSave();
+  state.stop = 0;
   state.lives = {};
   state.meters = {fa:50,guo:50,min:50,wen:50};
   state.merit = 0; state.inventory = [];
@@ -2044,6 +2064,52 @@ function resetGame(){
   buildDots();
   goTo(0);
 }
+/* ---------- 自動儲存：學生在家分次完成，關閉頁面後可接續（只存於這部裝置） ---------- */
+const SAVE_KEY = 'tsSave3';
+function saveGame(){
+  if(!state.stop) return;
+  const lives = {};
+  Object.keys(state.lives).forEach(mid=>{
+    const R = state.lives[mid];
+    lives[mid] = Object.assign({}, R, {rng:null, rngPos:R.rng.pos()});
+  });
+  const dots = [...document.querySelectorAll('.dot')];
+  const pick = cls => dots.filter(d=>d.classList.contains(cls)).map(d=>+d.dataset.d);
+  try{
+    localStorage.setItem(SAVE_KEY, JSON.stringify({at:Date.now(), unlocked:pick('unlocked'), done:pick('done'), state:Object.assign({}, state, {lives})}));
+  }catch(e){}
+}
+function readSave(){
+  try{ const d = JSON.parse(localStorage.getItem(SAVE_KEY)); return d && d.state && d.state.stop ? d : null; }catch(e){ return null; }
+}
+function clearSave(){ try{ localStorage.removeItem(SAVE_KEY); }catch(e){} }
+function resumeGame(){
+  const d = readSave();
+  if(!d) return;
+  lifePauseAll();
+  Object.assign(state, d.state);
+  Object.values(state.lives).forEach(R=>{ R.rng = mulberry32(R.rngPos); });
+  document.getElementById('certName').value = state.charName;
+  document.getElementById('lifeModeChk').checked = state.lifeMode;
+  renderDashboard();
+  renderCodex();
+  renderMissions(true);
+  buildDots();
+  d.unlocked.forEach(unlockDot);
+  d.done.forEach(n=>document.querySelector(`.dot[data-d="${n}"]`)?.classList.add('done'));
+  missionData.forEach(m=>{ if(state.step[m.id] === 'life') restoreLife(m.id); });
+  goTo(state.stop);
+}
+/* 進度的簡短描述，例如「卷三 · 抉擇 2」 */
+function progressText(st){
+  const m = missionData[st.stop-1];
+  if(!m) return '終卷';
+  const step = st.step[m.id], r = (st.roundIndex[m.id] || 0) + 1;
+  return `${m.juan} · ` + ({intro:'情境', quiz:'史料題', round:`抉擇 ${r}`, result:`抉擇 ${r}`, settle:'結算', life:'眾生篇'}[step] || '');
+}
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'hidden') saveGame(); });
+window.addEventListener('pagehide', saveGame);
+
 /* ---------- 首頁 ---------- */
 /* 國家統計局：2024 年全國出生人口 954 萬 */
 const BIRTHS_PER_MS = 9540000 / (365 * 24 * 3600 * 1000);
@@ -2051,9 +2117,9 @@ const pageOpenedAt = Date.now();
 let heroCityIdx = 0, heroCityTimer = null;
 function renderHero(){
   document.getElementById('hxEras').innerHTML = missionData.map((m,i)=>`
-    <li style="--i:${i}"><span class="he-seal">${m.era}</span><span class="he-name">${missionShortTitle(m)}<small>${eraKeyYear[m.id][1]}</small></span><span class="he-year">${lifeYearLabel(eraKeyYear[m.id][0])}</span></li>`).join('');
+    <li><button onclick="showHeroCity(${i}, true)"><span class="he-seal">${m.era}</span><b>${missionShortTitle(m)}</b><small>${lifeYearLabel(eraKeyYear[m.id][0])}</small></button></li>`).join('');
   /* 隨機抽三段「歷史長河中的人生」作首頁卡片 */
-  const mids = missionData.map(m=>m.id).sort(()=>Math.random()-0.5).slice(0,3);
+  const mids = missionData.map(m=>m.id).sort(()=>Math.random()-0.5).slice(0,4);
   document.getElementById('hxCards').innerHTML = mids.map((mid,i)=>{
     const seed = Math.floor(Math.random()*1e9) + 1, rng = mulberry32(seed);
     const L = lifeSimulate(createLife(mid, rng), {fa:60,guo:60,min:60,wen:60}, rng);
@@ -2063,10 +2129,11 @@ function renderHero(){
   clearInterval(heroCityTimer);
   if(!REDUCED_MOTION) heroCityTimer = setInterval(()=>{ if(document.body.classList.contains('on-hero')) showHeroCity((heroCityIdx+1) % missionData.length); }, 4500);
 }
-function showHeroCity(i){
+function showHeroCity(i, byUser){
+  if(byUser) clearInterval(heroCityTimer);
   heroCityIdx = i;
   const mid = missionData[i].id;
-  document.getElementById('hxCity').innerHTML = pxCityScene(mid) + `<span class="px-cap">🏙️ ${pxCityName[mid]}</span>`;
+  document.getElementById('hxCity').innerHTML = pxCityScene(mid) + `<span class="px-cap">🏙️ ${pxCityName[mid]} · ${eraKeyYear[mid][1]}</span>`;
   document.querySelectorAll('#hxEras li').forEach((li,j)=>li.classList.toggle('on', j === i));
 }
 function tickBirths(){
@@ -2078,6 +2145,18 @@ function startJourney(){
   state.charName = name;
   document.getElementById('certName').value = name;
   goTo(1);
+}
+/* 有未完成的旅程便顯示「繼續」，否則顯示輸入框 */
+function renderHeroCta(){
+  const d = readSave(), box = document.getElementById('hxCta');
+  if(d){
+    box.innerHTML = `<div class="hx-cta"><div class="hx-back"><b></b><small>${progressText(d.state)}</small></div><button class="btn ember hx-go" onclick="resumeGame()">繼續</button></div>
+      <p class="hx-hint">進度已儲存在這部裝置。<button class="hx-text" onclick="resetGame()">重新開始</button></p>`;
+    box.querySelector('b').textContent = d.state.charName;
+  } else {
+    box.innerHTML = `<div class="hx-cta"><input type="text" id="charName" placeholder="班別及學號，例如 4A12" maxlength="12" aria-label="班別及學號" onkeydown="if(event.key==='Enter') startJourney()"><button class="btn ember hx-go" onclick="startJourney()">出發</button></div>
+      <p class="hx-hint">進度會自動儲存在這部裝置，可以分幾次玩。</p>`;
+  }
 }
 /* ---------- 終卷 ---------- */
 function renderFinal(){
@@ -2458,12 +2537,14 @@ const lifeStageAges = [6,16,28,45];
 const thirtyChoices = ['出身','個人抉擇','時代與政策'];
 /* ---------- 眾生篇：模擬引擎 ---------- */
 function mulberry32(a){
-  return function(){
+  const next = function(){
     a |= 0; a = a + 0x6D2B79F5 | 0;
     let t = Math.imul(a ^ a >>> 15, 1 | a);
     t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
     return ((t ^ t >>> 14) >>> 0) / 4294967296;
   };
+  next.pos = () => a;   /* 目前位置，供自動儲存後接續同一串隨機數 */
+  return next;
 }
 /* 為免沉重，遊戲角色不會在四十二歲前辭世；壽數曲線則如實顯示推估的同代人分佈 */
 const LIFE_MIN_DEATH = 42;
@@ -3269,6 +3350,7 @@ function castLot(mid){
     peers.push(P);
   }
   state.lives[mid] = {L, peers, M, seed, rng, phase:'born', paused:false, waiting:false};
+  saveGame();
   const rows = lifeEras[mid].strata.length;
   if(REDUCED_MOTION){ renderBirth(mid); return; }
   /* 輪盤式高亮：由快至慢，最後停在抽中的出身 */
@@ -3313,8 +3395,13 @@ function renderBirth(mid){
     </div>`;
 }
 function beginLife(mid){
-  const R = state.lives[mid], L = R.L;
-  R.phase = 'living';
+  state.lives[mid].phase = 'living';
+  renderLifeFrame(mid);
+  lifeSchedule(mid, 500);
+  saveGame();
+}
+function renderLifeFrame(mid){
+  const L = state.lives[mid].L;
   document.getElementById('life-'+mid).innerHTML = lifeHeadHtml(mid) + `
     <div class="sm-card life-hud">
       <div class="px-frame lh-scene" id="lsc-${mid}"></div>
@@ -3333,7 +3420,6 @@ function beginLife(mid){
     </div>
     <div id="lend-${mid}"></div>`;
   renderLifeHud(mid);
-  lifeSchedule(mid, 500);
 }
 
 function lifeLinkChip(link, M){
@@ -3435,6 +3521,7 @@ function pickLife(mid, idx){
   if(!R.waiting || L.picks[L.age] !== undefined) return;
   const before = L.log.length;
   const res = lifeApplyChoice(L, L.age, idx, R.M, R.rng);
+  saveGame();
   renderLifeEvents(mid, L.log.slice(before));
   renderLifeHud(mid);
   const chips = Object.keys(res.eff || {}).map(k=>{ const d = res.eff[k]; return `<span class="delta-chip ${d>0?'up':'down'}">${lifeStatMeta[k].n} ${d>0?'+':''}${d}</span>`; }).join('');
@@ -3475,13 +3562,21 @@ function answerThirty(mid, i){
   lifeResume(mid);
 }
 function endLife(mid){
-  const R = state.lives[mid], L = R.L, era = lifeEras[mid];
+  const R = state.lives[mid];
   R.phase = 'ended';
   clearTimeout(lifeTimers[mid]);
-  R.welfare = lifeWelfare(L);
-  const gain = Math.round(R.welfare/4);
-  state.merit += gain;
+  R.welfare = lifeWelfare(R.L);
+  R.gain = Math.round(R.welfare/4);
+  state.merit += R.gain;
   renderDashboard();
+  missionComplete(missionData.findIndex(x=>x.id===mid));
+  saveLifeBook(mid);
+  renderLifeEnd(mid);
+  saveGame();
+  setTimeout(()=>document.getElementById('lend-'+mid)?.scrollIntoView({behavior:REDUCED_MOTION ? 'auto' : 'smooth', block:'start'}), 300);
+}
+function renderLifeEnd(mid){
+  const R = state.lives[mid], L = R.L, era = lifeEras[mid];
   const missionIdx = missionData.findIndex(x=>x.id===mid);
   const isLast = missionIdx === missionData.length-1;
   const people = [L].concat(R.peers);
@@ -3505,7 +3600,7 @@ function endLife(mid){
         <button class="scroll-toggle" id="lightBtn-${mid}" onclick="lightCandle('${mid}')">🕯️ 點一盞燈</button>
         <button class="scroll-toggle" onclick="epitaphImage('${mid}')">🖼️ 墓誌圖卡</button>
       </div>
-      <p class="end-merit">🔗 你的國策令這一生多了 <b class="up">${g}</b> 件順境、<b class="down">${b}</b> 件難關 · 德望 +${gain}</p>
+      <p class="end-merit">🔗 你的國策令這一生多了 <b class="up">${g}</b> 件順境、<b class="down">${b}</b> 件難關 · 德望 +${R.gain}</p>
       <div class="px-grid">${people.map((P,i)=>pxCard(P, P.deathAge, {me:i===0, i, extra:`<div class="pxc-sub">享年 ${P.deathAge} · 福祉 <b>${lifeWelfare(P)}</b></div>`})).join('')}</div>
       <details class="sm-more"><summary>📈 更多：壽數曲線、反思</summary>
         ${survivalSvg(mid, people)}
@@ -3515,9 +3610,22 @@ function endLife(mid){
       </details>
       <div class="sm-next"><button class="btn ember" onclick="goTo(${missionIdx+2})">${isLast ? '前往終卷 →' : '下一個時代 →'}</button></div>
     </div>`;
-  missionComplete(missionIdx);
-  saveLifeBook(mid);
-  setTimeout(()=>document.getElementById('lend-'+mid).scrollIntoView({behavior:REDUCED_MOTION ? 'auto' : 'smooth', block:'start'}), 300);
+  document.getElementById('lifeNote-'+mid).value = R.note || '';
+}
+/* 由自動儲存還原某一卷的眾生篇畫面 */
+function restoreLife(mid){
+  document.getElementById('life-'+mid).classList.add('show');
+  const R = state.lives[mid];
+  if(!R){ renderLottery(mid); return; }
+  if(R.phase === 'born'){ renderBirth(mid); return; }
+  renderLifeFrame(mid);
+  renderLifeEvents(mid, R.L.log);
+  if(R.phase === 'ended'){ renderLifeEnd(mid); return; }
+  R.paused = true;
+  if(!R.waiting) return;
+  if(R.L.age === 30 && R.why30 === undefined) showThirty(mid);
+  else if(lifeEras[mid].stages[R.L.age] && R.L.picks[R.L.age] === undefined) showLifeChoice(mid);
+  else R.waiting = false;
 }
 function survivalSvg(mid, people){
   const era = lifeEras[mid];
@@ -3548,7 +3656,7 @@ function lightCandle(mid){
 }
 function saveLifeNote(mid){
   const R = state.lives[mid];
-  if(R) R.note = document.getElementById('lifeNote-'+mid).value;
+  if(R){ R.note = document.getElementById('lifeNote-'+mid).value; saveGame(); }
 }
 /* 輪迴簿：最近十世，只存於這部裝置的瀏覽器 */
 function lifeBookRead(){
