@@ -935,6 +935,33 @@
     .hx-eras b{font-size:0.74rem;}
     .hx-more{margin-top:30px;}
   }
+
+  /* 國策落到人物身上 */
+  .lh-log li.lg-policy{padding:12px 14px; margin:8px 0; border:1.5px solid var(--vermillion); border-left-width:5px; border-radius:8px; background:var(--parchment); font-size:1rem;}
+  .lh-log li.lg-policy.lg-good{border-color:var(--jade);}
+  .lh-log li.lg-policy::before{display:none;}
+  .pol-tag{display:block; color:var(--vermillion-deep); font-size:0.88rem;}
+  .lg-good .pol-tag{color:var(--jade-deep);}
+  .pol-eff{display:flex; flex-wrap:wrap; gap:5px; margin-top:5px;}
+  .pol-list{display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 14px;}
+  .pol-list span{font-size:0.82rem; padding:3px 11px; border-radius:12px; border:1px solid var(--vermillion); color:var(--vermillion-deep);}
+  .lco-link{display:block; font-size:0.76rem; color:var(--indigo-deep); margin-top:3px;}
+  .pol-impact{margin-top:18px;}
+  .pol-impact h3{font-size:1.2rem; margin-bottom:12px;}
+  .pi-list{list-style:none; margin:0; padding:0;}
+  .pi-list li{display:grid; grid-template-columns:46px 1fr; gap:12px; padding:12px 0; border-top:1px solid var(--line); line-height:1.7; font-size:0.96rem;}
+  .pi-list li b{display:block;}
+  .pi-age{align-self:start; margin-top:3px; padding:2px 0; text-align:center; border-radius:10px; background:var(--indigo); color:var(--parchment); font-size:0.76rem;}
+  .pi-list li.good .pi-age{background:var(--jade);} .pi-list li.bad .pi-age{background:var(--vermillion);}
+  .pi-list details{margin-top:6px; font-size:0.86rem;}
+  .pi-list summary{cursor:pointer; color:var(--indigo-deep);}
+  .pi-list details p{margin:8px 0 0;} .pi-list details p b{display:inline;}
+  .wi{margin-top:14px; padding-top:14px; border-top:2px solid var(--line);}
+  .wi-h{font-weight:700; margin-bottom:8px;}
+  .wi-row{display:grid; grid-template-columns:6.6em 1fr 2.2em; gap:10px; align-items:center; font-size:0.88rem; margin:6px 0;}
+  .wi-track{height:12px; border-radius:6px; background:var(--paper-deep); overflow:hidden;}
+  .wi-track i{display:block; height:100%; border-radius:6px; background:var(--ink-soft);}
+  .wi-row.best i{background:var(--jade);} .wi-row.mine i{background:var(--vermillion);} .wi-row.mine{font-weight:700;}
 </style>
 </head>
 <body>
@@ -981,8 +1008,8 @@
     <textarea id="teacherIn" rows="5" placeholder="TS3-……&#10;TS3-……"></textarea>
     <div style="margin-top:10px; text-align:right;"><button class="btn ember" onclick="summarizeClass()">彙整</button></div>
     <div id="teacherOut"></div>
-    <div class="tr-summary" style="margin-top:18px;">
-      <b>⏱️ 短課模式</b>：課時有限時，可按下方按鈕解鎖全部卷，讓學生直接跳到指定的一卷（例如只玩清代與改革開放）。學生亦可在首頁取消「眾生篇」，只玩抉擇部分。
+    <div class="tr-summary hidden" id="teacherPreview" style="margin-top:18px;">
+      <b>👀 老師預覽</b>：解鎖全部卷，方便備課時跳到任何一卷。學生要活完每一世，才可以進入下一個時代。
       <div style="margin-top:8px;"><button class="scroll-toggle" onclick="unlockAllStops()">🔓 解鎖全部卷</button> <span class="code-copied" id="unlockNote"></span></div>
     </div>
   </div>
@@ -1022,7 +1049,6 @@
       <p class="hx-tag">先替國家定策，再投胎成為那個時代的一個普通人。<br>由秦代嶺南，走到 1980 年的深圳。</p>
       <div id="hxCta"></div>
       <div class="hx-links">
-        <label><input type="checkbox" id="lifeModeChk" checked onchange="state.lifeMode=this.checked"> 包含眾生篇</label>
         <button class="hx-link" onclick="openTeacher()">👩‍🏫 教師專區</button>
       </div>
     </div>
@@ -1142,7 +1168,7 @@ const state = {
   merit:0, inventory:[],
   revealed:{}, chosen:{}, stamped:{}, dlgIndex:{}, roundIndex:{}, typing:{}, missionStart:{}, missionMeritStart:{}, domainsFound:{},
   order:{}, bestCount:{}, quiz:{}, echoDone:{}, 
-  lives:{}, lifeMode:true, lifeSpeed:1, step:{}, lastResult:{}, echoHtml:{}, verdicts:{}, stop:0
+  lives:{}, lifeSpeed:1, step:{}, lastResult:{}, echoHtml:{}, verdicts:{}, stop:0
 };
 /* 每回合的方案顯示次序隨機打亂：資料中最佳方案固定排在最後，若照原序顯示，學生很快會摸出「揀最後一個就啱」 */
 function optionOrder(rkey, options){
@@ -1753,17 +1779,13 @@ function nextRound(mid){
 }
 function settleHtml(mid){
   const m = missionData.find(x=>x.id===mid);
-  const missionIdx = missionData.findIndex(x=>x.id===mid);
   const start = state.missionStart[mid] || {fa:50,guo:50,min:50,wen:50};
   const meritGain = state.merit - (state.missionMeritStart[mid] || 0);
   const rows = Object.keys(meterMeta).map(k=>{
     const d = state.meters[k] - start[k];
     return `<div class="st-meter"><span>${meterMeta[k].name}</span><b>${state.meters[k]}</b><em class="${d>0?'up':(d<0?'down':'')}">${d>0?'+':''}${d}</em></div>`;
   }).join('');
-  const isLast = missionIdx === missionData.length-1;
-  const next = state.lifeMode
-    ? `<button class="btn ember" onclick="finishMission('${mid}')">🌏 投胎做這個時代的普通人 →</button>`
-    : `<button class="btn ember" onclick="finishMission('${mid}')">${isLast ? '前往終卷 →' : '下一卷 →'}</button>`;
+  const next = `<button class="btn ember" onclick="finishMission('${mid}')">🌏 投胎做這個時代的普通人 →</button>`;
   /* 五個抉擇的結果一覽 */
   const picks = m.rounds.map((r,i)=>{
     const rkey = mid+'#'+i, opt = r.options.find(o=>o.key===state.chosen[rkey]);
@@ -2011,7 +2033,11 @@ function copyCode(){
   if(navigator.clipboard) navigator.clipboard.writeText(t.value).then(done, ()=>{ document.execCommand('copy'); done(); });
   else { document.execCommand('copy'); done(); }
 }
-function openTeacher(){ document.getElementById('teacherPanel').classList.add('show'); }
+/* 解鎖按鈕只在網址加上 ?teacher=1 時出現，以免學生藉此跳過眾生篇 */
+function openTeacher(){
+  document.getElementById('teacherPreview').classList.toggle('hidden', new URLSearchParams(location.search).get('teacher') !== '1');
+  document.getElementById('teacherPanel').classList.add('show');
+}
 function closeTeacher(){ document.getElementById('teacherPanel').classList.remove('show'); }
 function summarizeClass(){
   const lines = document.getElementById('teacherIn').value.split(/\s+/).filter(x=>/^TS3-/.test(x));
@@ -2090,7 +2116,6 @@ function resumeGame(){
   Object.assign(state, d.state);
   Object.values(state.lives).forEach(R=>{ R.rng = mulberry32(R.rngPos); });
   document.getElementById('certName').value = state.charName;
-  document.getElementById('lifeModeChk').checked = state.lifeMode;
   renderDashboard();
   renderCodex();
   renderMissions(true);
@@ -2533,6 +2558,126 @@ m5:{
   reflect:'改革開放與「前店後廠」，怎樣改變了深港兩地一代人的命運？如果你出生在河的另一邊，這一生會有甚麼不同？'
 }
 };
+/* 國策落到人物身上：每卷五項國策，各在指定歲數變成一件具體的事。
+   [文字, 數值變化, 特定出身的版本]；特定出身以 strata 的 k 或 pl（hk／sz）為鍵。
+   屬遊戲推演，並非史實記載。改革開放一卷只作正面描述。 */
+const lifePolicy = {
+m1:[
+  {age:8,
+    A:['父親看不懂新告示，誤犯律條受罰，家中少了人手。', {w:-5,j:-4}, {clerk:['父親忙於執行新律，鄰里見到官吏便遠遠避開。', {b:-5,j:-2}]}],
+    B:['家中的田界糾紛由長老調停，和氣收場；但鄰村不肯承認，隔年又再爭執。', {b:3,w:-2}],
+    C:['譯吏到村中講解戶籍與度量衡，父親學會用新量器，買賣不再吃虧。', {w:4,k:4}]},
+  {age:12,
+    A:['糧道不通，鹽和布匹都要靠人力挑來，價錢貴了一倍。', {w:-6,j:-2}],
+    B:['家中壯丁都被徵去開渠，你小小年紀便要下田。', {h:-4,j:-5,k:-3}],
+    C:['父兄農閒時到渠上做工，帶回口糧，一家吃得飽。', {h:4,w:4}]},
+  {age:20,
+    A:['中原來的婦女在鄰村定居，教會大家紡織，你也學會織布。', {k:4,b:3}],
+    B:['熟悉的戍卒又換了一批，你剛交上的朋友回中原去了。', {b:-4,j:-2}],
+    C:['同村青年入伍守土，領到軍餉，常常接濟鄉里。', {w:3,b:3}]},
+  {age:24,
+    A:['移民與越人為田地爭執，市集冷清，你的生計也受影響。', {w:-4,b:-5}, {yue:['祖傳的田被劃給移民，你反而要替人耕作。', {w:-9,j:-7}], settler:['你分得一塊熟地，收成不錯；但越人鄰居從此不再跟你說話。', {w:6,b:-8}]}],
+    B:['你想到鄰族的市集買賣，要等官吏傳話，往往白走一趟。', {w:-2,b:-4}],
+    C:['你與鄰族人家共用一口水井，起初爭吵，後來成了好友。', {b:7,j:4}]},
+  {age:35,
+    A:['山路封鎖，草藥運不出來，你病了也難找到藥。', {h:-5,w:-3}],
+    B:['你在山邊遺失了一批貨物，官吏說那裏不歸郡縣管。', {w:-4,j:-3}],
+    C:['山中首領帶人下山趕集，你用鹽換到上好的木材和蜂蜜。', {w:5,b:4}]}
+],
+m2:[
+  {age:27,
+    A:['你與番商因貨款起爭執，番長偏幫自己人，你只好認虧。', {w:-5,j:-3}, {fanshang:['坊內事務由番長作主，你做生意方便；但本地人不敢再與你立約。', {w:3,b:-5}]}],
+    B:['你的番商朋友嫌事事要告官，收拾貨物離開了廣州。', {b:-5,w:-2}, {fanshang:['你不懂官話，一點家事也要到衙門說半天，心灰意冷。', {j:-7,w:-2}]}],
+    C:['你與番商的貨款糾紛交州縣審理，很快便有公斷，從此放心來往。', {w:4,b:4}, {fanshang:['家事由番長調停，生意糾紛有州縣公斷，你決定長住廣州。', {j:6,b:5}]}]},
+  {age:32,
+    A:['官府徵糧徵船運往屯門，家中多交了一筆糧。', {w:-6,j:-2}],
+    B:['海路不穩，運貨的船遲遲未到，市面物價波動。', {w:-4,j:-3}],
+    C:['海面平靜，守軍把自種的菜拿到墟市賣，街坊都認得他們。', {j:4,b:3}, {soldier:['你家在屯田分得一塊菜地，糧食不再短缺。', {w:6,h:3}]}]},
+  {age:35,
+    A:['番舶有官船護送，準時到港，你買到想要已久的香藥。', {w:4,j:2}],
+    B:['海岸平安無事；但番舶少了，碼頭的活計也少了。', {w:-4,j:2}],
+    C:['番商自備護航，貨船準時；但碼頭多了陌生護衛，你出入格外小心。', {w:3,j:-3}]},
+  {age:38,
+    A:['番舶多了，街上聽到各地語言，你也學會幾句番語。', {k:3,b:4}],
+    B:['番舶少了一半，你常光顧的香藥舖也關了門。', {w:-5,b:-3}, {fanshang:['稅項加倍，你的薄利生意做不下去，只好結束一間店舖。', {w:-9,j:-4}]}],
+    C:['稅目張貼在市集入口，你一看就懂，買賣心中有數。', {k:3,w:5}]},
+  {age:41,
+    A:['相熟的番商鄰居不准留下過冬，你送他到碼頭，依依不捨。', {b:-5,j:-4}, {fanshang:['你在廣州住了多年，仍不准置業落戶。', {j:-8,w:-4}]}],
+    B:['朋友與番商成家，熱鬧一場；後來分家產時卻沒有憑據。', {b:3,w:-3}],
+    C:['你參加了一場番漢聯婚，兩家的菜擺滿一桌。', {b:6,j:5}, {fanshang:['你正式登記戶口，在廣州買下小屋，總算有了家。', {j:8,b:4}]}]}
+],
+m3:[
+  {age:14,
+    A:['父親賣貨收到的交子，半年後只換到一半的錢。', {w:-8,j:-4}],
+    B:['遠方客商嫌鐵錢太重，來買貨的人少了。', {w:-4,b:-2}],
+    C:['客商用交子付款，隨時可以兌換，家中生意輕便多了。', {w:5,k:2}]},
+  {age:20,
+    A:['碼頭熱鬧，活計多了；但同鄉的船久久未歸，也查不到去向。', {w:3,j:-5}],
+    B:['相熟的海商沒有生意，你少了許多活計。', {w:-5,b:-3}, {sailor:['官船獨佔航線，你家的船只能停在岸邊。', {w:-9,j:-5}]}],
+    C:['你認識的海商有人作保，按時出海，帶回許多見聞。', {k:3,w:4}, {sailor:['你找齊三名保人，領到公憑，首次揚帆出海。', {w:7,k:4}]}]},
+  {age:24,
+    A:['窯火日夜不停，活計多了；但山上的樹愈來愈少，溪水也混濁了。', {w:4,h:-4}, {farmer:['上游樹木砍光，一場大雨沖走了你半塊田。', {w:-8,j:-4}], potter:['新窯開了，你家收入大增，但終日與煙塵為伴。', {w:8,h:-5}]}],
+    B:['山林重現綠意，溪水清了，你常到林中採菌。', {h:5,j:2}, {potter:['限額燒窯，你家有半年沒有開工。', {w:-8,j:-3}]}],
+    C:['窯場改燒石炭後遷走，山林保住了，你卻少了幾個老朋友。', {h:3,b:-3}]},
+  {age:34,
+    A:['米舖門前排起長龍，輪到你時已經賣光。', {h:-4,j:-5}],
+    B:['米價貴了好幾個月，家中天天喝粥。', {w:-5,h:-3}],
+    C:['官倉開門賣平價米，你背了一袋回家，全家鬆一口氣。', {j:5,w:3}]},
+  {age:40,
+    A:['當鹽戶的朋友改領固定工錢，幹勁大不如前，墟市也冷清了。', {b:-3,w:-3}, {salt:['鹽場收歸官營，你成了僱工，收成再好也與你無關。', {w:-5,j:-7}], pearl:['珠池收歸官營，你成了僱工，收成再好也與你無關。', {w:-5,j:-7}]}],
+    B:['海邊人人爭位，鄰里為了一塊水面吵了起來。', {w:2,b:-5}],
+    C:['鹽價平穩，醃魚製醬都划算，家中多了一門小生意。', {w:5,j:2}, {salt:['今年收成欠佳，官府按例少收，你一家安然過冬。', {w:6,j:5}], pearl:['今年收成欠佳，官府按例少收，你一家安然過冬。', {w:6,j:5}]}]}
+],
+m4:[
+  {age:8,
+    A:['鴉片公開入口，村中長輩憂心忡忡，再三叮囑孩子遠離碼頭。', {j:-5,b:-3}],
+    B:['官差逐戶查問，村中人人不安，鄰里也少了來往。', {j:-3,b:-3}],
+    C:['大人都在談虎門銷煙，你第一次聽到林則徐的名字。', {k:4,j:4}]},
+  {age:10,
+    A:['行商倒閉，拖欠貨款，附近的墟市也冷清了。', {w:-4,j:-2}, {hong:['家中商行被舊債拖垮，要變賣祖屋還債。', {w:-10,j:-5}]}],
+    B:['各地口岸都有洋貨，土布賣不出去，做布的鄰居愁眉不展。', {w:-4,k:3}, {hong:['商行失去專營，家中生意一落千丈。', {w:-8,k:3}]}],
+    C:['欠債清理了，商行按時付款，家中收入穩定下來。', {w:4,j:3}, {hong:['商行的舊債理清，家中生意重上軌道。', {w:6,j:4}]}]},
+  {age:9,
+    A:['茶葉絲綢停運，碼頭沒有工作，家中省吃儉用。', {w:-5}],
+    B:['正當的商船照常來往，家中生計不受影響。', {w:4}],
+    C:['有人把外國書報的見聞講給你聽，你才知道世界有多大。', {k:6,w:-2}]},
+  {age:12,
+    A:['鄉親被勸回家，長輩說起官府，都搖頭歎氣。', {b:-4,j:-5}],
+    B:['各村自己籌糧，你家也捐出半袋米。', {w:-4,b:4}],
+    C:['村中青年編入團練，有糧有號令，大家晚上睡得安心。', {b:6,j:4}]},
+  {age:22,
+    A:['十年過去，書塾教的仍是老一套，你想學新知識也無門路。', {k:-4,j:-3}],
+    B:['新式衙門與學堂匆匆開張，你看不懂新章程，辦事處處碰釘。', {k:3,j:-5}],
+    C:['你讀到翻譯的西洋書，學會看地圖和機器圖樣。', {k:9,w:3}]}
+],
+m5:[
+  {age:21,
+    A:['工廠一間接一間開，你很快找到工作；其後泥路也鋪成了大路。', {w:6}, {hk:['你的公司接到特區大批訂單，收入增加不少。', {w:6}]}],
+    B:['特區先試辦一小塊，你趁這段時間多學一門手藝。', {k:5,w:2}],
+    C:['投資者有章可循，你與工廠簽了第一份正式合約。', {w:6,j:4}, {hk:['你隨老闆到深圳考察，見到清楚的規劃，決定參與發展。', {w:6,k:4}]}]},
+  {age:23,
+    A:['廠方訂單多，你收入增加，寄了不少錢給家人。', {w:6}],
+    B:['工資與宿舍都改善了，你有時間上夜校。', {h:3,k:4}],
+    C:['你有了合約與休息日，年年加薪，生活愈來愈有盼頭。', {w:4,j:6}]},
+  {age:26,
+    A:['你轉到貿易公司工作，學會英文與電腦。', {k:5,w:4}, {sz:['港資廠搬到你村旁，全村人都有工開。', {w:7,b:2}]}],
+    B:['工廠留了下來，你與一班老工友繼續共事。', {b:5,w:2}, {sz:['你留在本村發展副業，日子安穩。', {w:3,b:4}]}],
+    C:['你報讀轉職課程，學會新技能，順利轉行。', {k:7,w:3}, {sz:['香港師傅來教技術，你成了技術員。', {k:6,w:4}]}]},
+  {age:34,
+    A:['兩地各有電廠，家中添了冰箱和電視。', {j:4,w:2}],
+    B:['電力充足，工廠全開，你的收入穩定。', {w:5,j:1}],
+    C:['大亞灣供電，兩地燈火通明；新口岸開通，你探親方便多了。', {b:6,j:5}]},
+  {age:32,
+    A:['你第一次買股票，學會了理財。', {k:4,w:3}],
+    B:['你把積蓄存入銀行，安安穩穩。', {j:4,w:2}],
+    C:['公司成功集資擴充，你升職加薪。', {w:6,j:4}]}
+]};
+/* 某項國策（第 i 題揀了 key）對這個人的影響 */
+function policyOn(L, i, key){
+  const row = lifePolicy[L.mid][i][key], st = lifeStratum(L), alt = row[2] || {};
+  const [t, eff] = alt[st.k] || alt[st.pl] || row;
+  return {t, eff};
+}
 const lifeStageAges = [6,16,28,45];
 const thirtyChoices = ['出身','個人抉擇','時代與政策'];
 /* ---------- 眾生篇：模擬引擎 ---------- */
@@ -2593,7 +2738,7 @@ function weightedPick(items, weights, rng){
   for(let i=0; i<items.length; i++){ r -= weights[i]; if(r <= 0) return items[i]; }
   return items[items.length-1];
 }
-function createLife(mid, rng, avoid){
+function createLife(mid, rng, avoid, pol){
   const era = lifeEras[mid];
   avoid = avoid || {strata:[], names:[]};
   /* 平行人生盡量來自不同出身，方便比較 */
@@ -2610,7 +2755,7 @@ function createLife(mid, rng, avoid){
     if(!avoid.names.includes(name)) break;
   }
   const L = {mid, s, sex, name, birth:era.start, age:0, mar:false, kids:0, kidBorn:[], job:null, alive:true, deathAge:null,
-    picks:{}, tags:[], log:[], cells:[], counts:{}, lastEv:{}, links:{fa:{g:0,b:0}, guo:{g:0,b:0}, min:{g:0,b:0}, wen:{g:0,b:0}}, snaps:[]};
+    pol:pol || null, picks:{}, tags:[], log:[], cells:[], counts:{}, lastEv:{}, links:{fa:{g:0,b:0}, guo:{g:0,b:0}, min:{g:0,b:0}, wen:{g:0,b:0}}, snaps:[]};
   Object.keys(st.base).forEach(k=>{ L[k] = lifeClamp(st.base[k] + (rng()-0.5)*10); });
   L.snaps[0] = lifeSnap(L);
   return L;
@@ -2665,6 +2810,14 @@ function lifeStep(L, M, rng){
     const ev = lifePickEvent(L, M, rng);
     if(ev) out.push(lifeResolveEvent(L, ev, M, rng));
   }
+  /* 國策排在同年其他事件之後，令它在紀錄中置頂 */
+  if(L.pol) lifePolicy[L.mid].forEach((row,i)=>{
+    if(row.age !== a || !L.pol[i]) return;
+    const {t, eff} = policyOn(L, i, L.pol[i]);
+    lifeApply(L, eff);
+    const net = Object.values(eff).reduce((x,y)=>x+y, 0);
+    out.push({t, eff, pol:i, tone:net > 0 ? 'good' : net < 0 ? 'bad' : 'mid'});
+  });
   let stop = null;
   if(a >= LIFE_MIN_DEATH){
     const hz = lifeHazard(era, a) * Math.exp((50-L.h)/35) * Math.exp((50-M.min)/150);
@@ -2734,11 +2887,19 @@ function lifeSimulate(L, M, rng){
 function lifeWelfare(L){
   return Math.round(0.22*L.j + 0.2*L.b + 0.18*L.k + 0.2*L.w + 0.2*Math.min(100, L.deathAge/0.9));
 }
+/* 墓誌中點出影響最深的一項國策 */
+function policyEpitaph(L){
+  if(!L.pol) return '';
+  const rows = L.pol.map((key,i)=>({i, key, net:Object.values(policyOn(L, i, key).eff).reduce((a,b)=>a+b, 0)}));
+  const top = rows.sort((a,b)=>Math.abs(b.net) - Math.abs(a.net))[0];
+  const label = missionData.find(m=>m.id===L.mid).rounds[top.i].options.find(o=>o.key===top.key).label;
+  return `國策「${label}」${top.net >= 0 ? '，令其受惠最深' : '，令其受累最深'}。`;
+}
 function lifeEpitaph(L){
   const st = lifeStratum(L);
   const traits = {h:'身子硬朗', j:'知足常樂', k:'好學不倦', b:'廣結善緣', w:'勤儉興家'};
   const top = ['j','k','b','w','h'].sort((x,y)=>L[y]-L[x])[0];
-  return `${L.name}，生於${st.place}，${st.n}出身。${L.tags.join('；')}。一生${traits[top]}。`;
+  return `${L.name}，生於${st.place}，${st.n}出身。${L.tags.join('；')}。${policyEpitaph(L)}一生${traits[top]}。`;
 }
 
 /* ---------- 眾生篇：像素人物與城市（風格參考「80億分之1」的人生卡片） ---------- */
@@ -3301,7 +3462,6 @@ const lifeTimers = {};
 /* 卷末按鈕：開啟眾生篇，或（已關閉眾生篇時）直接前往下一卷 */
 function finishMission(mid){
   const missionIdx = missionData.findIndex(x=>x.id===mid);
-  if(!state.lifeMode){ missionComplete(missionIdx); goTo(missionIdx+2); return; }
   state.step[mid] = 'life';
   renderStep(mid);
   openLife(mid);
@@ -3325,7 +3485,8 @@ function renderLottery(mid){
   document.getElementById('life-'+mid).innerHTML = lifeHeadHtml(mid) + `
     <div class="sm-card">
       <div class="px-frame">${pxCityScene(mid)}<span class="px-cap">🏙️ ${pxCityName[mid]}</span></div>
-      <p class="sm-text">現在，你會投胎成為這個時代的一個普通人。<b>出身由不得你揀</b>；你剛才的國策，會影響這一生的機會。</p>
+      <p class="sm-text">現在，你會投胎成為這個時代的一個普通人。<b>出身由不得你揀</b>，而你剛才定下的五項國策，都會落在你自己身上：</p>
+      <div class="pol-list">${missionPicks(mid).map((k,i)=>`<span>${policyLabel(mid, i, k)}</span>`).join('')}</div>
       <div class="lot-list" id="lotList-${mid}">${era.strata.map((s,i)=>`
         <div class="lot-row" id="lot-${mid}-${i}" style="--i:${i}"><span class="lot-n">${s.n}</span><span class="lot-bar"><span style="width:${s.w*2}%"></span></span><span class="lot-pct">${s.w}%</span></div>`).join('')}
       </div>
@@ -3339,12 +3500,13 @@ function castLot(mid){
   const seed = Math.floor(Math.random()*2147483646) + 1;
   const rng = mulberry32(seed);
   const M = Object.assign({}, state.meters);
-  const L = createLife(mid, rng);
+  const pol = missionPicks(mid);
+  const L = createLife(mid, rng, null, pol);
   const peers = [];
   const avoid = {strata:[L.s], names:[L.name]};
   for(let i=0; i<3; i++){
     const prng = mulberry32(seed + 7919*(i+1));
-    const P = createLife(mid, prng, avoid);
+    const P = createLife(mid, prng, avoid, pol);
     avoid.strata.push(P.s); avoid.names.push(P.name);
     lifeSimulate(P, M, prng);
     peers.push(P);
@@ -3446,6 +3608,72 @@ function renderLifeHud(mid){
   const lp = document.getElementById('lp-'+mid), kind = pxKindOf(L.age) + (L.alive ? '' : 'x');
   if(lp.dataset.k !== kind){ lp.dataset.k = kind; lp.innerHTML = pxSoloSvg(L, L.age); }
 }
+function missionPicks(mid){
+  return missionData.find(x=>x.id===mid).rounds.map((r,i)=>state.chosen[mid+'#'+i]);
+}
+function policyLabel(mid, i, key){
+  return missionData.find(x=>x.id===mid).rounds[i].options.find(o=>o.key===key).label;
+}
+function effChips(eff){
+  return Object.keys(eff || {}).map(k=>{ const d = eff[k]; return `<span class="delta-chip ${d>0?'up':'down'}">${lifeStatMeta[k].n} ${d>0?'+':''}${d}</span>`; }).join('');
+}
+/* 同一個人（出身、起點、人生抉擇相同），換上另一套國策再活多次，取平均福祉 */
+function policyWhatIf(mid){
+  const R = state.lives[mid], m = missionData.find(x=>x.id===mid);
+  const run = (pol, M)=>{
+    let sum = 0;
+    const n = 80;
+    for(let i=0; i<n; i++){
+      const rng = mulberry32(R.seed + 104729*(i+1));
+      const L = Object.assign(createLife(mid, rng, null, pol), {s:R.L.s, sex:R.L.sex, name:R.L.name}, lifeSnap(R.L.snaps[0]));
+      L.snaps[0] = lifeSnap(L);
+      while(L.alive){
+        const res = lifeStep(L, M, rng);
+        if(res.stop !== 'choice') continue;
+        const mine = R.L.picks[L.age];
+        const same = mine !== undefined && lifeStageOptions(L, L.age).some(x=>x.i===mine && x.ok);
+        lifeApplyChoice(L, L.age, same ? mine : lifeAutoChoose(L, L.age, rng), M, rng);
+      }
+      sum += lifeWelfare(L);
+    }
+    return Math.round(sum/n);
+  };
+  const plan = pickOf=>{
+    let M = Object.assign({}, state.missionStart[mid]);
+    const pol = m.rounds.map(r=>{ const o = pickOf(r, M); M = afterMeters(M, o); return o.key; });
+    return run(pol, M);
+  };
+  const worst = (r, M)=>r.options.slice().sort((a,b)=>optionScore(r,a,M) - optionScore(r,b,M))[0];
+  return {mine:run(R.L.pol, R.M), best:plan((r,M)=>bestOptions(r, M)[0]), worst:plan(worst)};
+}
+/* 一生完結：逐項列出五個國策怎樣落到這個人身上 */
+function policyImpactHtml(mid){
+  const R = state.lives[mid], L = R.L, m = missionData.find(x=>x.id===mid);
+  if(!L.pol) return '';
+  if(!R.whatIf) R.whatIf = policyWhatIf(mid);
+  const rows = lifePolicy[mid].map((row,i)=>({i, row})).sort((a,b)=>a.row.age - b.row.age).map(({i,row})=>{
+    const {t, eff} = policyOn(L, i, L.pol[i]);
+    const net = Object.values(eff).reduce((a,b)=>a+b, 0);
+    const alts = m.rounds[i].options.filter(o=>o.key !== L.pol[i]).map(o=>{
+      const x = policyOn(L, i, o.key);
+      return `<p>若當初揀「<b>${o.label}</b>」：${x.t}<span class="pol-eff">${effChips(x.eff)}</span></p>`;
+    }).join('');
+    return `<li class="${net > 0 ? 'good' : net < 0 ? 'bad' : ''}"><span class="pi-age">${row.age}歲</span><div><b>${policyLabel(mid, i, L.pol[i])}</b>${t}<span class="pol-eff">${effChips(eff)}</span><details><summary>如果當初揀另一個方案？</summary>${alts}</details></div></li>`;
+  }).join('');
+  const W = R.whatIf;
+  const bar = (label, v, cls)=>`<div class="wi-row ${cls}"><span>${label}</span><span class="wi-track"><i style="width:${v}%"></i></span><b>${v}</b></div>`;
+  /* 改革開放一卷各種國策都有發展機會，福祉相近，不作高低比較 */
+  const compare = lifeEras[mid].positive
+    ? `<p class="lot-note">這個時代處處有機會：無論選哪一套國策，此生福祉平均都在 ${Math.min(W.best, W.mine, W.worst)} 至 ${Math.max(W.best, W.mine, W.worst)} 之間（模擬推演）。</p>`
+    : `<div class="wi"><div class="wi-h">同一個人、同樣的人生抉擇，只換國策</div>
+        ${bar('全部選上策', W.best, 'best')}${bar('你的國策', W.mine, 'mine')}${bar('全部選最差', W.worst, 'worst')}
+        <p class="lot-note small">數字為此生福祉，各模擬 80 次取平均，所以與墓誌上的一次結果略有出入。屬遊戲推演。</p></div>`;
+  return `<div class="sm-card pol-impact">
+      <h3>你的國策，怎樣改變了${L.name}的一生</h3>
+      <ol class="pi-list">${rows}</ol>
+      ${compare}
+    </div>`;
+}
 function renderLifeEvents(mid, entries){
   const R = state.lives[mid];
   const ul = document.getElementById('llog-'+mid);
@@ -3453,6 +3681,12 @@ function renderLifeEvents(mid, entries){
   entries.forEach(e=>{
     const li = document.createElement('li');
     li.className = 'lg-' + e.tone;
+    if(e.pol !== undefined){
+      li.classList.add('lg-policy');
+      li.innerHTML = `<span class="lg-y">${lifeYearLabel(e.year)} · ${e.age}歲</span><b class="pol-tag">你的國策：${policyLabel(mid, e.pol, R.L.pol[e.pol])}</b>${e.t}<span class="pol-eff">${effChips(e.eff)}</span>`;
+      ul.prepend(li);
+      return;
+    }
     li.innerHTML = `<span class="lg-y">${lifeYearLabel(e.year)} · ${e.age}歲</span>${e.tone==='era' ? '📜 ' : ''}${e.t.replace(/^【抉擇】/,'🔴 ')}${lifeLinkChip(e.link, R.M)}`;
     ul.prepend(li);
   });
@@ -3471,7 +3705,9 @@ function lifeTick(mid){
   renderLifeHud(mid);
   if(lifeAfterStep(mid, res)) return;
   const base = 650 / state.lifeSpeed;
-  lifeSchedule(mid, res.events.length ? base*2.2 : base);
+  /* 國策落到身上時停留較久，讓學生看清楚 */
+  const hasPolicy = res.events.some(e=>e.pol !== undefined);
+  lifeSchedule(mid, hasPolicy ? base*(state.lifeSpeed > 1 ? 10 : 5) : res.events.length ? base*2.2 : base);
 }
 /* 回傳 true 表示人生暫停（抉擇、三十而立或辭世） */
 function lifeAfterStep(mid, res){
@@ -3510,6 +3746,7 @@ function showLifeChoice(mid){
       <button class="lc-opt" style="--i:${i}" ${x.ok ? '' : 'disabled'} onclick="pickLife('${mid}',${x.i})">
         <span class="lco-t">${x.o.t.replace('{job}', lifeStratum(L).job)}</span>
         <span class="lco-d">${x.o.d}</span>
+        ${x.ok && x.o.link ? `<span class="lco-link">🔗 成敗受你的國策影響：${meterMeta[x.o.link].name} ${R.M[x.o.link]}</span>` : ''}
         ${x.ok ? '' : `<span class="lco-why">🔒 ${x.o.why}</span>`}
       </button>`).join('')}
     </div>`;
@@ -3524,7 +3761,7 @@ function pickLife(mid, idx){
   saveGame();
   renderLifeEvents(mid, L.log.slice(before));
   renderLifeHud(mid);
-  const chips = Object.keys(res.eff || {}).map(k=>{ const d = res.eff[k]; return `<span class="delta-chip ${d>0?'up':'down'}">${lifeStatMeta[k].n} ${d>0?'+':''}${d}</span>`; }).join('');
+  const chips = effChips(res.eff);
   document.getElementById('lchoice-'+mid).innerHTML = `
     <div class="lc-result ${res.tone}">
       <div>${res.text}${lifeLinkChip(res.link, R.M)}</div>
@@ -3580,8 +3817,6 @@ function renderLifeEnd(mid){
   const missionIdx = missionData.findIndex(x=>x.id===mid);
   const isLast = missionIdx === missionData.length-1;
   const people = [L].concat(R.peers);
-  const g = Object.keys(L.links).reduce((a,k)=>a+L.links[k].g, 0);
-  const b = Object.keys(L.links).reduce((a,k)=>a+L.links[k].b, 0);
   const hud = document.querySelector(`#life-${mid} .life-hud`);
   hud.querySelector('.lh-ctrl').remove();
   document.getElementById('lend-'+mid).innerHTML = `
@@ -3600,7 +3835,8 @@ function renderLifeEnd(mid){
         <button class="scroll-toggle" id="lightBtn-${mid}" onclick="lightCandle('${mid}')">🕯️ 點一盞燈</button>
         <button class="scroll-toggle" onclick="epitaphImage('${mid}')">🖼️ 墓誌圖卡</button>
       </div>
-      <p class="end-merit">🔗 你的國策令這一生多了 <b class="up">${g}</b> 件順境、<b class="down">${b}</b> 件難關 · 德望 +${R.gain}</p>
+      ${policyImpactHtml(mid)}
+      <p class="end-merit">此生福祉化為德望 +${R.gain}</p>
       <div class="px-grid">${people.map((P,i)=>pxCard(P, P.deathAge, {me:i===0, i, extra:`<div class="pxc-sub">享年 ${P.deathAge} · 福祉 <b>${lifeWelfare(P)}</b></div>`})).join('')}</div>
       <details class="sm-more"><summary>📈 更多：壽數曲線、反思</summary>
         ${survivalSvg(mid, people)}
