@@ -1047,6 +1047,27 @@
     .hist{animation:resultIn .5s .15s ease-out both;}
   }
   @media (max-width:640px){ #soundBtn{padding:4px 7px;} .hist{padding:12px 13px;} }
+
+  /* 課堂：首頁功課卡、加入與選擇對話框 */
+  .hx-class{margin-top:18px; max-width:440px; padding:12px 16px; border-left:4px solid var(--indigo); background:var(--parchment); border-radius:0 8px 8px 0; line-height:1.6; font-size:0.94rem;}
+  .hx-class.done{border-color:var(--jade);} .hx-class.late{border-color:var(--vermillion);}
+  .hx-class b{display:block;}
+  .hx-class + .hx-cta{margin-top:12px;}
+  .hx-class .hx-hint{margin-top:4px;}
+  .cloud-line{text-align:right;} .cloud-line:empty{display:none;}
+  .ask{width:min(440px, calc(100vw - 28px)); box-sizing:border-box; border:1px solid var(--line); border-radius:12px; padding:22px; background:var(--surface-solid); color:var(--ink); box-shadow:0 18px 50px var(--shadow);}
+  .ask::backdrop{background:rgba(0,0,0,0.5);}
+  .ask h4{margin:0 0 14px; font-size:1.2rem;}
+  .ask p{margin:8px 0; font-size:0.86rem; line-height:1.7; color:var(--ink-soft);}
+  .ask label{display:block; font-size:0.86rem; font-weight:700; margin-bottom:12px;}
+  .ask input{display:block; width:100%; box-sizing:border-box; margin-top:5px; padding:10px 12px; font-size:1.05rem; border:1.5px solid var(--line); border-radius:8px; background:var(--paper); color:var(--ink);}
+  #joinCode{text-transform:uppercase; letter-spacing:0.18em;} #joinCode::placeholder{letter-spacing:0; text-transform:none;}
+  .ask-two{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .ask-row{display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap; margin-top:14px;}
+  .ask .ask-err{color:var(--vermillion-deep); font-weight:700;} .ask-err:empty{display:none;}
+  .ask .sm-opt{margin-top:10px;}
+  .ask .btn{padding:10px 20px; border-radius:8px;} .ask .btn:not(.ember){background:transparent; color:var(--ink); border:1px solid var(--line);}
+  #teacherLink{margin-bottom:16px;} #teacherLink .btn{padding:7px 16px; font-size:0.86rem; text-decoration:none; margin-top:8px;}
 </style>
 </head>
 <body>
@@ -1089,10 +1110,27 @@
   </div>
 </div>
 
+<dialog class="ask" id="joinBox" aria-label="加入課堂">
+  <form onsubmit="submitJoin(event)">
+    <h4>🏫 加入課堂</h4>
+    <label>課堂代碼<input id="joinCode" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" required placeholder="6 個字母或數字"></label>
+    <div class="ask-two">
+      <label>學號<input id="joinSid" type="number" min="1" max="60" inputmode="numeric" required placeholder="例如 12"></label>
+      <label>4 位數字密碼<input id="joinPin" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" autocomplete="off" required placeholder="自己設定"></label>
+    </div>
+    <p>第一次加入時自己設定密碼，之後換裝置要用。請不要用銀行或手機密碼。</p>
+    <p>老師會看到你的學號、進度和答案。你寫的感想不會上傳。</p>
+    <p class="ask-err" id="joinErr" role="alert"></p>
+    <div class="ask-row"><button type="button" class="btn" onclick="document.getElementById('joinBox').close()">取消</button><button class="btn ember" id="joinBtn">加入</button></div>
+  </form>
+</dialog>
+<dialog class="ask" id="cloudAsk" aria-label="選擇進度"></dialog>
+
 <div id="teacherPanel" role="dialog" aria-label="教師專區">
   <div class="teacher-inner">
     <h4>👩‍🏫 教師專區 · 全班抉擇彙整 <button onclick="closeTeacher()">✕</button></h4>
-    <p class="codex-intro">請學生完成旅程後，在終卷「領取結業卷軸」取得以 <b>TS3-</b>開頭的代碼，交到 Google Classroom 或表單。把全班代碼貼到下方（每行一個，或以空格分隔），即可看到每個回合的選擇分佈、史料判斷正確率、分歧最大的回合，以及眾生篇的「班級碑林」與出身對照。所有運算都在本機進行，不會上傳任何資料。</p>
+    <div class="tr-summary hidden" id="teacherLink"><b>🏫 課堂與功課進度</b>：開設課堂代碼，查看誰未開始、去到哪一卷，並匯出成績。 <a class="btn ember" href="/teacher">前往老師頁面 →</a></div>
+    <p class="codex-intro">沒有使用課堂代碼的話，也可以請學生完成旅程後，在終卷「領取結業卷軸」取得以 <b>TS3-</b>開頭的代碼，交到 Google Classroom 或表單。把全班代碼貼到下方（每行一個，或以空格分隔），即可看到每個回合的選擇分佈、史料判斷正確率、分歧最大的回合，以及眾生篇的「班級碑林」與出身對照。所有運算都在本機進行，不會上傳任何資料。</p>
     <textarea id="teacherIn" rows="5" placeholder="TS3-……&#10;TS3-……"></textarea>
     <div style="margin-top:10px; text-align:right;"><button class="btn ember" onclick="summarizeClass()">彙整</button></div>
     <div id="teacherOut"></div>
@@ -1162,6 +1200,7 @@
     <div class="sm-card hidden" id="finTest"></div>
     <div id="finBody">
     <div class="sm-card" id="finScore"></div>
+    <p class="hx-hint cloud-line" data-cloud></p>
     <div class="fin-title" id="finTitle"></div>
     <div class="st-grid" id="finMeters"></div>
     <div class="sm-label" style="margin-top:24px;">🕯️ 你走過的每一世</div>
@@ -1351,7 +1390,7 @@ const prePost = [
 ];
 const state = {
   meters:{fa:50,guo:50,min:50,wen:50},
-  charName:'',
+  charName:'', run:'',
   merit:0, inventory:[],
   revealed:{}, chosen:{}, stamped:{}, dlgIndex:{}, roundIndex:{}, typing:{}, missionStart:{}, missionMeritStart:{}, domainsFound:{},
   order:{}, bestCount:{}, quiz:{}, echoDone:{}, ev:{}, review:{}, retry:{}, pre:[], post:[],
@@ -2075,6 +2114,9 @@ function renderFinalTest(){
   }
   box.innerHTML = '';
   renderScore();
+  saveGame();
+  renderCloud();
+  cloudPush();
 }
 function answerRetry(id, k){
   if(state.retry[id]) return;
@@ -2397,6 +2439,7 @@ function reallyGoTo(n){
     lifeResumeIfPaused(mission.id);
   }
   if(n > 0) saveGame();
+  cloudResuming = false;
 }
 /* ---------- 反思留言牆 ---------- */
 function postWall(){
@@ -2538,7 +2581,7 @@ function resetGame(){
   if(!confirm('確定要重新開始嗎？目前的進度將會清空。')) return;
   lifePauseAll();
   clearSave();
-  state.stop = 0;
+  state.stop = 0; state.run = '';
   state.lives = {};
   state.meters = {fa:50,guo:50,min:50,wen:50};
   state.merit = 0; state.inventory = [];
@@ -2562,9 +2605,11 @@ function saveGame(){
   });
   const dots = [...document.querySelectorAll('.dot')];
   const pick = cls => dots.filter(d=>d.classList.contains(cls)).map(d=>+d.dataset.d);
+  if(!state.run) state.run = randomId();
   try{
     localStorage.setItem(SAVE_KEY, JSON.stringify({at:Date.now(), unlocked:pick('unlocked'), done:pick('done'), state:Object.assign({}, state, {lives})}));
   }catch(e){}
+  cloudTouch();
 }
 function readSave(){
   try{ const d = JSON.parse(localStorage.getItem(SAVE_KEY)); return d && d.state && d.state.stop ? d : null; }catch(e){ return null; }
@@ -2584,6 +2629,7 @@ function resumeGame(){
   d.unlocked.forEach(unlockDot);
   d.done.forEach(n=>document.querySelector(`.dot[data-d="${n}"]`)?.classList.add('done'));
   missionData.forEach(m=>{ if(state.step[m.id] === 'life') restoreLife(m.id); });
+  cloudResuming = true;
   goTo(state.stop);
 }
 /* 進度的簡短描述，例如「卷三 · 抉擇 2」 */
@@ -2593,8 +2639,256 @@ function progressText(st){
   const step = st.step[m.id], r = (st.roundIndex[m.id] || 0) + 1;
   return `${m.juan} · ` + ({intro:'情境', quiz:'史料題', round:`抉擇 ${r}`, result:`抉擇 ${r}`, settle:'結算', review:'回顧題', life:'眾生篇'}[step] || '');
 }
-document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'hidden') saveGame(); });
+document.addEventListener('visibilitychange', ()=>{
+  if(document.visibilityState === 'hidden'){ saveGame(); cloudPush(true); }
+  else cloudPull();
+});
 window.addEventListener('pagehide', saveGame);
+
+/* ---------- 課堂同步：加入課堂後，進度會同時存到雲端，老師可查看，學生可換裝置接續 ----------
+   沒有加入課堂，或網站沒有課堂後端，下面的程式都不會上傳任何資料。 */
+const CLASS_KEY = 'tsClass';
+const randomId = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), b=>b.toString(16).padStart(2,'0')).join('');
+let cloud = null, cloudReady = false, cloudState = '', cloudTimer = 0, cloudSending = false, cloudLast = '', cloudSentAt = 0, cloudLoading = false, cloudResuming = false;
+try{ cloud = JSON.parse(localStorage.getItem(CLASS_KEY)); }catch(e){}
+const deviceId = (()=>{ try{ let d = localStorage.getItem('tsDevice'); if(!d) localStorage.setItem('tsDevice', d = randomId()); return d; }catch(e){ return randomId(); } })();
+function cloudStore(){ try{ localStorage.setItem(CLASS_KEY, JSON.stringify(cloud)); }catch(e){} }
+async function api(path, body, keepalive){
+  const res = await fetch('/api/' + path, {method:body ? 'POST' : 'GET', keepalive:!!keepalive, cache:'no-store',
+    headers:Object.assign(body ? {'content-type':'application/json'} : {}, cloud && cloud.token ? {authorization:`Bearer ${cloud.code}.${cloud.sid}.${cloud.token}`} : {}),
+    body:body ? JSON.stringify(body) : undefined});
+  const data = await res.json();
+  if(!res.ok) throw Object.assign(new Error(data.error), {status:res.status, data});
+  return data;
+}
+/* 感想只留在這部裝置，上傳前先移除 */
+function cloudPack(raw){
+  const d = JSON.parse(raw);
+  Object.values(d.state.lives).forEach(R=>{ delete R.note; });
+  return JSON.stringify(d);
+}
+async function zip(text){
+  if(!window.CompressionStream) return text;
+  const bytes = new Uint8Array(await new Response(new Blob([text]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+  let bin = '';
+  for(let i=0; i<bytes.length; i+=8192) bin += String.fromCharCode(...bytes.subarray(i, i+8192));
+  return 'z:' + btoa(bin);
+}
+async function unzip(text){
+  if(!text.startsWith('z:')) return text;
+  const bytes = Uint8Array.from(atob(text.slice(2)), c=>c.charCodeAt(0));
+  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+}
+/* 老師頁面所需的成績摘要，由存檔計算；格式與伺服器的 cleanResult 一致 */
+function cloudResult(st){
+  const mark = (picks, qs)=>(picks || []).map((k,i)=>k === qs[i].ans ? 1 : 0).join('');
+  const ended = missionData.map(m=>(st.lives[m.id] || {}).phase === 'ended');
+  let n = 0; while(ended[n]) n++;
+  const open = missionData.some(m=>(st.review[m.id] || []).some((k,i)=>k !== reviewData[m.id][i].ans && !(st.retry[m.id+'#'+i] || {}).seen));
+  const fin = n === 5 && (st.post || []).length === prePost.length && !open;
+  const cur = missionData[n], step = cur ? st.step[cur.id] : '';
+  const each = f => missionData.map(m=>m.rounds.map((r,i)=>{ const k = m.id+'#'+i; return st.stamped[k] ? f(k) : '-'; }).join(''));
+  return {
+    pos: fin ? [7,0,0] : [n+1, Math.max(0, ['intro','quiz','round','settle','review','life'].indexOf(step === 'result' ? 'round' : step)), step === 'round' || step === 'result' ? (st.roundIndex[cur.id] || 0) + 1 : 0],
+    done: fin ? 6 : n,
+    ch: each(k=>st.chosen[k]), e: each(k=>!st.ev || !st.ev[k] ? '-' : st.ev[k] === st.chosen[k] ? '1' : '0'),
+    q: missionData.map(m=>st.quiz[m.id] ? (st.quiz[m.id].ok ? '1' : '0') : '-').join(''),
+    r: missionData.map(m=>mark((st.review || {})[m.id], reviewData[m.id])),
+    p: mark(st.pre, prePost), t: mark(st.post, prePost),
+    m: [st.meters.fa, st.meters.guo, st.meters.min, st.meters.wen],
+    w: missionData.map((m,i)=>ended[i] ? st.lives[m.id].welfare : null)
+  };
+}
+/* 有改動才排隊上傳，最多約每 15 秒一次；完成一卷即時上傳 */
+function cloudTouch(){
+  if(!cloud) return;
+  const raw = localStorage.getItem(SAVE_KEY) || '', body = raw.replace(/^\{"at":\d+,/, '');
+  if(body === cloudLast) return;
+  cloudLast = body;
+  if(cloudResuming) return;   /* 只是接續，未有新進度 */
+  cloud.dirty = true;
+  cloudStore();
+  cloudQueue(15000);
+}
+function cloudQueue(wait){
+  clearTimeout(cloudTimer);
+  cloudTimer = setTimeout(cloudPush, Math.max(0, wait - (Date.now() - cloudSentAt)));
+}
+async function cloudPush(leaving){
+  if(!cloud || !cloud.token || !cloud.dirty || cloudSending || document.getElementById('cloudAsk').open) return;
+  const raw = localStorage.getItem(SAVE_KEY);
+  if(!raw) return;
+  cloudSending = true; cloudSentAt = Date.now(); cloud.dirty = false;
+  const mine = cloud;
+  renderCloud();
+  try{
+    const d = JSON.parse(raw), save = await zip(cloudPack(raw));
+    const r = await api('save', {rev:cloud.rev, dev:deviceId, run:d.state.run || '', save, result:cloudResult(d.state)}, leaving === true && save.length < 45000);
+    if(cloud !== mine) return;
+    Object.assign(cloud, {rev:r.rev, eras:r.eras, cls:r.cls});
+    cloudState = 'ok';
+  }catch(e){
+    if(cloud !== mine) return;
+    cloud.dirty = true;
+    if(e.status === 409) cloudConflict(e.data);
+    else if(e.status === 401) cloudSignedOut();
+    else { cloudState = 'offline'; clearTimeout(cloudTimer); cloudTimer = setTimeout(cloudPush, 30000); }
+  }finally{
+    cloudSending = false;
+    if(cloud){ cloudStore(); renderCloud(); if(cloud.dirty && cloudState === 'ok') cloudQueue(15000); }
+  }
+}
+/* 登入失效：老師重設了密碼，或課堂已刪除。這部裝置的進度不受影響 */
+function cloudSignedOut(){
+  cloud.token = '';
+  cloudState = 'out';
+  if(document.body.classList.contains('on-hero')) renderHeroCta();
+}
+window.addEventListener('online', ()=>cloudPush());
+/* 打開首頁時，看看另一部裝置有沒有更新的進度 */
+async function cloudPull(){
+  if(!cloud || !cloud.token || cloudSending || !document.body.classList.contains('on-hero')) return;
+  const mine = cloud;
+  try{
+    const r = await api('me?rev=' + cloud.rev);
+    if(cloud !== mine || !document.body.classList.contains('on-hero')) return;
+    Object.assign(cloud, {cls:r.cls, eras:r.eras});
+    cloudState = 'ok';
+    if(r.save && r.rev !== cloud.rev){
+      if(cloud.dirty && readSave() && r.dev !== deviceId) cloudConflict(r);
+      else if(r.dev === deviceId && readSave()) cloud.rev = r.rev;
+      else await cloudAdopt(r.save, r.rev);
+    }
+    if(cloud.dirty) cloudQueue(0);
+  }catch(e){
+    if(cloud !== mine) return;
+    if(e.status === 401) cloudSignedOut(); else cloudState = 'offline';
+  }
+  cloudStore();
+  if(document.body.classList.contains('on-hero')) renderHeroCta();
+}
+async function cloudAdopt(text, rev){
+  const d = JSON.parse(await unzip(text)), old = readSave();
+  if(old && old.state.run === d.state.run) Object.keys(d.state.lives).forEach(k=>{ const R = old.state.lives[k]; if(R && R.note) d.state.lives[k].note = R.note; });
+  localStorage.setItem(SAVE_KEY, JSON.stringify(d));
+  cloud.rev = rev; cloud.dirty = false; cloudLast = '';
+  cloudStore();
+  if(document.body.classList.contains('on-hero')) renderHeroCta(); else resumeGame();
+}
+/* 兩邊都有未合併的進度時，由學生決定用哪一份 */
+async function cloudConflict(r){
+  const box = document.getElementById('cloudAsk');
+  if(box.open) return;
+  const local = readSave(), there = JSON.parse(await unzip(r.save));
+  if(!local){ await cloudAdopt(r.save, r.rev); return; }
+  lifePauseAll();
+  box.innerHTML = `<h4>兩份不同的進度</h4><p>你想用哪一份繼續？另一份會被取代。</p>
+    <button class="sm-opt" data-use="there"><span class="so-body"><b></b><small>☁️ 雲端進度 · ${cloudTime(there.at)}</small></span></button>
+    <button class="sm-opt" data-use="local"><span class="so-body"><b></b><small>📱 這部裝置的進度 · ${cloudTime(local.at)}</small></span></button>`;
+  const b = box.querySelectorAll('b');
+  b[0].textContent = progressText(there.state); b[1].textContent = progressText(local.state);
+  box.oncancel = e=>e.preventDefault();
+  box.querySelector('[data-use="there"]').onclick = async ()=>{ box.close(); await cloudAdopt(r.save, r.rev); cloudState = 'ok'; renderCloud(); };
+  box.querySelector('[data-use="local"]').onclick = ()=>{
+    box.close();
+    cloudRename(); cloud.rev = r.rev; cloud.dirty = true; cloudStore();
+    if(document.body.classList.contains('on-hero')) renderHeroCta(); else if(missionData[state.stop-1]) lifeResumeIfPaused(missionData[state.stop-1].id);
+    cloudQueue(0);
+  };
+  box.showModal();
+}
+const cloudTime = t => new Date(t).toLocaleString('zh-HK', {month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit', hour12:false});
+const cloudName = () => `${cloud.cls.name} · ${cloud.sid} 號`;
+/* 加入課堂後，存檔上的名字統一為班別及學號 */
+function cloudRename(){
+  const d = readSave();
+  state.charName = cloudName();
+  if(d){ d.state.charName = state.charName; localStorage.setItem(SAVE_KEY, JSON.stringify(d)); }
+}
+function openJoin(code){
+  const box = document.getElementById('joinBox');
+  document.getElementById('joinCode').value = code || (cloud ? cloud.code : '');
+  document.getElementById('joinSid').value = cloud ? cloud.sid : '';
+  document.getElementById('joinPin').value = '';
+  document.getElementById('joinErr').textContent = '';
+  box.showModal();
+  document.getElementById(document.getElementById('joinCode').value ? 'joinSid' : 'joinCode').focus();
+}
+async function submitJoin(ev){
+  ev.preventDefault();
+  const v = id=>document.getElementById(id).value.trim(), err = document.getElementById('joinErr'), btn = document.getElementById('joinBtn');
+  const code = v('joinCode').toUpperCase(), sid = +v('joinSid'), pin = v('joinPin');
+  btn.disabled = true; err.textContent = '';
+  try{
+    const r = await api('join', {code, sid, pin});
+    const local = readSave();
+    const sameSeat = cloud && cloud.code === r.cls.code && cloud.sid === sid;
+    cloud = {code:r.cls.code, sid, token:r.token, cls:r.cls, eras:r.eras, rev:sameSeat ? cloud.rev : 0, dirty:!!local};
+    cloudLast = ''; cloudState = 'ok';
+    cloudStore();
+    document.getElementById('joinBox').close();
+    if(r.save && local && !(sameSeat && r.rev === cloud.rev)) await cloudConflict(r);
+    else if(r.save && !local) await cloudAdopt(r.save, r.rev);
+    else if(local && !sameSeat){ cloud.rev = r.rev; await cloudOwn(local); }
+    else cloud.rev = r.rev;
+    cloudStore();
+    if(cloud && cloud.dirty) cloudQueue(0);
+    renderHeroCta();
+  }catch(e){
+    const d = e.data || {};
+    err.textContent = ({no_class:'找不到這個課堂代碼，請再核對。', bad_sid:`學號應為 1 至 ${d.size}。`, bad_pin:'密碼要是 4 個數字。', wrong_pin:'密碼不對。如果忘記了，請老師重設。',
+      locked:`錯誤次數太多，請 ${d.minutes} 分鐘後再試，或請老師重設。`, slow_down:'嘗試太頻密，請一分鐘後再試。'})[d.error] || '連線失敗，請稍後再試。';
+  }finally{ btn.disabled = false; }
+}
+/* 這部裝置本來已有進度（可能是兄弟姊妹的），先問清楚是否屬於自己 */
+function cloudOwn(local){
+  return new Promise(done=>{
+    const box = document.getElementById('cloudAsk');
+    box.innerHTML = `<h4>這部裝置已有進度</h4><p><b></b></p><p>這是你的進度嗎？</p>
+      <div class="ask-row"><button class="btn ember" data-own="1">是，接續並上傳</button><button class="btn" data-own="0">不是，重新開始</button></div>`;
+    box.querySelector('b').textContent = `${local.state.charName} · ${progressText(local.state)}`;
+    box.oncancel = e=>e.preventDefault();
+    box.querySelectorAll('[data-own]').forEach(b=>b.onclick = ()=>{
+      box.close();
+      if(b.dataset.own === '1') cloudRename(); else { clearSave(); cloud.dirty = false; }
+      done();
+    });
+    box.showModal();
+  });
+}
+async function leaveClass(){
+  if(cloud.dirty && cloud.token) await cloudPush();
+  const out = !cloud.token, lost = cloud.dirty && readSave();   /* 登入已失效時，雲端可能已無備份，所以保留本機進度 */
+  if(!confirm(out ? '離開課堂後，進度仍會保留在這部裝置，但不會再交給老師。' : lost ? '最新進度仍未上傳到雲端。現在離開，未上傳的部分會失去。確定離開嗎？' : '離開後，這部裝置上的進度會清除。雲端進度仍然保留，下次輸入代碼和密碼便可接續。')) return;
+  cloud = null;
+  if(!out) clearSave();
+  try{ localStorage.removeItem(CLASS_KEY); }catch(e){}
+  location.replace(location.pathname);
+}
+const dueText = t => { const f = o=>new Date(t).toLocaleDateString('zh-HK', Object.assign({timeZone:'Asia/Hong_Kong'}, o)); return `${f({month:'long', day:'numeric'})}（${f({weekday:'narrow'})}）`; };
+function goalText(c){ return c.goal === 6 ? '完成五卷及終卷' : c.goal === 1 ? '完成卷一' : `完成卷一至卷${'一二三四五'[c.goal-1]}`; }
+function cloudHeroHtml(){
+  if(!cloud) return cloudReady ? `<p class="hx-hint">老師給了課堂代碼？<button class="hx-text" onclick="openJoin()">按此加入課堂</button></p>` : '';
+  const c = cloud.cls, done = (cloud.eras || [])[c.goal-1], late = c.due && !done && Date.now() > c.due;
+  return `<div class="hx-class${done ? ' done' : late ? ' late' : ''}"><b class="hc-name"></b>
+    <span>${done ? '✔ 功課已完成' : `📌 ${goalText(c)}${c.due ? ` · ${dueText(c.due)}${late ? '已截止，仍可補交' : '或之前'}` : ''}`}</span>
+    <p class="hx-hint">${cloud.token ? '<span data-cloud></span>' : '登入已失效。<button class="hx-text" onclick="openJoin()">重新登入</button>'} <button class="hx-text" onclick="leaveClass()">離開課堂</button></p></div>`;
+}
+function renderCloud(){
+  const t = !cloud ? '' : cloudState === 'offline' ? '⚠️ 未能連線，進度已存在這部裝置，稍後會自動上傳。' : cloudState === 'out' ? '⚠️ 課堂登入已失效，請回首頁重新登入。' :
+    cloud.dirty || cloudSending ? '☁️ 正在上傳……' : cloud.rev ? '☁️ 進度已交到老師' : '☁️ 已加入課堂';
+  document.querySelectorAll('[data-cloud]').forEach(e=>{ e.textContent = t; });
+}
+async function cloudInit(){
+  if(!/^https?:$/.test(location.protocol)) return;
+  try{ cloudReady = (await api('ping')).ok === true; }catch(e){}
+  document.getElementById('teacherLink').classList.toggle('hidden', !cloudReady);
+  if(cloud) await cloudPull();
+  cloudLoading = false;
+  if(document.body.classList.contains('on-hero')) renderHeroCta();
+  const code = new URLSearchParams(location.search).get('c');
+  if(cloudReady && code && (!cloud || cloud.code !== code.toUpperCase())) openJoin(code.toUpperCase().slice(0,6));
+}
 
 /* ---------- 首頁 ---------- */
 /* 國家統計局：2024 年全國出生人口 954 萬 */
@@ -2627,7 +2921,7 @@ function tickBirths(){
   if(el) el.textContent = Math.floor((Date.now() - pageOpenedAt) * BIRTHS_PER_MS).toLocaleString('zh-HK');
 }
 function startJourney(){
-  const name = document.getElementById('charName').value.trim() || '旅人';
+  const name = cloud ? cloudName() : document.getElementById('charName').value.trim() || '旅人';
   state.charName = name;
   document.getElementById('certName').value = name;
   goTo(1);
@@ -2635,14 +2929,23 @@ function startJourney(){
 /* 有未完成的旅程便顯示「繼續」，否則顯示輸入框 */
 function renderHeroCta(){
   const d = readSave(), box = document.getElementById('hxCta');
+  if(cloudLoading){
+    box.innerHTML = '<div class="hx-cta"><div class="hx-back"><small>☁️ 正在讀取課堂進度……</small></div></div>';
+    return;
+  }
   if(d){
     box.innerHTML = `<div class="hx-cta"><div class="hx-back"><b></b><small>${progressText(d.state)}</small></div><button class="btn ember hx-go" onclick="resumeGame()">繼續</button></div>
-      <p class="hx-hint">進度已儲存在這部裝置。<button class="hx-text" onclick="resetGame()">重新開始</button></p>`;
+      <p class="hx-hint">${cloud ? '' : '進度已儲存在這部裝置。'}<button class="hx-text" onclick="resetGame()">重新開始</button></p>`;
     box.querySelector('b').textContent = d.state.charName;
+  } else if(cloud){
+    box.innerHTML = `<div class="hx-cta"><div class="hx-back"><b>準備好了</b><small>由秦代開始</small></div><button class="btn ember hx-go" onclick="startJourney()">出發</button></div>`;
   } else {
     box.innerHTML = `<div class="hx-cta"><input type="text" id="charName" placeholder="班別及學號，例如 4A12" maxlength="12" aria-label="班別及學號" onkeydown="if(event.key==='Enter') startJourney()"><button class="btn ember hx-go" onclick="startJourney()">出發</button></div>
       <p class="hx-hint">進度會自動儲存在這部裝置，可以分幾次玩。</p>`;
   }
+  const row = cloudHeroHtml();
+  if(row) box.insertAdjacentHTML(cloud ? 'afterbegin' : 'beforeend', row);
+  if(cloud){ box.querySelector('.hc-name').textContent = cloudName(); renderCloud(); }
 }
 /* ---------- 終卷 ---------- */
 /* 對比棒形圖捲到眼前才升起 */
@@ -4348,6 +4651,7 @@ function endLife(mid){
   saveLifeBook(mid);
   renderLifeEnd(mid);
   saveGame();
+  cloudPush();
   setTimeout(()=>document.getElementById('lend-'+mid)?.scrollIntoView({behavior:REDUCED_MOTION ? 'auto' : 'smooth', block:'start'}), 300);
 }
 function renderLifeEnd(mid){
@@ -4383,9 +4687,11 @@ function renderLifeEnd(mid){
         <textarea rows="3" id="lifeNote-${mid}" placeholder="寫下你的想法（只保存在這部裝置）……" oninput="saveLifeNote('${mid}')"></textarea>
       </details>
       <div class="sm-next"><button class="btn ember" onclick="goTo(${missionIdx+2})">${isLast ? '前往終卷 →' : '下一個時代 →'}</button></div>
+      <p class="hx-hint cloud-line" data-cloud></p>
     </div>`;
   document.getElementById('lifeNote-'+mid).value = R.note || '';
   watchGrow(document.getElementById('lend-'+mid));
+  renderCloud();
 }
 /* 由自動儲存還原某一卷的眾生篇畫面 */
 function restoreLife(mid){
@@ -4610,7 +4916,10 @@ renderLifeBook();
 renderHero();
 tickBirths();
 setInterval(tickBirths, 250);
+cloudLoading = !!(cloud && cloud.token) && /^https?:$/.test(location.protocol);
+setTimeout(()=>{ if(cloudLoading){ cloudLoading = false; if(document.body.classList.contains('on-hero')) renderHeroCta(); } }, 3000);
 goTo(0);
+cloudInit();
 </script>
 </body>
 </html>
