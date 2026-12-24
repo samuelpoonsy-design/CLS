@@ -1,0 +1,9 @@
+{
+  // 本機測試（在 cloud/ 內）：node build.mjs && npx wrangler dev -c front/wrangler.jsonc -c wrangler.jsonc --persist-to .wrangler/state
+  "name": "clshist02",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-23",
+  "assets": { "directory": "../dist-front" },
+  "services": [{ "binding": "API", "service": "clshist03" }],
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
+}

@@ -1,0 +1,15 @@
+{
+  // 本機測試：node build.mjs && npx wrangler dev（APP_KEY 放在 .dev.vars，不要提交）
+  "name": "clshist03",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-23",
+  "assets": { "directory": "./dist" },
+  "d1_databases": [{ "binding": "DB", "database_name": "clshist-class", "database_id": "local" }],
+  "ratelimits": [
+    { "name": "JOIN_LIMIT", "namespace_id": "3101", "simple": { "limit": 100, "period": 60 } },
+    { "name": "LOGIN_LIMIT", "namespace_id": "3102", "simple": { "limit": 10, "period": 60 } }
+  ],
+  "triggers": { "crons": ["20 19 * * *"] },
+  // 只記錄程式錯誤；不保留逐個請求，免得留下學生的 IP
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>時空掌舵人 · 老師頁面</title>
+<style>
+  :root{--paper:#F1ECDC; --card:#FAF6EA; --ink:#20242B; --soft:#525A63; --indigo:#24506A; --jade:#3F6D5A; --red:#A6342B; --line:#C7BC9A; --tint:rgba(36,80,106,.08); --shadow:rgba(32,36,43,.14);}
+  @media (prefers-color-scheme:dark){:root{--paper:#151B21; --card:#1E262D; --ink:#EAE2CC; --soft:#B4AC93; --indigo:#7FB3D5; --jade:#74B096; --red:#DD7466; --line:#454033; --tint:rgba(127,179,213,.14); --shadow:rgba(0,0,0,.4);}}
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 "Noto Serif TC","Songti TC","PMingLiU",serif;}
+  main{max-width:1120px; margin:0 auto; padding:22px 20px 80px;}
+  header{display:flex; align-items:center; gap:14px; flex-wrap:wrap; max-width:1120px; margin:0 auto; padding:18px 20px 0;}
+  h1{font-size:1.3rem; margin:0; flex:1;} h1 em{font-style:normal; color:var(--red);}
+  h2{font-size:1.15rem; margin:34px 0 12px;} h3{font-size:1rem; margin:0 0 8px;}
+  button,input,select{font:inherit; color:inherit;}
+  button{cursor:pointer; border:1px solid var(--line); background:var(--card); border-radius:8px; padding:7px 14px;}
+  button:hover{border-color:var(--indigo);} button:disabled{opacity:.45; cursor:default;}
+  :focus-visible{outline:3px solid var(--indigo); outline-offset:2px;}
+  .main{background:var(--red); border-color:var(--red); color:#fff; font-weight:700;}
+  @media (prefers-color-scheme:dark){.main{color:#151B21;}}
+  .text{border:0; background:none; padding:2px 6px; color:var(--soft); text-decoration:underline; font-size:.85rem;}
+  .danger{color:var(--red);}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; box-shadow:0 4px 16px var(--shadow);}
+  .narrow{max-width:420px; margin:8vh auto 0;}
+  label{display:block; font-weight:700; font-size:.88rem; margin-bottom:14px;}
+  input,select{display:block; width:100%; margin-top:5px; padding:9px 12px; border:1.5px solid var(--line); border-radius:8px; background:var(--paper);}
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:0 14px;}
+  .hint{font-size:.84rem; color:var(--soft); margin:6px 0;}
+  .err{color:var(--red); font-weight:700; min-height:1.6em; margin:4px 0;}
+  .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center;} .end{justify-content:flex-end;}
+  .tabs{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;}
+  .tabs [aria-pressed=true]{background:var(--indigo); border-color:var(--indigo); color:var(--card); font-weight:700;}
+  .top{display:grid; grid-template-columns:auto 1fr auto; gap:8px 26px; align-items:center;}
+  .code{font:700 2.3rem/1.1 ui-monospace,Menlo,Consolas,monospace; letter-spacing:.12em; color:var(--red);}
+  .tiles{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:18px 0;}
+  .tile{display:block; width:100%; text-align:left; border-radius:12px; padding:12px 16px; border-left:5px solid var(--line);}
+  .tile b{display:block; font-size:1.9rem; line-height:1.2; font-variant-numeric:tabular-nums;}
+  .tile[aria-pressed=true]{background:var(--tint); border-color:var(--indigo);}
+  .t-done{border-left-color:var(--jade)!important;} .t-late{border-left-color:var(--red)!important;} .t-doing{border-left-color:var(--indigo)!important;}
+  .scroll{overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--card);}
+  table{border-collapse:collapse; width:100%; font-size:.9rem;} th,td{padding:8px 12px; text-align:left; white-space:nowrap; border-bottom:1px solid var(--line);}
+  tr:last-child td{border-bottom:0;} th{font-size:.8rem; color:var(--soft);} td.n{font-variant-numeric:tabular-nums;}
+  .tag{display:inline-block; padding:1px 10px; border-radius:11px; border:1px solid var(--line); font-size:.8rem;}
+  .tag.done{background:var(--jade); border-color:var(--jade); color:var(--card);} .tag.late{background:var(--red); border-color:var(--red); color:var(--card);} .tag.doing{border-color:var(--indigo); color:var(--indigo);}
+  .dots i{display:inline-block; width:12px; height:12px; border-radius:50%; border:1.5px solid var(--line); margin-right:4px; vertical-align:middle;} .dots i.on{background:var(--jade); border-color:var(--jade);} .dots i.now{border-color:var(--indigo); background:var(--tint);}
+  .bar{display:grid; grid-template-columns:minmax(0,1.5fr) minmax(60px,1fr) 7.5em; gap:12px; align-items:center; font-size:.9rem; padding:4px 0;}
+  .bar span.t{height:9px; border-radius:5px; background:var(--tint); overflow:hidden;} .bar i{display:block; height:100%; background:var(--indigo);} .bar em{font-style:normal; font-variant-numeric:tabular-nums; text-align:right;}
+  .bar .best{color:var(--jade); font-size:.78rem;}
+  details{border-top:1px solid var(--line); padding:10px 0;} details:first-child{border-top:0;} summary{cursor:pointer; font-weight:700;} .q{margin:14px 0;}
+  .ans{display:grid; grid-template-columns:4em 1fr auto; gap:2px 14px; align-items:baseline; padding:9px 0; border-top:1px dashed var(--line);} .ans p{margin:0; white-space:pre-wrap; overflow-wrap:anywhere;}
+  dialog{border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink); width:min(480px,calc(100vw - 28px)); padding:22px;} dialog::backdrop{background:rgba(0,0,0,.5);}
+  /* 投影模式：大字、淺色，不顯示任何學號 */
+  #show{position:fixed; inset:0; z-index:10; display:flex; flex-direction:column; gap:2.2vh; padding:3vh 4vw 2vh; background-color:var(--paper); color:#20242B; font-size:clamp(17px,min(2vw,3.3vh),46px); line-height:1.5; overflow:auto; outline:none;}
+  #show[hidden]{display:none;}
+  .sh-top{display:flex; align-items:center; gap:1em;} .sh-top b{font-size:1.3em; color:var(--era-deep); line-height:1.25;} .sh-top small{display:block; font-size:.72em; color:#525A63;}
+  .sh-seal{flex:none; width:2.1em; height:2.1em; display:flex; align-items:center; justify-content:center; background:var(--era); color:#fff; font-weight:700; border-radius:.2em;}
+  .sh-steps{margin-left:auto; display:flex; gap:.5em; font-size:.66em; white-space:nowrap;} .sh-steps span{padding:.15em .9em; border-radius:2em; border:1.5px solid var(--line); background:var(--parchment);} .sh-steps .on{background:var(--era); border-color:var(--era); color:#fff; font-weight:700;}
+  .sh-main{margin:auto 0; display:grid; gap:2vh;} .sh-main p{margin:0;}
+  .sh-opt{position:relative; display:grid; grid-template-columns:1.9em 1fr auto; gap:0 .8em; align-items:center; padding:.6em .9em; background:var(--parchment); border:2px solid var(--line); border-radius:.45em; overflow:hidden;}
+  .sh-opt i{position:absolute; left:0; bottom:0; height:.42em; background:var(--era);}
+  .sh-opt u{text-decoration:none; width:1.9em; height:1.9em; border:2px solid var(--era); border-radius:50%; color:var(--era-deep); display:flex; align-items:center; justify-content:center; font-weight:700;}
+  .sh-opt b{font-size:1.1em; line-height:1.3;} .sh-opt small{display:block; font-size:.8em; color:#525A63;} .sh-opt em{font-style:normal; font-weight:700; font-size:1.5em; font-variant-numeric:tabular-nums; text-align:right; line-height:1.1;} .sh-opt em small{font-weight:400; font-size:.45em;}
+  .sh-opt.best{border-color:#2A4A3D;} .sh-tag{display:inline-block; margin-left:.6em; padding:0 .7em; border-radius:1em; background:#2A4A3D; color:#fff; font-size:.68em; vertical-align:.12em;}
+  .sh-hist{padding:.8em 1em; background:var(--parchment); border-left:.35em solid var(--era); border-radius:.3em;} .sh-hist cite{display:block; margin-top:.4em; font-style:normal; font-size:.66em; color:#525A63;}
+  .sh-ask{font-weight:700; color:var(--era-deep);}
+  .sh-nav{display:flex; gap:10px; align-items:center; flex-wrap:wrap; font-size:16px;} .sh-nav button,.sh-nav select{width:auto; margin:0; padding:9px 16px; background:var(--parchment); border:1.5px solid var(--line); border-radius:8px; color:#20242B;} .sh-nav .go{background:var(--era); border-color:var(--era); color:#fff; font-weight:700;} .sh-nav select{max-width:16em;} .sh-nav [data-act=showEnd]{margin-left:auto;}
+  @media (max-width:760px){.sh-steps{display:none;}
+    .tiles{grid-template-columns:1fr 1fr;} .top{grid-template-columns:1fr;} .bar{grid-template-columns:1fr 6.5em;} .bar span.t{grid-row:2; grid-column:1/3;} .bar em{grid-column:2; grid-row:1;}}
+</style>
+</head>
+<body>
+<header><h1>時空掌舵<em>人</em> · 老師頁面</h1><button class="text" data-act="game">返回遊戲</button><button class="text in" data-act="renew" hidden>更換連結</button><button class="text in" data-act="logout" hidden>登出</button></header>
+<main id="app"><p class="hint">載入中……</p></main>
+<dialog id="box"></dialog>
+<div id="show" role="dialog" aria-modal="true" aria-label="投影討論" tabindex="-1" hidden></div>
+<script src="/quiz-data.js"></script>
+<script src="/teacher.js"></script>
+</body>
+</html>
