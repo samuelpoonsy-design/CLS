@@ -166,7 +166,7 @@ function cleanResult(r, n) {
     ch: list(r.ch, n, v => str(v, /^[ABC-]{5}$/) || '-----'),
     e: list(r.e, n, v => str(v, /^[01-]{5}$/) || '-----'),
     q: str(r.q, new RegExp(`^[01-]{${n}}$`)) || '-'.repeat(n),
-    r: list(r.r, n, v => str(v, /^[01]{0,2}$/)),
+    r: list(r.r, n, v => str(v, /^[01]{0,6}$/)),
     p: str(r.p, new RegExp(`^[01]{0,${n}}$`)),
     t: str(r.t, new RegExp(`^[01]{0,${n}}$`)),
     /* 資料題：學生寫的文字與自評要點數目 */

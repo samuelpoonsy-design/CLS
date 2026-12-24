@@ -1141,6 +1141,7 @@
   .fg figcaption{font-weight:700; font-size:0.92rem; margin-bottom:10px;}
   .fg cite{display:block; margin-top:10px; font-style:normal; font-size:0.76rem; line-height:1.6; color:var(--ink-soft);}
   .fg .fig{display:block; width:100%; max-width:480px; height:auto; margin:0 auto;}
+  .fg.cc .fig{max-width:380px;}
   .fg-note{margin:10px 0 0; padding-left:1.2em; font-size:0.84rem; line-height:1.7;}
   .fg-t{font-size:13px; fill:var(--ink);} .fg-t.b{font-weight:700;} .fg-t.s{font-size:11.5px; fill:var(--ink-soft);} .fg-t.inv{fill:var(--on-era);}
   .fg-bar{fill:var(--era);} .fg-bar:hover{fill:var(--era-deep);} .fg-ax{stroke:var(--ink-soft); stroke-width:1;}
@@ -1373,7 +1374,7 @@
         <li><b>辛亥革命</b>：香港西醫書院、興中會總會、《中國日報》及孫中山與香港的關係，見香港記憶「維城起義」專題；同盟會成立（1905 年 8 月 20 日）見通行史書；《中華民國臨時約法》見維基文庫原文；孫中山在香港大學演講（1923 年 2 月 20 日）見香港大學網頁。</li>
         <li><b>抗戰</b>：來港人數、露宿人數及淪陷經過見《香港年報2005》；保衛中國同盟、「一碗飯運動」、港九獨立大隊見香港記憶；「秘密大營救」另參考當代中國網站；配給制度見教育局歷史教材。戰後人口各書估計不一，已在圖表註明。徙置大廈（1954）見香港房屋委員會公屋發展時間線；東江水供港（1965）見發展局資料。</li>
         <li><b>回歸</b>：《中英聯合聲明》見政制及內地事務局網站；《基本法》起草與諮詢見律政司《基本法選編》；聯繫匯率見香港金融管理局網站；新機場安排見 1991 年《新機場諒解備忘錄》。</li>
-        <li><b>互聯世界</b>：加入世界貿易組織（2001 年 12 月 11 日）及關稅數字見《中國與世界貿易組織》白皮書；香港於 1995 年成為世貿創始成員，見工業貿易署網頁；沙士病原體研究見世界衞生組織 2003 年 3 月 22 日通報；衞生防護中心成立日期見立法會文件；可持續發展議程見聯合國大會第 70/1 號決議（中文本，轉為繁體）；資訊素養見教育局學習架構；電動車數字見 2023 年 2 月 22 日立法會書面答覆及《香港電動車普及化路線圖》；減碳目標見《香港氣候行動藍圖2050》；援外醫療隊數字為 2023 年公布的約數。此卷 2027 年以後的人生屬想像。</li>
+        <li><b>互聯世界</b>：加入世界貿易組織（2001 年 12 月 11 日）及關稅數字見《中國與世界貿易組織》白皮書；香港於 1995 年成為世貿創始成員，見工業貿易署網頁；沙士病原體研究見世界衞生組織 2003 年 3 月 22 日通報；衞生防護中心成立日期見立法會文件；可持續發展議程見聯合國大會第 70/1 號決議（中文本，轉為繁體）；資訊素養見教育局學習架構；電動車數字見 2023 年 2 月 22 日立法會書面答覆及《香港電動車普及化路線圖》；減碳目標見《香港氣候行動藍圖2050》；援外醫療隊數字為 2023 年公布的約數；駐港公司數目見政府新聞公報（2026 年 1 月 26 日）；滬港通、深港通、債券通見香港交易所網頁；政府雲端設施服務見數字政策辦公室網頁；雲端安全見香港電腦保安事故協調中心指引；米埔濕地及《生物多樣性策略及行動計劃》見漁農自然護理署網頁。此卷 2027 年以後的人生屬想像。</li>
         <li><b>改革開放</b>：製造業就業比例見《香港年報1997》；免費教育（1971、1978）、廉政公署（1974）、蛇口工業區（1979）、深圳經濟特區（1980）、《中英聯合聲明》（1984）、大亞灣核電站動工（1987）及投產（1994）、《基本法》（1990）、深圳證券交易所試業（1990）、僱員再培訓局（1992）、回歸（1997）、CEPA（2003）、北京奧運（2008）均為官方公布日期。</li>
       </ul>
     </details>
@@ -1620,6 +1621,46 @@ function figRoute(stops, label, sea){
     (sea ? `<path class="fg-sea" d="M0,112 Q22,104 45,112 T90,112 T135,112 T180,112 T225,112 T270,112 T315,112 T360,112 V128 H0 Z"/>` : '') + `<path class="fg-way" d="M${stops.map((s,i)=>`${X(i)},${Y(i)}`).join(' L')}"/>` +
     stops.map((s,i)=>`<circle class="fg-dot" cx="${X(i)}" cy="${Y(i)}" r="6"/>` + figText(X(i), Y(i) + (i%2 ? 20 : -28), s[0], {c:'b'}) + figText(X(i), Y(i) + (i%2 ? 35 : -13), s[1], {c:'s'})).join(''));
 }
+/* 概念卡：回顧題之後逐張顯示，每張一圖、一段說明、一題；題目接在該卷回顧題之後，答錯的同樣在終卷重溫 */
+const figNode = (x, y, ico, name, sub)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="30">${ico}</text>` + figText(x, y+23, name, {c:'b'}) + (sub ? figText(x, y+41, sub) : '');
+const figArrow = (x1, x2, y)=>{ const d = x2 > x1 ? -6 : 6; return `<path d="M${x1},${y} H${x2} M${x2+d},${y-5} L${x2},${y} L${x2+d},${y+5}" fill="none" class="fg-ax" stroke-width="1.6"/>`; };
+const conceptCards = {
+m9:[
+  {topic:'經濟全球化', name:'跨國企業',
+   cap:'一部風扇的旅程（虛構例子）',
+   fig:()=>figSvg(290, 92, '一部風扇的旅程：在香港設計，在甲國生產零件，在乙國裝配，再賣到世界各地',
+     figNode(30,34,'🎨','設計','香港') + figArrow(54,80,26) + figNode(104,34,'🔩','零件','甲國') + figArrow(128,154,26) + figNode(178,34,'🏭','裝配','乙國') + figArrow(202,228,26) + figNode(256,34,'🛒','銷售','世界各地')),
+   text:'跨國企業在多於一個國家或地區經營，把設計、生產和銷售分到不同地方。這樣帶來資金、技術和職位，也使各地經濟互相依賴。',
+   fact:'2025 年，母公司在香港以外的駐港公司有 11,070 間，聘用約 50.9 萬人。', src:'投資推廣署及政府統計處調查，政府新聞公報，2026 年 1 月 26 日',
+   j:{q:'哪一間公司最符合「跨國企業」？', opts:['在深水埗開了三十年的街坊茶餐廳','在三個國家設廠和銷售的玩具公司','由學生會在校園內經營的文具小店'], ans:1, why:'跨國企業在多於一個國家或地區生產或銷售。'},
+   s:{q:'跨國企業把工序分到不同地方，會帶來甚麼影響？', opts:['各地從此不必再有貿易往來','各地的工資很快變得完全相同','各地分工得益，也更互相依賴'], ans:2, why:'分工可降低成本，帶來職位和技術；但一地的供應受阻，其他地方也會受影響。'}},
+  {topic:'經濟全球化', name:'金融市場',
+   cap:'資金怎樣流動',
+   fig:()=>figSvg(290, 100, '投資者把資金經金融市場交給企業和政府，並取得股票或債券',
+     figNode(34,42,'🧑‍💼','投資者') + figNode(145,42,'🏦','金融市場') + figNode(248,42,'🏢','企業、政府') +
+     figText(90,18,'資金') + figArrow(64,116,26) + figArrow(174,222,26) + figText(198,18,'資金') + figArrow(116,64,42) + figArrow(222,174,42) + figText(145,91,'投資者取得股票或債券')),
+   text:'金融市場讓有餘錢的人，把資金交給需要資金的企業和政府。股票代表公司的一部分，債券是借錢的憑證。價格有升有跌，投資前要先了解風險。',
+   fact:'滬港通在 2014 年 11 月 17 日開通，其後有深港通（2016 年）和債券通（2017 年），香港成為連接內地與世界市場的橋樑。', src:'香港交易所網頁「互聯互通」',
+   j:{q:'公司發行股票，主要是為了甚麼？', opts:['籌集發展所需的資金','記錄員工的上班時間','向海關申報出口貨物'], ans:0, why:'投資者買入新發行的股票，公司便得到資金發展業務。'},
+   s:{q:'滬港通、深港通和債券通，怎樣反映經濟全球化？', opts:['各地的貨幣從此變成同一種','資金可循規範渠道跨境流動','各地的股票從此只升而不跌'], ans:1, why:'它們連接香港與內地市場，讓投資者在兩地監管之下跨境投資。投資始終有風險。'}},
+  {topic:'科技發展與資訊素養', name:'雲端儲存',
+   cap:'檔案存到哪裏去？',
+   fig:()=>figSvg(290, 92, '手機和電腦的檔案，經互聯網傳送到服務供應商的數據中心',
+     figNode(42,34,'📱','你的裝置','手機、電腦') + figArrow(68,116,26) + figNode(145,34,'☁️','互聯網','傳送檔案') + figArrow(174,222,26) + figNode(246,34,'🗄️','數據中心','存放檔案')),
+   text:'雲端儲存把檔案經互聯網，存放到服務供應商的數據中心，隨時取用，也方便共用。但帳戶一旦被盜，私隱便會外洩，所以要開啟雙重認證，重要檔案另存一份。',
+   fact:'香港政府在 2020 年 9 月啟用新一代「政府雲端設施服務」，支援各部門的數碼服務。', src:'數字政策辦公室網頁；安全建議參考香港電腦保安事故協調中心《雲端儲存服務保安》',
+   j:{q:'把功課存到雲端之後，檔案實際放在哪裏？', opts:['服務供應商的數據中心','自己手機內的記憶卡','天空中的人造衛星上'], ans:0, why:'「雲」只是比喻，檔案其實存放在數據中心的伺服器內。'},
+   s:{q:'使用雲端儲存，哪一種做法最能保障資料？', opts:['相信供應商，自己不用理會','把密碼告訴同學，方便互助','開雙重認證，並另存一份'], ans:2, why:'供應商和用戶都有責任：認證防止帳戶被盜，備份防止資料遺失。'}},
+  {topic:'可持續發展', name:'生物多樣性',
+   cap:'生物多樣性的三個層次',
+   fig:()=>figSvg(290, 92, '生物多樣性有三個層次：基因、物種、生態系統',
+     figNode(44,34,'🧬','基因','同種的差異') + figNode(145,34,'🦋','物種','各種動植物') + figNode(246,34,'🏞️','生態系統','濕地、海洋')),
+   text:'生物多樣性包括基因、物種和生態系統三個層次。食物、藥物、清新空氣和潔淨的水，都有賴豐富的大自然。',
+   fact:'米埔及內后海灣濕地在 1995 年列為國際重要濕地，每年有超過五萬隻候鳥到來。2016 年 12 月，香港公布首份《生物多樣性策略及行動計劃》。', src:'漁農自然護理署網頁；三個層次見聯合國《生物多樣性公約》第二條',
+   j:{q:'米埔濕地為甚麼重要？', opts:['是全港最大的貨櫃碼頭','是候鳥覓食休息的地方','是香港首個鐵路車站'], ans:1, why:'候鳥長途遷徙，要在米埔這類濕地覓食和休息。'},
+   s:{q:'保護生物多樣性，怎樣配合可持續發展？', opts:['保留自然資源，讓後代同樣受惠','停止所有建設，不再發展經濟','只保護最受遊客歡迎的動物'], ans:0, why:'可持續發展要兼顧經濟、社會和環境，既滿足現在的需要，也不損害後代。'}}]
+};
+Object.keys(conceptCards).forEach(mid=>[[reviewJunior,'j'],[reviewSenior,'s']].forEach(([set,k])=>{ set[mid] = set[mid].concat(conceptCards[mid].map(c=>c[k])); }));
 const dataTasks = {
 m1:{ kind:'路線圖', title:'秦軍糧運入嶺南的水路（示意圖，非按比例）', src:'據《史記·平津侯主父列傳》「使監祿鑿渠運糧，深入越」繪製',
   fig:()=>figRoute([['長江','中原糧食'],['湘江','向南而上'],['靈渠','開鑿運河'],['灕江','進入嶺南'],['珠江','直達番禺']], '秦代運糧水路'),
@@ -1676,7 +1717,7 @@ const state = {
   merit:0, inventory:[],
   revealed:{}, chosen:{}, stamped:{}, dlgIndex:{}, roundIndex:{}, typing:{}, missionStart:{}, missionMeritStart:{}, domainsFound:{},
   order:{}, bestCount:{}, quiz:{}, echoDone:{}, ev:{}, review:{}, retry:{}, pre:[], post:[],
-  lives:{}, lifeSpeed:1, step:{}, lastResult:{}, echoHtml:{}, verdicts:{}, data:{}, edition:'j', stop:0
+  lives:{}, lifeSpeed:1, step:{}, lastResult:{}, echoHtml:{}, verdicts:{}, data:{}, card:{}, edition:'j', stop:0
 };
 /* ---------- 音效：全部由瀏覽器即時合成，預設靜音 ---------- */
 const SOUND_KEY = 'tsSound';
@@ -2612,9 +2653,22 @@ function tickData(mid, i){
 }
 /* 卷末回顧兩題，答錯的會在終卷再出現 */
 function reviewHtml(mid){
-  const picks = state.review[mid] || [], qs = reviewData[mid];
-  const shown = qs.slice(0, picks.length + 1).map((q,i)=>questionHtml(q, picks[i], `answerReview('${mid}',${i},`, `回顧 ${i+1} / ${qs.length}`)).join('');
-  return shown + (picks.length === qs.length ? `<div class="sm-next"><button class="btn ember" onclick="finishMission('${mid}')">🌏 投胎做這個時代的普通人 →</button></div>` : '');
+  const picks = state.review[mid] || [], qs = reviewData[mid], cards = conceptCards[mid] || [];
+  const base = qs.length - cards.length, at = state.card[mid] || 0;
+  const next = at < cards.length ? `<button class="btn ember" onclick="nextCard('${mid}')">${at ? '下一張概念卡 →' : `🌐 再認識${'一兩三四五六'[cards.length-1]}個概念 →`}</button>`
+    : `<button class="btn ember" onclick="finishMission('${mid}')">🌏 投胎做這個時代的普通人 →</button>`;
+  const foot = done => done ? `<div class="sm-next">${next}</div>` : '';
+  if(!at) return qs.slice(0, Math.min(base, picks.length + 1)).map((q,i)=>questionHtml(q, picks[i], `answerReview('${mid}',${i},`, `回顧 ${i+1} / ${base}`)).join('') + foot(picks.length >= base);
+  const c = cards[at-1], i = base + at - 1;
+  return `<div class="sm-label">🌐 概念 ${at} / ${cards.length} · ${c.topic}</div><div class="sm-q big">${c.name}</div>
+    <figure class="fg cc"><figcaption>${c.cap}</figcaption>${c.fig()}</figure>
+    <p class="sm-text">${c.text}</p>
+    <div class="hist"><b>📍 真實例子</b>${c.fact}<cite>資料來源：${c.src}</cite></div>
+    ${questionHtml(qs[i], picks[i], `answerReview('${mid}',${i},`, '想一想')}${foot(picks.length > i)}`;
+}
+function nextCard(mid){
+  state.card[mid] = (state.card[mid] || 0) + 1;
+  goStep(mid, 'review');
 }
 function questionHtml(q, pick, call, label){
   const done = pick !== undefined;
@@ -3169,7 +3223,7 @@ function freshState(){
   state.merit = 0; state.inventory = [];
   state.chosen = {}; state.stamped = {}; state.roundIndex = {}; state.missionStart = {}; state.missionMeritStart = {}; state.domainsFound = {};
   state.ev = {}; state.review = {}; state.retry = {}; state.pre = []; state.post = [];
-  state.order = {}; state.bestCount = {}; state.quiz = {}; state.echoDone = {}; state.echoHtml = {}; state.step = {}; state.lastResult = {}; state.verdicts = {}; state.data = {};
+  state.order = {}; state.bestCount = {}; state.quiz = {}; state.echoDone = {}; state.echoHtml = {}; state.step = {}; state.lastResult = {}; state.verdicts = {}; state.data = {}; state.card = {};
   renderDashboard();
   renderCodex();
   renderMissions();
@@ -4197,7 +4251,11 @@ m9:{
     {id:'check', a:[12,75], w:(L,M)=>0.1+M.fa/240, link:'fa', max:2, t:'群組流傳一則消息，你先查證來源，提醒大家不要轉發。', eff:{k:3,b:4}, tone:'good'},
     {id:'global', a:[22,62], w:(L,M)=>0.12+M.min/130, link:'min', t:'公司與海外夥伴合作，你的工作更有發展。', eff:{w:6,k:2}, tone:'good'},
     {id:'green', a:[10,80], w:()=>0.18, max:3, t:'你參加海岸清潔，與街坊一起收集塑膠。', eff:{b:5,j:3}, tone:'good'},
-    {id:'health', a:[18,85], w:(L,M)=>0.12+M.guo/200, link:'guo', max:2, t:'你按時接種疫苗，也養成了運動的習慣。', eff:{h:6,j:2}, tone:'good'}
+    {id:'health', a:[18,85], w:(L,M)=>0.12+M.guo/200, link:'guo', max:2, t:'你按時接種疫苗，也養成了運動的習慣。', eff:{h:6,j:2}, tone:'good'},
+    {id:'mnc', a:[24,60], w:(L,M)=>0.1+M.min/200, link:'min', t:'一間跨國企業在香港設辦事處，你的公司多了訂單。', eff:{w:5,k:2}, tone:'good'},
+    {id:'invest', a:[22,62], w:()=>0.14, t:'你先弄清楚風險，再把儲蓄分散投資，不急不躁。', eff:{k:3,w:3}, tone:'good'},
+    {id:'cloud', a:[14,70], w:()=>0.14, t:'手機壞了，幸好相片早已存到雲端，也另有備份。', eff:{j:4,k:1}, tone:'good'},
+    {id:'nature', a:[8,80], w:(L,M)=>0.1+M.wen/260, link:'wen', max:2, t:'你到米埔觀鳥，認得好幾種遠道而來的候鳥。', eff:{j:4,b:3}, tone:'good'}
   ],
   stages:{
     6:{q:'你六歲了（1996 年）。這孩子的童年該怎樣過？', opts:[

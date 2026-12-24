@@ -28,6 +28,8 @@ if (Object.keys(data.eras).length !== 9 || Object.values(data.eras).some(e => e.
 /* 後端按版本卷數檢查成績，兩邊必須一致 */
 const sizes = new Function('return ' + readFileSync(here('worker.js'), 'utf8').match(/const EDITIONS = (\{[^}]*\})/)[1])();
 if (JSON.stringify(sizes) !== JSON.stringify(Object.fromEntries(Object.entries(data.editions).map(([id, e]) => [id, e.ids.length])))) throw new Error('worker.js 的 EDITIONS 與遊戲不一致');
+const cap = +readFileSync(here('worker.js'), 'utf8').match(/r: list\(r\.r, n, v => str\(v, \/\^\[01\]\{0,(\d+)\}/)[1];
+if (Object.values(data.levels).some(l => Object.values(l).some(e => e.review.length > cap))) throw new Error('回顧題數目超出 worker.js 的上限');
 mkdirSync(here('dist/'), { recursive: true });
 copyFileSync(here('../dingxinji.html'), here('dist/index.html'));
 for (const f of ['teacher.html', 'teacher.js', '_headers']) copyFileSync(here(f), here('dist/' + f));
