@@ -1,8 +1,8 @@
 /* 老師頁面：登入、課堂設定、功課進度、學習分析、匯出成績 */
 const app = document.getElementById('app'), box = document.getElementById('box');
-const NUM = '一二三四五六七八';
+const NUM = '一二三四五六七八九';
 /* 開設課堂時可選的版本；old 只為舊課堂保留 */
-const OFFER = ['j', 's', 'aj', 'as'];
+const OFFER = ['j', 's6', 'a9', 'b9'];
 const goalText = (id, g) => { const n = QUIZ.editions[id].ids.length; return g > n ? `全部${NUM[n - 1]}卷＋終卷後測` : g === 1 ? '卷一' : `卷一至卷${NUM[g - 1]}`; };
 /* 按課堂版本排好各卷題目 */
 const routes = {};

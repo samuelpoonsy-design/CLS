@@ -848,11 +848,13 @@
     #rail{flex-wrap:nowrap; gap:6px; padding:7px 8px;}
     .dot-group{flex-wrap:nowrap; gap:3px;}
     .dot{width:25px; height:25px; font-size:0.74rem;}
+    .dot-group.many{gap:2px;} .dot-group.many .rail-sep{display:none;} .dot-group.many .dot{width:21px; height:21px; font-size:0.66rem;}
     .rail-sep{width:4px;}
     .rl-t{display:none;}
     #resetLink{padding:3px 9px;}
     #dashboard{top:40px;}
   }
+  @media (max-width:340px){ .dot-group.many .dot{width:19px; height:19px;} #rail{gap:4px; padding:7px 4px;} }
 
   /* 卷末結果一覽、國安知識、人生紀錄框 */
   .st-picks{list-style:none; margin:0 0 14px; padding:0; border:1px solid var(--line); border-radius:8px; overflow:hidden;}
@@ -930,6 +932,11 @@
     .hx-eras b{font-size:0.74rem;}
     .hx-more{margin-top:30px;}
   }
+  @media(max-width:400px){
+    #dashboard{padding:6px 6px; gap:4px;} #meterRow{gap:4px;} .meter{gap:2px;} .meter .mval, .mshort{font-size:0.62rem;} .cx-t{display:none;}
+    .dash-btns{gap:3px;} #codexBtn, #bookBtn{padding:2px 4px; font-size:0.62rem;}
+  }
+  @media(max-width:340px){ .meter .mval, .mshort{font-size:0.54rem;} #codexBtn, #bookBtn{font-size:0.56rem;} }
 
   /* 國策落到人物身上 */
   .lh-log li.lg-policy{padding:12px 14px; margin:8px 0; border:1.5px solid var(--vermillion); border-left-width:5px; border-radius:8px; background:var(--parchment); font-size:1rem;}
@@ -1079,6 +1086,7 @@
   :root[data-era="m6"]{--paper:#F1E8F0; --paper-deep:#DECDDC; --parchment:#FBF6FA; --surface-solid:#FBF6FA; --surface:rgba(251,246,250,.95); --line:#C5ABC3; --indigo:#5A3A62; --indigo-deep:#3B2142; --indigo-tint:rgba(90,58,98,.09); --era:#7A3B70; --era-deep:#552450; --era-tint:rgba(122,59,112,.09); --on-era:#fff;}
   :root[data-era="m7"]{--paper:#ECEBD8; --paper-deep:#D7D5B2; --parchment:#F8F7EB; --surface-solid:#F8F7EB; --surface:rgba(248,247,235,.95); --line:#BBB88A; --indigo:#555A1C; --indigo-deep:#3A3D0E; --indigo-tint:rgba(85,90,28,.09); --era:#5E6418; --era-deep:#41460C; --era-tint:rgba(94,100,24,.09); --on-era:#fff;}
   :root[data-era="m8"]{--paper:#FBE9F1; --paper-deep:#F1CEDD; --parchment:#FFF7FB; --surface-solid:#FFF7FB; --surface:rgba(255,247,251,.95); --line:#DDA9C1; --indigo:#3B4A9A; --indigo-deep:#263270; --indigo-tint:rgba(59,74,154,.09); --era:#B0246A; --era-deep:#7F1248; --era-tint:rgba(176,36,106,.09); --on-era:#fff;}
+  :root[data-era="m9"]{--paper:#E2F2F5; --paper-deep:#C6E1E7; --parchment:#F5FCFD; --surface-solid:#F5FCFD; --surface:rgba(245,252,253,.95); --line:#9CC6CF; --indigo:#5B4A9A; --indigo-deep:#3F3172; --indigo-tint:rgba(91,74,154,.09); --era:#0B6E82; --era-deep:#07495A; --era-tint:rgba(11,110,130,.09); --on-era:#fff;}
   @media (prefers-color-scheme: dark){
     :root[data-era="m1"]:not([data-theme="light"]){--paper:#1A1612; --paper-deep:#120F0C; --parchment:#27211A; --surface-solid:#27211A; --surface:rgba(39,33,26,.95); --line:#53452F; --indigo:#D6AE72; --indigo-deep:#C79C5C; --indigo-tint:rgba(214,174,114,.14); --era:#D0A162; --era-deep:#E2BC84; --era-tint:rgba(208,161,98,.16); --on-era:#1A1612;}
     :root[data-era="m2"]:not([data-theme="light"]){--paper:#1E170D; --paper-deep:#150F07; --parchment:#2B2115; --surface-solid:#2B2115; --surface:rgba(43,33,21,.95); --line:#5C4727; --indigo:#EBBB66; --indigo-deep:#D6A24A; --indigo-tint:rgba(235,187,102,.14); --era:#E8A345; --era-deep:#F3BC70; --era-tint:rgba(232,163,69,.16); --on-era:#1E170D;}
@@ -1088,6 +1096,7 @@
     :root[data-era="m6"]:not([data-theme="light"]){--paper:#1A141B; --paper-deep:#120D13; --parchment:#271E29; --surface-solid:#271E29; --surface:rgba(39,30,41,.95); --line:#513F54; --indigo:#D3A9DB; --indigo-deep:#BC8DC6; --indigo-tint:rgba(211,169,219,.14); --era:#D79BCB; --era-deep:#E8BEE0; --era-tint:rgba(215,155,203,.16); --on-era:#1A141B;}
     :root[data-era="m7"]:not([data-theme="light"]){--paper:#17180E; --paper-deep:#0F1008; --parchment:#24261A; --surface-solid:#24261A; --surface:rgba(36,38,26,.95); --line:#4C5033; --indigo:#C9CE84; --indigo-deep:#B0B667; --indigo-tint:rgba(201,206,132,.14); --era:#C5CB74; --era-deep:#DBE09C; --era-tint:rgba(197,203,116,.16); --on-era:#17180E;}
     :root[data-era="m8"]:not([data-theme="light"]){--paper:#1F131A; --paper-deep:#150C11; --parchment:#2D1D26; --surface-solid:#2D1D26; --surface:rgba(45,29,38,.95); --line:#5D3D4E; --indigo:#A9B6F5; --indigo-deep:#8C9BE6; --indigo-tint:rgba(169,182,245,.14); --era:#F28CBB; --era-deep:#F8B2D2; --era-tint:rgba(242,140,187,.16); --on-era:#1F131A;}
+    :root[data-era="m9"]:not([data-theme="light"]){--paper:#0F191C; --paper-deep:#091012; --parchment:#182629; --surface-solid:#182629; --surface:rgba(24,38,41,.95); --line:#34525A; --indigo:#BDB0F2; --indigo-deep:#A093E0; --indigo-tint:rgba(189,176,242,.14); --era:#6FD3E3; --era-deep:#9BE2EE; --era-tint:rgba(111,211,227,.16); --on-era:#0F191C;}
   }
   :root[data-era="m1"][data-theme="dark"]{--paper:#1A1612; --paper-deep:#120F0C; --parchment:#27211A; --surface-solid:#27211A; --surface:rgba(39,33,26,.95); --line:#53452F; --indigo:#D6AE72; --indigo-deep:#C79C5C; --indigo-tint:rgba(214,174,114,.14); --era:#D0A162; --era-deep:#E2BC84; --era-tint:rgba(208,161,98,.16); --on-era:#1A1612;}
   :root[data-era="m2"][data-theme="dark"]{--paper:#1E170D; --paper-deep:#150F07; --parchment:#2B2115; --surface-solid:#2B2115; --surface:rgba(43,33,21,.95); --line:#5C4727; --indigo:#EBBB66; --indigo-deep:#D6A24A; --indigo-tint:rgba(235,187,102,.14); --era:#E8A345; --era-deep:#F3BC70; --era-tint:rgba(232,163,69,.16); --on-era:#1E170D;}
@@ -1097,6 +1106,7 @@
   :root[data-era="m6"][data-theme="dark"]{--paper:#1A141B; --paper-deep:#120D13; --parchment:#271E29; --surface-solid:#271E29; --surface:rgba(39,30,41,.95); --line:#513F54; --indigo:#D3A9DB; --indigo-deep:#BC8DC6; --indigo-tint:rgba(211,169,219,.14); --era:#D79BCB; --era-deep:#E8BEE0; --era-tint:rgba(215,155,203,.16); --on-era:#1A141B;}
   :root[data-era="m7"][data-theme="dark"]{--paper:#17180E; --paper-deep:#0F1008; --parchment:#24261A; --surface-solid:#24261A; --surface:rgba(36,38,26,.95); --line:#4C5033; --indigo:#C9CE84; --indigo-deep:#B0B667; --indigo-tint:rgba(201,206,132,.14); --era:#C5CB74; --era-deep:#DBE09C; --era-tint:rgba(197,203,116,.16); --on-era:#17180E;}
   :root[data-era="m8"][data-theme="dark"]{--paper:#1F131A; --paper-deep:#150C11; --parchment:#2D1D26; --surface-solid:#2D1D26; --surface:rgba(45,29,38,.95); --line:#5D3D4E; --indigo:#A9B6F5; --indigo-deep:#8C9BE6; --indigo-tint:rgba(169,182,245,.14); --era:#F28CBB; --era-deep:#F8B2D2; --era-tint:rgba(242,140,187,.16); --on-era:#1F131A;}
+  :root[data-era="m9"][data-theme="dark"]{--paper:#0F191C; --paper-deep:#091012; --parchment:#182629; --surface-solid:#182629; --surface:rgba(24,38,41,.95); --line:#34525A; --indigo:#BDB0F2; --indigo-deep:#A093E0; --indigo-tint:rgba(189,176,242,.14); --era:#6FD3E3; --era-deep:#9BE2EE; --era-tint:rgba(111,211,227,.16); --on-era:#0F191C;}
   :root[data-era="m1"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='none' stroke='%238A6A3A' stroke-opacity='.16' stroke-width='1.4'%3E%3Cpath d='M4 44V4h40v32H14V14h20v12H24'/%3E%3C/g%3E%3C/svg%3E");} /* 秦：回紋 */
   :root[data-era="m2"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23C07A1E' stroke-opacity='.16' stroke-width='1.4'%3E%3Ccircle cx='28' cy='28' r='13'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3Ccircle cx='0' cy='0' r='7'/%3E%3Ccircle cx='56' cy='0' r='7'/%3E%3Ccircle cx='0' cy='56' r='7'/%3E%3Ccircle cx='56' cy='56' r='7'/%3E%3C/g%3E%3C/svg%3E");} /* 唐：聯珠紋 */
   :root[data-era="m3"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='none' stroke='%234F8E82' stroke-opacity='.16' stroke-width='1.4'%3E%3Cpath d='M0 20 26 34 20 62 0 72M26 34 54 22 60 0M54 22 90 30M20 62 48 74 44 90M48 74 72 58 54 22M72 58 90 72M0 72 0 90'/%3E%3C/g%3E%3C/svg%3E");} /* 宋：冰裂紋 */
@@ -1105,6 +1115,7 @@
   :root[data-era="m6"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='%239A5A90' stroke-opacity='.16' stroke-width='1.4'%3E%3Cpath d='M10 60V26a20 20 0 0 1 40 0v34M20 60V28a10 10 0 0 1 20 0v32M0 14h8M52 14h8'/%3E%3C/g%3E%3C/svg%3E");} /* 辛亥：騎樓拱窗 */
   :root[data-era="m7"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='36'%3E%3Cg fill='none' stroke='%238A8F3A' stroke-opacity='.16' stroke-width='1.4'%3E%3Cpath d='M0 34 18 14l8 7 14-17 14 16 6-5 12 19M8 34l10-10M34 22l6-8'/%3E%3C/g%3E%3C/svg%3E");} /* 抗戰：山嶺 */
   :root[data-era="m8"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke='%23C8508A' stroke-opacity='.16' stroke-width='1.4'%3E%3Cpath d='M36 30V14M36 42v16M30 36H14M42 36h16M31.500 31.500 21 21M40.500 40.500 51 51M40.500 31.500 51 21M31.500 40.500 21 51'/%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Ccircle cx='72' cy='0' r='5'/%3E%3Ccircle cx='0' cy='72' r='5'/%3E%3Ccircle cx='72' cy='72' r='5'/%3E%3C/g%3E%3C/svg%3E");} /* 回歸：煙花 */
+  :root[data-era="m9"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%231E8CA3' stroke-opacity='.16' stroke-width='1.4'%3E%3Cpath d='M12 16 40 34 68 14M40 34 30 64 66 60 40 34M30 64 0 72M66 60 80 72M12 16 0 8M68 14 80 8'/%3E%3Ccircle cx='12' cy='16' r='4'/%3E%3Ccircle cx='40' cy='34' r='6'/%3E%3Ccircle cx='68' cy='14' r='4'/%3E%3Ccircle cx='30' cy='64' r='4'/%3E%3Ccircle cx='66' cy='60' r='5'/%3E%3C/g%3E%3C/svg%3E");} /* 互聯世界：連線節點 */
   [data-era] .btn.ember{background:var(--era);} [data-era] .btn.ember:hover{background:var(--era-deep);}
   .sm-seal, .ep-seal{border-color:var(--era); color:var(--era-deep);}
   .dot.current, .pip.now, .lc-age, .pxc-me, .lot-row.won, .sm-opt.selected .so-letter{background:var(--era); border-color:var(--era); color:var(--on-era);}
@@ -1115,7 +1126,7 @@
   .lh-choice, .lh-log li.lg-policy, .pol-list span, .px-card.me{border-color:var(--era);} .pol-list span{color:var(--era-deep);}
   .hist{border-left:4px solid var(--era);}
   #bgArt path{transition:fill .4s ease;}
-  #chapterTransition[data-to="m1"]{background:#1D1510;} #chapterTransition[data-to="m2"]{background:#2B1A07;} #chapterTransition[data-to="m3"]{background:#0C231F;} #chapterTransition[data-to="m4"]{background:#0D1A36;} #chapterTransition[data-to="m5"]{background:#3A1610;} #chapterTransition[data-to="m6"]{background:#2A1229;} #chapterTransition[data-to="m7"]{background:#1C1F0A;} #chapterTransition[data-to="m8"]{background:#3A0D26;}
+  #chapterTransition[data-to="m1"]{background:#1D1510;} #chapterTransition[data-to="m2"]{background:#2B1A07;} #chapterTransition[data-to="m3"]{background:#0C231F;} #chapterTransition[data-to="m4"]{background:#0D1A36;} #chapterTransition[data-to="m5"]{background:#3A1610;} #chapterTransition[data-to="m6"]{background:#2A1229;} #chapterTransition[data-to="m7"]{background:#1C1F0A;} #chapterTransition[data-to="m8"]{background:#3A0D26;} #chapterTransition[data-to="m9"]{background:#07303A;}
 
   /* ---------- 版本選擇、課程課題、資料題 ---------- */
   .hx-ed{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-width:440px; margin-top:20px;}
@@ -1172,7 +1183,7 @@
 <div id="dashboard">
   <div id="meterRow"></div>
   <div class="dash-btns">
-    <button id="codexBtn" onclick="toggleCodex()" title="國安圖鑑">🛡️ <span id="codexCount">0</span>/<span id="codexTotal">15</span></button>
+    <button id="codexBtn" onclick="toggleCodex()" title="國安圖鑑">🛡️ <span id="codexCount">0</span><span class="cx-t">/<span id="codexTotal">15</span></span></button>
     <button id="bookBtn" onclick="toggleBook()" title="輪迴簿">📖 <span id="bookCount">0</span></button>
   </div>
 </div>
@@ -1248,7 +1259,7 @@
     <div class="hx-left">
       <div class="hx-badge">中國歷史 × 公民與社會發展 · 互動人生模擬</div>
       <h1 class="hx-title">時空<br>掌舵<em>人</em></h1>
-      <p class="hx-tag">先替國家定策，再投胎成為那個時代的一個普通人。<br>沿着香港與國家的歷史，一直走到回歸。</p>
+      <p class="hx-tag">先替國家定策，再投胎成為那個時代的一個普通人。<br>沿着香港與國家的歷史，一直走到現代。</p>
       <div id="hxCta"></div>
       <div class="hx-links">
         <button class="hx-link" onclick="openTeacher()">👩‍🏫 教師專區</button>
@@ -1323,6 +1334,7 @@
       <div class="reflect-q" data-mid="m6">香港沒有發生革命，為何仍說它對辛亥革命十分重要？</div>
       <div class="reflect-q" data-mid="m7">抗戰期間，香港市民與內地同胞怎樣互相支持？哪一件事最令你感動？</div>
       <div class="reflect-q" data-mid="m8">為何香港回歸是「恢復行使主權」？平穩過渡對市民有甚麼好處？</div>
+      <div class="reflect-q" data-mid="m9">世界各地互相依存，為甚麼一個人的選擇也會影響別人？你今日可以做哪一件事？</div>
       <div class="reflect-q">為何說改革開放是國家發展的重要轉捩點？香港在這個過程中擔當了甚麼角色？</div>
       <div class="reflect-q">中華文化中「民惟邦本」與「兼收並蓄」的思想，如何體現在歷代的嶺南治理與香港的多元社會之中？</div>
       <div class="reflect-q">為何說「總體國家安全觀」把安全視為一個整體？試以遊戲中某一次抉擇為例，說明它如何同時牽動多個安全領域。</div>
@@ -1353,7 +1365,7 @@
       <summary>📚 眾生篇大事年表 · 資料來源與說明</summary>
       <p>眾生篇中的出身比例與壽數屬教學推估；人生事件屬遊戲推演，並非史實。各卷「時代大事」的主要依據如下，標示「約」或「據史家考訂」者，為後世史家的繫年，原始史料未有寫明確切年份。</p>
       <ul>
-        <li><b>各卷代表年份</b>：秦平嶺南設南海郡（前214）、屯門設鎮（736，見《唐會要》卷七十三）、設益州交子務（1023）、虎門銷煙（1839）、辛亥革命（1911）、秘密大營救（1942）、深圳經濟特區成立（1980）、香港回歸（1997）。</li>
+        <li><b>各卷代表年份</b>：秦平嶺南設南海郡（前214）、屯門設鎮（736，見《唐會要》卷七十三）、設益州交子務（1023）、虎門銷煙（1839）、辛亥革命（1911）、秘密大營救（1942）、深圳經濟特區成立（1980）、香港回歸（1997）、聯合國通過《2030年可持續發展議程》（2015）。</li>
         <li><b>秦</b>：設三郡（前214）見《史記·秦始皇本紀》；趙佗封關、南越建國、陸賈出使（前196）、呂后禁鐵器、文帝再遣陸賈（前179）、趙佗去世（前137）見《史記·南越列傳》。男子名「黑夫」「驚」「衷」取材自雲夢睡虎地秦簡家書。</li>
         <li><b>唐</b>：改元開元見《舊唐書·玄宗紀》；市舶使見《新唐書·柳澤傳》（設置地點與年份學界說法不一）；開大庾嶺路（716）見張九齡〈開大庾嶺路記〉；屯門鎮於開元二十四年（736）正月設置，見《唐會要》卷七十三；鑒真經廣州（750）見《唐大和上東征傳》；安史之亂見《資治通鑑》。</li>
         <li><b>宋</b>：益州交子務（1023）及翌年發行官交子見《宋史·食貨志》、《續資治通鑑長編》；慶曆新政、州縣立學（1044）、熙寧變法見《宋史》。</li>
@@ -1361,6 +1373,7 @@
         <li><b>辛亥革命</b>：香港西醫書院、興中會總會、《中國日報》及孫中山與香港的關係，見香港記憶「維城起義」專題；同盟會成立（1905 年 8 月 20 日）見通行史書；《中華民國臨時約法》見維基文庫原文；孫中山在香港大學演講（1923 年 2 月 20 日）見香港大學網頁。</li>
         <li><b>抗戰</b>：來港人數、露宿人數及淪陷經過見《香港年報2005》；保衛中國同盟、「一碗飯運動」、港九獨立大隊見香港記憶；「秘密大營救」另參考當代中國網站；配給制度見教育局歷史教材。戰後人口各書估計不一，已在圖表註明。徙置大廈（1954）見香港房屋委員會公屋發展時間線；東江水供港（1965）見發展局資料。</li>
         <li><b>回歸</b>：《中英聯合聲明》見政制及內地事務局網站；《基本法》起草與諮詢見律政司《基本法選編》；聯繫匯率見香港金融管理局網站；新機場安排見 1991 年《新機場諒解備忘錄》。</li>
+        <li><b>互聯世界</b>：加入世界貿易組織（2001 年 12 月 11 日）及關稅數字見《中國與世界貿易組織》白皮書；香港於 1995 年成為世貿創始成員，見工業貿易署網頁；沙士病原體研究見世界衞生組織 2003 年 3 月 22 日通報；衞生防護中心成立日期見立法會文件；可持續發展議程見聯合國大會第 70/1 號決議（中文本，轉為繁體）；資訊素養見教育局學習架構；電動車數字見 2023 年 2 月 22 日立法會書面答覆及《香港電動車普及化路線圖》；減碳目標見《香港氣候行動藍圖2050》；援外醫療隊數字為 2023 年公布的約數。此卷 2027 年以後的人生屬想像。</li>
         <li><b>改革開放</b>：製造業就業比例見《香港年報1997》；免費教育（1971、1978）、廉政公署（1974）、蛇口工業區（1979）、深圳經濟特區（1980）、《中英聯合聲明》（1984）、大亞灣核電站動工（1987）及投產（1994）、《基本法》（1990）、深圳證券交易所試業（1990）、僱員再培訓局（1992）、回歸（1997）、CEPA（2003）、北京奧運（2008）均為官方公布日期。</li>
       </ul>
     </details>
@@ -1427,7 +1440,13 @@ m8:[
   {A:'外匯市場瞬息萬變', B:'市民與商戶最需要穩定的幣值', C:'市民爭相兌換外幣'},
   {A:'啟德機場已接近飽和', B:'特區成立時需要充足儲備', C:'工程橫跨 1997 年，兩地都有份承擔'},
   {A:'內地有熟悉憲制的專家', B:'香港各界都想表達意見', C:'《聯合聲明》已列出基本方針'},
-  {A:'特區是一個全新的開始', B:'市民希望生活如常', C:'法律要延續，也要符合《基本法》'}]
+  {A:'特區是一個全新的開始', B:'市民希望生活如常', C:'法律要延續，也要符合《基本法》'}],
+m9:[
+  {A:'外國企業想盡快進入市場', B:'部分本地行業剛剛起步', C:'法規和企業都需要時間適應'},
+  {A:'病毒會跨越地域，資料要共享', B:'疫情高峰時病床緊張', C:'每間醫院的情況都不同'},
+  {A:'新產業帶來就業與投資', B:'郊野孕育多種動植物', C:'不少基層家庭電費負擔重'},
+  {A:'有些網站內容不適合學生', B:'假消息的形式層出不窮', C:'平台掌握最多技術和數據'},
+  {A:'空氣質素需要盡快改善', B:'每位車主的需要都不同', C:'換車需時，充電位亦要先配合'}]
 };
 /* 真實歷史：每題一段，附出處 */
 const historyData = {
@@ -1478,7 +1497,13 @@ m8:[
   ['1983年9月，港元一度跌至9.60元兌1美元。同年10月17日起，匯率定為7.80元兌1美元，沿用至今。','香港金融管理局'],
   ['1991年9月，中英簽署新機場諒解備忘錄，訂明1997年時須留有不少於250億元儲備。新機場於1998年啟用。','《新機場諒解備忘錄》'],
   ['起草委員會有59人，內地36人、香港23人。草案前後兩次公開徵詢意見，修改了一百多處，1990年4月4日通過。','律政司《基本法選編》'],
-  ['《基本法》第八條訂明，香港原有法律予以保留，與《基本法》抵觸或經立法機關修改者除外。','《基本法》第八條']]
+  ['《基本法》第八條訂明，香港原有法律予以保留，與《基本法》抵觸或經立法機關修改者除外。','《基本法》第八條']],
+m9:[
+  ['國家於2001年12月11日加入世界貿易組織，其後逐年降低關稅，總水平由15.3%降至2010年的9.8%。','國務院新聞辦公室《中國與世界貿易組織》白皮書（2018）'],
+  ['2003年3月，香港大學團隊成功培養出引致沙士的病毒，協助全球找出病因。2004年6月1日，衞生防護中心成立。','世界衞生組織通報（2003年3月22日）；立法會文件'],
+  ['2015年9月25日，聯合國通過《2030年可持續發展議程》，訂下17項目標，指出經濟、社會和環境不可分割，須一併兼顧。','聯合國大會第70/1號決議'],
+  ['教育局於2018年推出《香港學生資訊素養》學習架構，2024年再作更新，加入使用人工智能時的道德議題。','教育局《香港學生資訊素養》學習架構'],
+  ['2021年，政府公布首份《香港電動車普及化路線圖》，訂明2035年或以前停止新登記燃油私家車，並資助屋苑安裝充電設施。','《香港電動車普及化路線圖》（2021）']]
 };
 /* 卷末回顧：題目、選項、答案、解釋 */
 const reviewJunior = {
@@ -1505,7 +1530,10 @@ m7:[
   {q:'「秘密大營救」救出的主要是甚麼人？', opts:['文化界人士','外國遊客','工廠東主'], ans:0, why:'包括作家茅盾、報人鄒韜奮等，約八百人。'}],
 m8:[
   {q:'1997年7月1日，國家對香港做了甚麼？', opts:['開始租借香港','恢復行使主權','把香港改為經濟特區'], ans:1, why:'香港一直是中國領土，所以是「恢復」行使主權。'},
-  {q:'《基本法》在哪一年通過？', opts:['1982年','1997年','1990年'], ans:2, why:'1985年開始起草，1990年4月4日通過，1997年7月1日起實施。'}]
+  {q:'《基本法》在哪一年通過？', opts:['1982年','1997年','1990年'], ans:2, why:'1985年開始起草，1990年4月4日通過，1997年7月1日起實施。'}],
+m9:[
+  {q:'可持續發展要兼顧哪三方面？', opts:['經濟、社會、環境','速度、規模、利潤','科技、軍事、貿易'], ans:0, why:'三方面互相影響，缺一不可，這樣當代人和後代都能好好生活。'},
+  {q:'收到來歷不明的網上消息，最應該先做甚麼？', opts:['立即轉發給朋友','看圖片是否吸引','查證來源和日期'], ans:2, why:'先查證、後分享，是資訊素養的基本功夫。'}]
 };
 /* 前測與後測用同一組題目，比較玩完之後的進步 */
 /* 中四、五版的回顧題：著重因果、比較與論證 */
@@ -1533,7 +1561,10 @@ m5:[
   {q:'香港工廠北移後，經濟結構怎樣轉變？', opts:['由服務業轉為農業','由金融業轉為製造業','由製造業轉為服務業'], ans:2, why:'製造業佔就業的比例，由 1980 年的 42% 降至 1997 年約 10%。'}],
 m8:[
   {q:'「恢復行使主權」和「移交主權」兩種說法，為甚麼前者才準確？', opts:['因為中國從來擁有香港的主權','因為兩者意思完全相同','因為香港曾經是獨立國家'], ans:0, why:'香港自古是中國領土，不平等條約不能改變主權歸屬，所以只有「恢復行使」。'},
-  {q:'《基本法》與《中華人民共和國憲法》有甚麼關係？', opts:['《基本法》取代了《憲法》','《基本法》根據《憲法》制定，兩者共同構成特區的憲制基礎','兩者互不相干'], ans:1, why:'《憲法》是國家的根本大法，《基本法》是根據《憲法》第三十一條等制定的。'}]
+  {q:'《基本法》與《中華人民共和國憲法》有甚麼關係？', opts:['《基本法》取代了《憲法》','《基本法》根據《憲法》制定，兩者共同構成特區的憲制基礎','兩者互不相干'], ans:1, why:'《憲法》是國家的根本大法，《基本法》是根據《憲法》第三十一條等制定的。'}],
+m9:[
+  {q:'一部手機在甲地設計、乙地生產零件、丙地組裝，最能反映甚麼？', opts:['貿易保護主義','國際分工','自給自足'], ans:1, why:'在經濟全球化下，各地按優勢分工，資金、零件和人才跨越國界，各國經濟互相依存。'},
+  {q:'為甚麼防控傳染病需要世界衞生組織協調？', opts:['病毒會跨越國界，各地須共享資料','各地政府都沒有自己的醫院','疫苗只可以在一個國家使用'], ans:0, why:'世界衞生組織協調監測、通報和研究。1980 年宣布根除天花，就是全球合作的成果。'}]
 };
 /* 中三版新增時代的前後測；中四、五版另有一套 */
 const testJunior = {
@@ -1544,7 +1575,8 @@ const testJunior = {
   m5:{q:'在「前店後廠」中，香港主要負責甚麼？', opts:['開墾農田','提供廠房與工人','資金、技術、接單與銷售'], ans:2},
   m6:{q:'孫中山說哪一個地方是他「知識之誕生地」？', opts:['上海','廣州','香港'], ans:2},
   m7:{q:'1942年的「秘密大營救」，把甚麼人護送離開香港？', opts:['文化界人士','外國商人','工廠工人'], ans:0},
-  m8:{q:'香港特別行政區在哪一天成立？', opts:['1984年12月19日','1997年7月1日','1990年4月4日'], ans:1}
+  m8:{q:'香港特別行政區在哪一天成立？', opts:['1984年12月19日','1997年7月1日','1990年4月4日'], ans:1},
+  m9:{q:'聯合國在2015年通過哪一份文件，訂下17項發展目標？', opts:['《南京條約》','《2030年可持續發展議程》','《中英聯合聲明》'], ans:1}
 };
 const testSenior = {
   m1:{q:'秦朝在嶺南設郡，最能反映哪一種統治方式？', opts:['分封諸侯','中央集權','地方自治'], ans:1},
@@ -1554,7 +1586,8 @@ const testSenior = {
   m6:{q:'香港對辛亥革命的主要作用是甚麼？', opts:['革命的主戰場','提供大量糧食','宣傳、籌款和聯絡的基地'], ans:2},
   m7:{q:'以下哪一項最能說明香港市民支援全國抗戰？', opts:['工廠北移','「一碗飯運動」','聯繫匯率'], ans:1},
   m5:{q:'1980至1990年代，香港製造業佔就業的比例下降，主要原因是甚麼？', opts:['工廠北移珠三角','香港人口大減','香港停止對外貿易'], ans:0},
-  m8:{q:'香港特別行政區的憲制基礎是甚麼？', opts:['《南京條約》','只有《基本法》','《憲法》和《基本法》'], ans:2}
+  m8:{q:'香港特別行政區的憲制基礎是甚麼？', opts:['《南京條約》','只有《基本法》','《憲法》和《基本法》'], ans:2},
+  m9:{q:'國家在2001年加入世界貿易組織，最能反映哪一種趨勢？', opts:['閉關自守','自給自足','經濟全球化'], ans:2}
 };
 /* 各卷對應的課程課題（按教育局課程指引整理） */
 const topics = {
@@ -1565,7 +1598,8 @@ const topics = {
   m6:{j:['中史（中三）· 辛亥革命'], s:['中史 · 改革與革命']},
   m7:{j:['中史（中三）· 抗日戰爭'], s:['中史 · 抗日戰爭']},
   m5:{j:['中史（中三）· 改革開放政策'], s:['中史 · 改革開放','公民科主題 2 · 改革開放以來的國家']},
-  m8:{j:['中史（中三）· 香港回歸歷程'], s:['中史 · 內地與香港的關係','公民科主題 1 · 回歸與《基本法》']}
+  m8:{j:['中史（中三）· 香港回歸歷程'], s:['中史 · 內地與香港的關係','公民科主題 1 · 回歸與《基本法》']},
+  m9:{j:['公民科主題 3 · 互聯相依的當代世界'], s:['公民科主題 3 · 經濟全球化','公民科主題 3 · 科技發展與資訊素養','公民科主題 3 · 可持續發展','公民科主題 3 · 公共衞生與人類健康']}
 };
 /* ---------- 資料題：每卷一幅圖，學生用兩三句回答 ---------- */
 const figText = (x, y, t, o)=>`<text x="${x}" y="${y}" text-anchor="${(o||{}).a || 'middle'}" class="fg-t${(o||{}).c ? ' ' + o.c : ''}">${t}</text>`;
@@ -1629,7 +1663,12 @@ m8:{ kind:'時間線', title:'香港回歸的歷程', src:'《中英聯合聲明
       return `<circle class="fg-dot" cx="${x}" cy="75" r="7"/>` + figText(x, up ? 100 : 60, e[0], {c:'b'}) + figText(x, up ? 38 : 110, e[1], {c:'s'}) + figText(x, up ? 54 : 126, e[2], {c:'s'});
     }).join('')),
   j:{q:'根據時間線，由簽署《聯合聲明》到回歸相隔多少年？這段時間有甚麼用處？', pts:['相隔約 13 年','用來起草和通過《基本法》，讓香港平穩過渡']},
-  s:{q:'《基本法》序言說：「香港自古以來就是中國的領土，一八四○年鴉片戰爭以後被英國佔領。」綜合時間線與這句話，說明回歸的歷史意義。', pts:['引用序言：香港自古是中國領土','引用時間線：經商談、立法，和平解決歷史遺留的問題','說明國家恢復行使主權，實行「一國兩制」']}}
+  s:{q:'《基本法》序言說：「香港自古以來就是中國的領土，一八四○年鴉片戰爭以後被英國佔領。」綜合時間線與這句話，說明回歸的歷史意義。', pts:['引用序言：香港自古是中國領土','引用時間線：經商談、立法，和平解決歷史遺留的問題','說明國家恢復行使主權，實行「一國兩制」']}},
+m9:{ kind:'棒形圖', title:'電動私家車佔香港新登記私家車的百分比', src:'立法會書面答覆（2023年2月22日）；《香港電動車普及化路線圖》及其更新版',
+  fig:()=>figBars([['2019 年',6.3,'6.3'],['2020 年',12.4,'12.4'],['2021 年',24.4,'24.4'],['2022 年',52.8,'52.8']], 52.8, '%', '電動私家車佔新登記私家車的比例'),
+  note:['運輸約佔香港碳排放的兩成。','政府訂明 2035 年或以前停止新登記燃油私家車，並資助屋苑安裝充電設施。'],
+  j:{q:'根據圖表，2019 至 2022 年電動私家車的比例有甚麼變化？這對環境有甚麼好處？', pts:['比例由 6.3% 升至 52.8%','電動車沒有廢氣排放，有助改善路邊空氣']},
+  s:{q:'參考資料，並就你所知，說明政府、企業和個人怎樣共同推動低碳交通。', pts:['引用數據：電動私家車比例由 6.3% 升至 52.8%','政府：訂立年期、資助充電設施','企業：研發車輛、安裝充電位；個人：選用電動車或公共交通','指出環境、經濟和社會要一併兼顧']}}
 };
 const state = {
   meters:{fa:50,guo:50,min:50,wen:50},
@@ -2027,6 +2066,37 @@ const allMissions = [
       {key:'C', label:'保留制度，銜接基本法', summary:'只修改與《基本法》抵觸的部分。', delta:{fa:5,guo:3,min:0,wen:-2}, feedback:'平穩過渡，公務員亦可留任；代價是要逐條審視法例，工作量龐大。'}
     ]}
   ]
+},
+{
+  id:'m9', juan:'', era:'聯', chapterTag:'互聯世界',
+  title:'天下一家：互聯世界', loc:'香港 · 國家 · 世界',
+  context:'踏入 21 世紀，貨品、資金、資訊和人都在世界各地流動。國家加入世界貿易組織，互聯網走進每個家庭；同時，傳染病、氣候變化和虛假資訊也跨越國界。沒有一個地方可以獨自面對。你要帶領香港，與國家和世界一同前進。',
+  knowledge:'可持續發展，是指「既滿足當代人的需要，又不損害後代人滿足自己需要的能力」，出自 1987 年的報告《我們共同的未來》。國家自 1963 年起派出援外醫療隊，至 2023 年已到過 76 個國家和地區，是全球公共衞生的重要貢獻。',
+  scrollTitle:'史料卷軸 · 《2030年可持續發展議程》（2015）',
+  scrollText:'「它們是一個整體，不可分割，並兼顧了可持續發展的三個方面：經濟、社會和環境。」（「它們」指 17 項可持續發展目標）',
+  item:{name:'可持續發展筆記', flavor:'寫着 17 項目標，目標年份是 2030 年。', icon:'book'},
+  rounds:[
+    { label:'加入世貿之後', domains:['jingji','haiwai'], situation:'2001 年，國家加入世界貿易組織，要向世界開放市場。應該怎樣開放？', options:[
+      {key:'A', label:'所有行業，同時開放', summary:'一次過取消各項關稅，讓外國貨品和企業馬上進入市場。', delta:{fa:0,guo:-4,min:5,wen:0}, feedback:'貨品種類大增，價格下降；代價是部分本地企業來不及適應。'},
+      {key:'B', label:'先扶本業，日後再談', summary:'暫時維持原有關稅，待本地企業壯大之後再商討開放。', delta:{fa:-1,guo:4,min:-2,wen:0}, feedback:'本地行業有時間成長；代價是出口和引進技術的機會較遲到來。'},
+      {key:'C', label:'按承諾表，逐年開放', summary:'分階段降低關稅，同時修訂法規。', delta:{fa:4,guo:-1,min:3,wen:0}, feedback:'企業有時間準備，貿易穩步增長；代價是要修訂大量法規，工作繁重。'}
+    ]},
+    { label:'守護公共衞生', domains:['shengwu','shehui'], situation:'2003 年，香港出現一種新的傳染病，醫護和市民同心應對。之後，香港應該怎樣加強準備？', options:[
+      {key:'A', label:'設專責中心，聯通各地', summary:'統籌監測和化驗，與世衞互通資料。', delta:{fa:2,guo:4,min:-1,wen:1}, feedback:'及早發現、及早通報，各地可以互相支援；代價是要長期投放資源。'},
+      {key:'B', label:'增加病床，擴建醫院', summary:'集中資源興建病房，日後有需要時可以照顧更多病人。', delta:{fa:0,guo:3,min:-2,wen:0}, feedback:'醫院更有餘力；代價是費用高昂，預防工作的資源較少。'},
+      {key:'C', label:'各家醫院，自行安排', summary:'由每間醫院按本身的情況制定做法，保留最大的靈活性。', delta:{fa:-2,guo:0,min:3,wen:0}, feedback:'做法靈活，行政費用較少；代價是標準不一，資料較難匯集。'}
+    ]},
+    { label:'應對網上資訊', domains:['wangluo','shuju','ai'], situation:'2018 年，手機隨時收到大量訊息，有真有假。怎樣幫助學生善用互聯網？', options:[
+      {key:'A', label:'安裝過濾，限制網站', summary:'學校統一安裝軟件，只准瀏覽名單上的網站。', delta:{fa:0,guo:4,min:0,wen:-3}, feedback:'不當內容減少；代價是學生少了練習自行判斷的機會。'},
+      {key:'B', label:'納入課程，學會查證', summary:'教學生核實來源、尊重私隱。', delta:{fa:2,guo:1,min:-1,wen:4}, feedback:'學生懂得分辨真假，也懂得尊重別人；代價是需要培訓教師，成效較慢。'},
+      {key:'C', label:'交給平台，由其把關', summary:'由社交平台自行刪除不實內容，學校不另作安排。', delta:{fa:-2,guo:-1,min:4,wen:0}, feedback:'省卻不少人力；代價是各平台標準不同，學生較為被動。'}
+    ]},
+    { label:'推動低碳交通', domains:['shengtai','ziyuan'], situation:'2021 年，運輸約佔香港碳排放的兩成。怎樣推動私家車轉用電動車？', options:[
+      {key:'A', label:'即時停售燃油私家車', summary:'由今年起，新登記的私家車全部必須是電動車。', delta:{fa:-1,guo:3,min:-2,wen:1}, feedback:'路邊空氣改善得最快；代價是充電位不足，車主和車行準備不及。'},
+      {key:'B', label:'由車主自行決定', summary:'只作宣傳，不設期限，讓市場按需要慢慢轉變。', delta:{fa:-1,guo:-2,min:4,wen:0}, feedback:'車主選擇最多；代價是轉變較慢，企業難以預計需求。'},
+      {key:'C', label:'訂明年期，先建充電', summary:'定下停止登記的年份，先增設充電位。', delta:{fa:3,guo:3,min:-1,wen:1}, feedback:'目標清楚，車主和企業都有時間準備；代價是要先投入大筆公帑。'}
+    ]}
+  ]
 }
 ];
 
@@ -2089,6 +2159,13 @@ const dilemmaRounds = {
       {key:'A', speaker:'度支專員', label:'即時動工，盡早落成', summary:'所有工程同時開展，務求最快啟用。', quote:'「機場早一日啟用，商機早一日到手。」', delta:{fa:-2,guo:-1,min:5,wen:0}, feedback:'工程迅速，職位大增；代價是部分合約要邊做邊改，商討時間不足。'},
       {key:'B', speaker:'執政專員', label:'分期興建，保留儲備', summary:'先建一條跑道，其餘留待特區成立後再定。', quote:'「量入為出，留有餘地。」', delta:{fa:0,guo:5,min:-2,wen:-1}, feedback:'財政穩健，特區有充足儲備；代價是短期內航班仍然擠迫。'},
       {key:'C', speaker:'律令專員', label:'先定備忘，再全面動工', summary:'中英雙方先談妥費用與責任，寫成文件才動工。', quote:'「話說在前，事成於後。」', delta:{fa:5,guo:1,min:-3,wen:0}, feedback:'雙方責任清楚，投資者安心；代價是商談需時，動工較遲。'}
+    ]},
+  m9:{ label:'一筆可持續發展基金', dilemma:true, domains:['shengtai','jingji','shehui'], stampLabel:'蓋史料依據印', gated:false,
+    situation:'2015 年，聯合國通過《2030年可持續發展議程》，要兼顧經濟、社會和環境。香港有一筆基金，三方面都重要，今年先投放在哪裏？',
+    options:[
+      {key:'A', speaker:'度支專員', label:'先助綠色產業', summary:'資助初創企業研發節能和環保技術。', quote:'「有了新產業，環保才走得遠。」', delta:{fa:0,guo:-2,min:5,wen:-1}, feedback:'新技術帶來職位；代價是研發需時，山林和海岸的保育要稍後再做。'},
+      {key:'B', speaker:'執政專員', label:'先護山海生態', summary:'保育濕地、珊瑚和郊野，保護生物多樣性。', quote:'「青山綠水，留給下一代。」', delta:{fa:-1,guo:5,min:-2,wen:0}, feedback:'動植物的家園得到保護；代價是短期內經濟收益較少。'},
+      {key:'C', speaker:'文教與文化使者', label:'先助社區減廢', summary:'增設回收站，為舊樓更換節能設備，舉辦環保教育。', quote:'「人人出一分力，習慣就會改變。」', delta:{fa:1,guo:-1,min:-2,wen:4}, feedback:'基層家庭節省電費，街坊養成回收習慣；代價是成效分散，需要長期推動。'}
     ]}
 };
 allMissions.forEach(m=>{ if(dilemmaRounds[m.id]) m.rounds.splice(2, 0, dilemmaRounds[m.id]); });
@@ -2118,7 +2195,10 @@ const scrollQuiz = {
     why:'1938 年廣州淪陷，估計有 50 萬人在同一年來港，香港成為同胞的安身之所。' },
   m8:{ q:'為甚麼聲明用「恢復行使主權」，而不是「取得主權」？',
     opts:['因為香港是新發現的土地','因為兩國從未討論過香港','因為香港一直是中國的領土'], ans:2,
-    why:'香港自古以來是中國領土，三條不平等條約改變不了這一點，所以國家是「恢復」行使原有的主權。' }
+    why:'香港自古以來是中國領土，三條不平等條約改變不了這一點，所以國家是「恢復」行使原有的主權。' },
+  m9:{ q:'為甚麼聯合國說 17 項目標「不可分割」？',
+    opts:['因為經濟、社會和環境互相影響','因為所有目標由同一個國家負責','因為每項目標的內容完全相同'], ans:0,
+    why:'例如空氣污染會影響健康，健康又影響工作和生活。只顧一方面，其他方面也會受影響，所以三方面要一併兼顧。' }
 };
 
 /* ---------- 資料：時空回響（較早的抉擇在後來的卷中產生影響） ----------
@@ -2151,19 +2231,28 @@ const echoData = {
   m8:{ from:'m5', label:'特區發展路向', text:{
       A:{t:'你為特區先引工廠。深港兩地生意往來密切，人人期待平穩過渡。', d:{min:3}},
       B:{t:'你為特區先行試點。「試過才推廣」的做法，令大家對過渡安排更有信心。', d:{guo:3}},
-      C:{t:'你為特區先立章程。兩地早有按章辦事的共同經驗，起草《基本法》更易取得共識。', d:{fa:3}} }}
+      C:{t:'你為特區先立章程。兩地早有按章辦事的共同經驗，起草《基本法》更易取得共識。', d:{fa:3}} }},
+  m9:{ from:'m8', label:'新機場，怎樣起步', text:{
+      A:{t:'你當年力主盡早動工。新機場連繫世界各地，人和貨往來頻繁。', d:{min:3}},
+      B:{t:'你當年為特區保留儲備。庫房充裕，香港更有能力應付突發的挑戰。', d:{guo:3}},
+      C:{t:'你當年先談妥備忘才動工。各地都相信香港按規則辦事，樂意與香港合作。', d:{fa:3}} }}
 };
 
 /* ---------- 版本：不同年級走不同的時代與題目 ----------
    missionData、reviewData、prePost 永遠指向目前版本；舊存檔沒有版本欄位，視為原有五卷（old）。 */
 const editions = {
   j:{name:'中三版', short:'中三', sub:'辛亥 → 回歸', ids:['m6','m7','m5','m8'], level:'j'},
-  s:{name:'中四、五版', short:'中四、五', sub:'清代 → 回歸', ids:['m4','m6','m7','m5','m8'], level:'s'},
-  aj:{name:'全程版', short:'全程', sub:'秦代 → 回歸', ids:['m1','m2','m3','m4','m6','m7','m5','m8'], level:'j'},
-  as:{name:'全程版（高中題目）', short:'全程（高中）', sub:'秦代 → 回歸', ids:['m1','m2','m3','m4','m6','m7','m5','m8'], level:'s'},
+  s6:{name:'中四、五版', short:'中四、五', sub:'清代 → 當代', ids:['m4','m6','m7','m5','m8','m9'], level:'s'},
+  a9:{name:'全程版', short:'全程', sub:'秦代 → 當代', ids:['m1','m2','m3','m4','m6','m7','m5','m8','m9'], level:'j'},
+  b9:{name:'全程版（高中題目）', short:'全程（高中）', sub:'秦代 → 當代', ids:['m1','m2','m3','m4','m6','m7','m5','m8','m9'], level:'s'},
+  /* 以下只供舊進度、舊代碼與已開設的課堂使用，不再供選擇 */
+  s:{name:'中四、五版（舊五卷）', short:'中四、五', sub:'清代 → 回歸', ids:['m4','m6','m7','m5','m8'], level:'s'},
+  aj:{name:'全程版（舊八卷）', short:'全程', sub:'秦代 → 回歸', ids:['m1','m2','m3','m4','m6','m7','m5','m8'], level:'j'},
+  as:{name:'全程版（高中題目，舊八卷）', short:'全程（高中）', sub:'秦代 → 回歸', ids:['m1','m2','m3','m4','m6','m7','m5','m8'], level:'s'},
   old:{name:'原有五卷', short:'原有五卷', sub:'秦代 → 改革開放', ids:['m1','m2','m3','m4','m5'], level:'j'}
 };
-const NUM = '一二三四五六七八';
+const PICK_EDITIONS = ['j','s6','a9'];
+const NUM = '一二三四五六七八九';
 let edition = '', level = 'j', missionData = [], reviewData = {}, prePost = [];
 function useEdition(id){
   edition = editions[id] ? id : 'old';
@@ -2288,7 +2377,8 @@ const eraKeyYear = {
   m6:[1911, '辛亥革命'],
   m7:[1942, '秘密大營救'],
   m5:[1980, '深圳經濟特區成立'],
-  m8:[1997, '香港回歸祖國']
+  m8:[1997, '香港回歸祖國'],
+  m9:[2015, '通過《2030 年可持續發展議程》']
 };
 function renderMissions(resume){
   const root = document.getElementById('missionsRoot');
@@ -2815,6 +2905,7 @@ const dotGroup = document.getElementById('dotGroup');
 function buildDots(){
   const dotLabels = ['首'].concat(missionData.map(m=>m.era)).concat(['終']);
   dotGroup.innerHTML = '';
+  dotGroup.classList.toggle('many', dotLabels.length > 7);   /* 卷數多時收窄圓點，免得把按鈕迫出細屏幕 */
   document.getElementById('final').dataset.stop = totalStops();
   for(let i=0;i<=totalStops();i++){
     if(i>0){const sep=document.createElement('div'); sep.className='rail-sep'; dotGroup.appendChild(sep);}
@@ -2844,7 +2935,7 @@ function goTo(n){
   document.getElementById('ctJuan').textContent = mission.juan;
   document.getElementById('ctTitle').textContent = missionShortTitle(mission);
   const runner = mid => `<svg viewBox="-2 ${PXF-16} 12 20" shape-rendering="crispEdges"><g class="px-bob">${pxPerson(0, pxPersonPal(77, mid, 'm'), 'adult')}</g></svg>`;
-  run.innerHTML = runner(prev ? prev.id : 'm8');
+  run.innerHTML = runner(prev ? prev.id : 'm9');
   el.classList.toggle('back', y1 < y0);
   el.dataset.to = mission.id;
   el.classList.add('show');
@@ -2869,7 +2960,7 @@ function goTo(n){
   requestAnimationFrame(step);
   setTimeout(finish, dur + 450);
 }
-/* 時代色調與遠景：秦城牆、唐帆影、宋屋脊、清太平山與海浪、辛亥騎樓、抗戰獅子山、改革開放樓宇塔吊、回歸大橋 */
+/* 時代色調與遠景：秦城牆、唐帆影、宋屋脊、清太平山與海浪、辛亥騎樓、抗戰獅子山、改革開放樓宇塔吊、回歸大橋、互聯世界風車 */
 const eraScenery = (()=>{
   const MID = 'M0,385 Q180,300 380,340 T740,325 T1100,350 T1440,325', NEAR = 'M0,432 Q220,358 460,400 T900,388 T1440,400', END = ' L1440,500 L0,500 Z';
   const run = (from, step, f)=>{ let d = ''; for(let x=0, i=0; x<1440; x+=step, i++) d += f(x, i); return `M0,${from}${d}`; };
@@ -2888,7 +2979,9 @@ const eraScenery = (()=>{
         run(500, 120, (x, i)=>{ const y = 424 - (i % 3)*18; return ` L${x},${y} L${x+112},${y} L${x+112},500 L${x+92},500 L${x+92},474 Q${x+74},452 ${x+56},474 L${x+56},500 L${x+48},500 L${x+48},474 Q${x+34},452 ${x+18},474 L${x+18},500`; })+' L1440,500 Z'],
     m7:['M0,400 Q160,380 330,372 L420,330 L470,268 Q500,236 540,250 L566,262 L590,250 Q640,262 700,300 L820,352 Q1000,372 1160,350 T1440,372'+END, NEAR+END],
     m8:[run(500, 96, (x, i)=>{ const y = 470 - heights[(i*7+1) % 10]*.9; return ` L${x+10},500 L${x+10},${y} L${x+78},${y} L${x+78},500`; })+' L1440,500 Z',
-        waves(446)+END+' M160,446 l0,-120 l10,0 l0,120 Z M560,446 l0,-120 l10,0 l0,120 Z M20,424 L700,424 L700,430 L20,430 Z M20,424 Q120,410 165,326 L165,334 Q120,416 30,428 Z M165,326 Q365,520 565,326 L565,334 Q365,528 165,334 Z M565,326 Q610,410 700,424 L690,428 Q606,414 565,334 Z']
+        waves(446)+END+' M160,446 l0,-120 l10,0 l0,120 Z M560,446 l0,-120 l10,0 l0,120 Z M20,424 L700,424 L700,430 L20,430 Z M20,424 Q120,410 165,326 L165,334 Q120,416 30,428 Z M165,326 Q365,520 565,326 L565,334 Q365,528 165,334 Z M565,326 Q610,410 700,424 L690,428 Q606,414 565,334 Z'],
+    m9:[MID+END + [200,360,900,1060,1240].map((x, i)=>{ const h = 150 + (i % 3)*24, y = 400 - h; return ` M${x},410 l3,${-h} l6,0 l3,${h} Z M${x+6},${y+10} l-6,-8 l4,-70 l6,72 Z M${x+6},${y+10} l8,-4 l60,36 l-64,-24 Z M${x+6},${y+10} l-2,9 l-62,30 l58,-42 Z`; }).join(''),
+        run(500, 80, (x, i)=>{ const y = 500 - heights[(i*3+1) % 10]*.6; return ` L${x+6},500 L${x+6},${y} L${x+66},${y-10} L${x+66},500`; })+' L1440,500 Z']
   };
 })();
 function setEra(id){
@@ -3419,7 +3512,7 @@ let heroCityIdx = 0, heroCityTimer = null;
 /* 首頁按版本顯示時代：已有存檔用存檔的，課堂用老師選的，否則用學生自己揀的 */
 const EDITION_KEY = 'tsEdition';
 let pickedEdition = 'j';
-try{ const e = localStorage.getItem(EDITION_KEY); if(['j','s','aj'].includes(e)) pickedEdition = e; }catch(e){}
+try{ const e = localStorage.getItem(EDITION_KEY); const now = {s:'s6', aj:'a9'}[e] || e; if(PICK_EDITIONS.includes(now)) pickedEdition = now; }catch(e){}
 function heroEdition(){
   const d = readSave();
   return d ? (editions[d.state.edition] ? d.state.edition : 'old') : cloud ? cloud.cls.edition || 'old' : pickedEdition;
@@ -3433,7 +3526,7 @@ function pickEdition(id){
 }
 function renderHeroEras(){
   const box = document.getElementById('hxEras');
-  box.style.setProperty('--n', missionData.length > 5 ? 4 : missionData.length);
+  box.style.setProperty('--n', missionData.length > 5 ? Math.ceil(missionData.length/2) : missionData.length);
   box.classList.toggle('two', missionData.length > 5);
   box.innerHTML = missionData.map((m,i)=>`
     <li><button onclick="showHeroCity(${i}, true)"><span class="he-seal">${m.era}</span><b>${missionShortTitle(m)}</b><small>${lifeYearLabel(eraKeyYear[m.id][0])}</small></button></li>`).join('');
@@ -3486,7 +3579,7 @@ function renderHeroCta(){
   } else if(cloud){
     box.innerHTML = `<div class="hx-cta"><div class="hx-back"><b>準備好了</b><small>${ed.name} · ${ed.ids.length} 卷</small></div><button class="btn ember hx-go" onclick="startJourney()">出發</button></div>`;
   } else {
-    box.innerHTML = `<div class="hx-ed" role="group" aria-label="選擇版本">${['j','s','aj'].map(id=>`<button class="${id === pickedEdition ? 'on' : ''}" aria-pressed="${id === pickedEdition}" onclick="pickEdition('${id}')"><b>${editions[id].name}</b><small>${editions[id].ids.length} 卷</small><small>${editions[id].sub}</small></button>`).join('')}</div>
+    box.innerHTML = `<div class="hx-ed" role="group" aria-label="選擇版本">${PICK_EDITIONS.map(id=>`<button class="${id === pickedEdition ? 'on' : ''}" aria-pressed="${id === pickedEdition}" onclick="pickEdition('${id}')"><b>${editions[id].name}</b><small>${editions[id].ids.length} 卷</small><small>${editions[id].sub}</small></button>`).join('')}</div>
       <div class="hx-cta"><input type="text" id="charName" placeholder="班別及學號，例如 4A12" maxlength="12" aria-label="班別及學號" onkeydown="if(event.key==='Enter') startJourney()"><button class="btn ember hx-go" onclick="startJourney()">出發</button></div>
       <p class="hx-hint">進度會自動儲存在這部裝置，可以分幾次玩。</p>`;
   }
@@ -4072,6 +4165,71 @@ m5:{
     ]}
   },
   reflect:'改革開放與「前店後廠」，怎樣改變了深港兩地一代人的命運？如果你出生在河的另一邊，這一生會有甚麼不同？'
+},
+m9:{
+  title:'互聯眾生 · 數碼一代', start:1990, where:'香港', mort:84, positive:true,
+  note:'世界互相連繫，處處有新機會',
+  names:{sur:['陳','李','黃','張','梁','何','劉','林','吳','鄭'], m:['子軒','浩賢','俊熙','卓謙','家朗','柏喬','文樂','天佑'], f:['曉彤','詠欣','樂瑤','凱晴','思穎','芷柔','嘉恩','心悅']},
+  strata:[
+    {k:'estate', n:'公共屋邨家庭', w:42, flags:[], job:'服務業僱員', place:'沙田的公共屋邨', base:{h:58,j:52,k:22,b:56,w:28}},
+    {k:'office', n:'文職家庭', w:22, flags:[], job:'文職', place:'荃灣的屋苑', base:{h:58,j:54,k:28,b:54,w:42}},
+    {k:'farm', n:'新界農戶', w:6, flags:['farm'], job:'種菜', place:'元朗的農田旁邊', base:{h:62,j:55,k:20,b:58,w:28}, sur:['鄧','文','廖','侯','彭']},
+    {k:'shop', n:'小店家庭', w:12, flags:['trade'], job:'小生意', place:'深水埗的舖頭', base:{h:57,j:53,k:22,b:58,w:36}},
+    {k:'new', n:'新來港家庭', w:10, flags:[], job:'飲食業僱員', place:'觀塘的唐樓', base:{h:57,j:52,k:20,b:54,w:24}},
+    {k:'prof', n:'專業人士家庭', w:8, flags:[], job:'專業工作', place:'何文田的住宅', base:{h:58,j:55,k:38,b:55,w:58}}
+  ],
+  hist:[
+    [1995, '世界貿易組織成立，香港是創始成員。'],
+    [1997, '7 月 1 日，香港回歸祖國。', {eff:{j:3,b:1}}],
+    [2001, '國家加入世界貿易組織。'],
+    [2004, '衞生防護中心成立，加強監測傳染病。'],
+    [2008, '北京舉辦奧運會，香港協辦馬術比賽。', {eff:{j:3}}],
+    [2015, '聯合國通過《2030年可持續發展議程》。'],
+    [2018, '港珠澳大橋開通。'],
+    [2021, '香港公布《香港氣候行動藍圖2050》。'],
+    [2027, '由這一年起，以下的人生屬於想像，未來由你們創造。'],
+    [2030, '《2030年可持續發展議程》的目標年份。'],
+    [2035, '香港以此年或以前，為停止新登記燃油私家車的目標。'],
+    [2050, '香港以此年前，為達到碳中和的目標。']
+  ],
+  events:[
+    {id:'online', a:[14,60], w:(L,M)=>0.1+M.wen/220, link:'wen', max:2, t:'你用網上課程自學，認識了不同國家的同學。', eff:{k:5,b:2}, tone:'good'},
+    {id:'check', a:[12,75], w:(L,M)=>0.1+M.fa/240, link:'fa', max:2, t:'群組流傳一則消息，你先查證來源，提醒大家不要轉發。', eff:{k:3,b:4}, tone:'good'},
+    {id:'global', a:[22,62], w:(L,M)=>0.12+M.min/130, link:'min', t:'公司與海外夥伴合作，你的工作更有發展。', eff:{w:6,k:2}, tone:'good'},
+    {id:'green', a:[10,80], w:()=>0.18, max:3, t:'你參加海岸清潔，與街坊一起收集塑膠。', eff:{b:5,j:3}, tone:'good'},
+    {id:'health', a:[18,85], w:(L,M)=>0.12+M.guo/200, link:'guo', max:2, t:'你按時接種疫苗，也養成了運動的習慣。', eff:{h:6,j:2}, tone:'good'}
+  ],
+  stages:{
+    6:{q:'你六歲了（1996 年）。這孩子的童年該怎樣過？', opts:[
+      {t:'到圖書館看書', d:'公共圖書館免費借閱。', eff:{k:11,j:3}, tag:'少愛讀書', r:'你每星期都借一疊圖書回家。'},
+      {t:'學用電腦', d:'一部電腦並不便宜。', req:{w:34}, why:'家中負擔不起電腦', eff:{k:14,w:-3}, tag:'少習電腦', r:'你學會打字，第一次連上互聯網。'},
+      {t:'到郊外玩耍', d:'行山、捉蝌蚪、看星星。', eff:{h:7,b:4,j:4}, tag:'少親近自然', r:'你認得許多種蝴蝶和雀鳥。'}
+    ]},
+    16:{q:'十六歲（2006 年），你要選擇將來的方向。', opts:[
+      {t:'修讀資訊科技', d:'須有學識根底。', req:{k:32}, why:'學業根底不足', p:(L,M)=>0.35+L.k/160,
+        ok:{t:'你考入大學修讀電腦，學會分析數據。', eff:{k:15,w:7}, job:'數據分析師', tag:'修讀資訊科技', tone:'good'},
+        no:{t:'你入讀專上課程，學會維修電腦網絡。', eff:{k:9,w:5}, job:'技術員', tag:'學習網絡技術', tone:'mid'}},
+      {t:'修讀護理', d:'照顧病人，守護公共衞生。', req:{k:28}, why:'學業成績未達要求', eff:{k:9,b:8,w:4}, job:'護士', tag:'投身護理', r:'你穿上護士制服，第一次為病人量血壓。'},
+      {t:'學一門手藝', d:'電工、廚藝或美髮。', eff:{k:6,w:7,b:2}, job:'師傅', tag:'學師習藝', r:'幾年後，你成了可靠的師傅。'},
+      {t:'先工作，再進修', d:'日間上班，晚上讀書。', eff:{w:8,k:5}, job:'服務業僱員', tag:'半工半讀', r:'你白天上班，晚上到夜校進修。'}
+    ]},
+    28:{q:'二十八歲（2018 年），世界變化很快。你的抉擇是？', opts:[
+      {t:'開設網上小店', d:'把香港產品賣到世界各地。', mar:true, link:'min', p:(L,M)=>0.4+M.min/160,
+        ok:{t:'你的產品賣到十多個國家，生意蒸蒸日上。', eff:{w:13,b:4}, job:'初創東主', tag:'開網店而行銷各地', tone:'good'},
+        no:{t:'小店收入平穩，你也學會了物流和推廣。', eff:{w:5,k:5}, job:'初創東主', tag:'開設網店，自得其樂', tone:'mid'}},
+      {t:'投身環保工作', d:'協助機構節能減廢。', req:{k:30}, why:'須有相關學識', mar:true, eff:{b:7,j:6,w:5}, job:'環保顧問', tag:'投身環保', r:'你幫一間學校裝上太陽能板，也成了家。'},
+      {t:'到大灣區發展', d:'三小時內可到各個城市。', link:'min', p:(L,M)=>0.45+M.min/170,
+        ok:{t:'你在大灣區的團隊開發新產品，成為骨幹。', eff:{w:12,k:4}, job:'駐灣區經理', tag:'到大灣區發展而有成', tone:'good'},
+        no:{t:'你在大灣區工作幾年，帶着經驗回港。', eff:{w:6,k:5}, job:'貿易公司職員', tag:'到大灣區歷練後回港', tone:'mid'}},
+      {t:'安穩工作，建立家庭', d:'重視與家人相處的時間。', mar:true, eff:{j:8,b:5,w:3}, tag:'重視家庭', r:'你準時下班，與家人一起吃飯。'}
+    ]},
+    45:{q:'四十五歲（2035 年，想像的未來）。你的打算是？', opts:[
+      {t:'學用人工智能', d:'新工具，也要用得有道德。', eff:{k:9,w:5}, tag:'中年學習人工智能', r:'你學會善用工具，也不忘核實它給的答案。'},
+      {t:'轉做綠色行業', d:'充電設施需要大量人手。', eff:{w:6,b:4,j:3}, job:'充電技師', tag:'中年轉投綠色行業', r:'你負責維修社區的充電站，街坊都認得你。'},
+      {t:'參與海外義工', d:'到其他地方協助建校、教學。', eff:{b:9,j:7,w:-3}, tag:'中年遠赴海外做義工', r:'你和當地孩子一起種樹，至今仍有聯絡。'}
+    ]}
+  },
+  reflect:'世界各地互相依存，為這個人帶來甚麼機會？他／她又怎樣影響了別人和環境？'
 }
 };
 /* 國策落到人物身上：每卷五項國策，各在指定歲數變成一件具體的事。
@@ -4253,7 +4411,30 @@ m5:[
     A:['你第一次買股票，學會了理財。', {k:4,w:3}],
     B:['你把積蓄存入銀行，安安穩穩。', {j:4,w:2}],
     C:['公司成功集資擴充，你升職加薪。', {w:6,j:4}]}
-]};
+],
+m9:[
+  {age:12,
+    A:['超級市場的進口貨品多了，你第一次吃到許多外國水果。', {j:5}],
+    B:['家人的工廠繼續接本地訂單，生活安穩。', {w:4}],
+    C:['兩地貿易穩步增長，家人的工作多了，生活慢慢改善。', {w:6,j:3}, {shop:['家中小店開始售賣各地貨品，生意愈來愈好。', {w:8,j:4}]}]},
+  {age:14,
+    A:['學校教你量體溫、勤洗手，你還參觀了化驗室。', {h:6,k:4}],
+    B:['社區醫院擴建完成，家人覆診方便了許多。', {h:5,j:2}],
+    C:['家附近的診所推出自己的健康講座，你學會不少知識。', {h:3,k:3}]},
+  {age:26,
+    A:['環保科技公司請人，你的朋友都找到新工作。', {w:6}],
+    B:['濕地保育得宜，你帶家人去觀鳥，看見黑臉琵鷺。', {j:6,h:3}, {farm:['農田旁的濕地受到保護，你家的有機菜大受歡迎。', {w:6,j:6}]}],
+    C:['樓下設了回收站，大廈換上節能燈，電費少了。', {w:3,b:5}, {estate:['屋邨換上節能設備，街坊一起回收，鄰里關係更好。', {w:4,b:8}]}]},
+  {age:29,
+    A:['你為學校設定網站名單，也因此認識了網絡保安。', {k:4}],
+    B:['你教長輩分辨真假訊息，成了家中的「查證專家」。', {k:5,b:6}],
+    C:['平台刪除了不少假消息，你也養成多看幾個來源的習慣。', {k:3,j:2}]},
+  {age:32,
+    A:['街上的廢氣明顯減少，你開始跑步上班。', {h:6}],
+    B:['你比較過幾種車款，最後選擇多坐鐵路。', {w:4,h:2}],
+    C:['屋苑裝好充電位，路邊空氣清新了，你和鄰居都很高興。', {h:6,j:5}, {office:['屋苑率先裝好充電位，你負責統籌，獲鄰居稱讚。', {h:5,b:8}]}]}
+]
+};
 /* 某項國策（第 i 題揀了 key）對這個人的影響 */
 function policyOn(L, i, key){
   const row = lifePolicy[L.mid][i][key], st = lifeStratum(L), alt = row[2] || {};
@@ -4757,11 +4938,11 @@ const PX_CLOTH = {
   m1:['#6B5B45','#8C7A5B','#A0522D','#5E6B4F','#7D6A4E'], m2:['#B5523B','#3E7A8C','#C9A227','#7A4E8C','#4F7A6A'],
   m3:['#4F7A6A','#8C6A4F','#5A6E9A','#A8875A','#7A5A7A'], m4:['#2F4F6F','#3D3D3D','#6B4F3A','#4A6B8A','#5A4A6A'],
   m5:['#E2C044','#D96C4F','#4F86C6','#7FB069','#E07A5F'],
-  m6:['#4A5A78','#7A5A7A','#5E6B4F','#8C6A4F','#3F6B72'], m7:['#6B7A8F','#8C7A5B','#5E6B4F','#9A5F4A','#4F6A7A'], m8:['#B0246A','#3E7A8C','#E2A23B','#5A6E9A','#6FA357']
+  m6:['#4A5A78','#7A5A7A','#5E6B4F','#8C6A4F','#3F6B72'], m7:['#6B7A8F','#8C7A5B','#5E6B4F','#9A5F4A','#4F6A7A'], m8:['#B0246A','#3E7A8C','#E2A23B','#5A6E9A','#6FA357'], m9:['#0B7285','#E07A5F','#6FA357','#E2C044','#7A6BB0']
 };
 /* 近現代四卷用的場景與構件 */
-const pxModernEra = mid => mid === 'm5' || mid === 'm7' || mid === 'm8';
-const pxNoArms = mid => ['m5','m6','m7','m8'].includes(mid);
+const pxModernEra = mid => ['m5','m7','m8','m9'].includes(mid);
+const pxNoArms = mid => ['m5','m6','m7','m8','m9'].includes(mid);
 function pxArcade(x, w, col){
   let s = pr(x, PXF-26, w, 26, col) + pr(x-1, PXF-27, w+2, 1, '#8A7F72') + pr(x, PXF-10, w, 1, '#8A7F72');
   for(let i=x+2; i<x+w-3; i+=6) s += pr(i, PXF-23, 3, 4, '#7E95A8') + pr(i, PXF-16, 3, 4, '#7E95A8');
@@ -4784,6 +4965,23 @@ function pxShell(x){
   let s = pr(x, PXF-12, 62, 8, '#C9D6DD') + pr(x+4, PXF-10, 54, 3, '#7FA2BA');
   for(let i=0; i<31; i++){ const h = Math.round(9*Math.sin((i+1)/32*Math.PI) + (i > 15 ? (i-15)*0.25 : 0)); s += pr(x + i*2, PXF-12-h, 2, h, i % 4 ? '#EEF3F6' : '#D5DFE6'); }
   return s;
+}
+function pxTurbine(x, y){
+  /* 風車：三片扇葉，兩格輪流顯示便會轉動 */
+  const blade = (...d)=>d.map(([a,b,w,h])=>pr(x+a, y+b, w, h, '#FFFFFF')).join('');
+  return pr(x, y, 1, PXF-6-y, '#5B7C8C') + pr(x-1, PXF-6, 3, 1, '#5B7C8C')
+    + `<g class="px-wing1">${blade([0,-6,1,6],[-2,1,2,1],[-4,2,2,1],[-5,3,1,1],[1,1,2,1],[3,2,2,1],[5,3,1,1])}</g><g class="px-wing2">${blade([0,1,1,6],[-2,-1,2,1],[-4,-2,2,1],[-5,-3,1,1],[1,-1,2,1],[3,-2,2,1],[5,-3,1,1])}</g>` + pr(x, y, 1, 1, '#E07A5F');
+}
+function pxEv(x, col){
+  /* 電動車與充電樁 */
+  return `<g class="px-rock">${pr(x+4,PXF-9,10,4,col)}${pr(x+5,PXF-8,4,3,'#DCEBF0')}${pr(x+10,PXF-8,3,3,'#DCEBF0')}${pr(x,PXF-5,19,4,col)}${pr(x+3,PXF-2,3,2,'#2B2B2B')}${pr(x+13,PXF-2,3,2,'#2B2B2B')}</g>` + pr(x+24,PXF-11,4,11,'#E9F2F6') + pr(x+25,PXF-10,2,3,'#3FA36B') + pr(x+20,PXF-5,4,1,'#3A3A3A');
+}
+function pxLab(){
+  let s = pr(10,8,30,15,'#C9D6DD') + pr(11,9,28,13,'#1F3A4A');
+  s += `<g class="px-glow">${[4,7,5,9,6,10].map((h,i)=>pr(13+i*4, 21-h, 2, h, '#6FD3E3')).join('')}</g>`;
+  s += pr(112,PXF-10,40,2,'#8FA6B2') + pr(114,PXF-8,2,8,'#8FA6B2') + pr(148,PXF-8,2,8,'#8FA6B2');
+  s += pr(118,PXF-16,3,6,'#DCEBF0') + pr(118,PXF-13,3,3,'#6FA357') + pr(125,PXF-14,3,4,'#DCEBF0') + pr(125,PXF-12,3,2,'#E2A23B');
+  return s + pr(137,PXF-20,2,8,'#4A4F57') + pr(134,PXF-21,4,2,'#4A4F57') + pr(134,PXF-12,9,2,'#4A4F57') + pr(134,PXF-16,5,1,'#6B7280');
 }
 /* 自繪三格漫畫：報館印報 → 輪船運送 → 各地讀者 */
 function pxPressCartoon(){
@@ -4900,10 +5098,12 @@ const pxStratumScene = {
   'm5.baoan':'village', 'm5.shekou':'fishing', 'm5.factory':'resettle', 'm5.hawker':'tenement', 'm5.civil':'tenement', 'm5.boss':'skyline',
   'm6.boat':'fishing', 'm6.village':'village', 'm6.dock':'harbour', 'm6.shop':'market', 'm6.clerk':'central', 'm6.teacher':'study', 'm6.gold':'port',
   'm7.worker':'tenement', 'm7.village':'lionrock', 'm7.boat':'fishing', 'm7.shop':'market', 'm7.new':'tenement', 'm7.teacher':'campus',
-  'm8.estate':'resettle', 'm8.tenement':'tenement', 'm8.village':'village', 'm8.shop':'market', 'm8.civil':'tenement', 'm8.prof':'skyline'
+  'm8.estate':'resettle', 'm8.tenement':'tenement', 'm8.village':'village', 'm8.shop':'market', 'm8.civil':'tenement', 'm8.prof':'skyline',
+  'm9.estate':'estate', 'm9.office':'estate', 'm9.farm':'village', 'm9.shop':'market', 'm9.new':'tenement', 'm9.prof':'skyline'
 };
 /* 職業 → 場景（長大後按職業轉換） */
 const pxJobScene = [
+  [/化驗師|護士/, 'lab'], [/數據分析師|環保顧問|初創東主|充電技師/, 'smart'],
   [/報館|排字/, 'press'], [/南洋商人/, 'ship'], [/教師|教書/, 'campus'], [/公務員|經理|職員/, 'skyline'],
   [/小吏|地方官/, 'yamen'], [/塾師|秀才/, 'study'], [/通譯/, 'port'], [/行商/, 'market'], [/瓷器商/, 'kiln'],
   [/港島工人|洋行/, 'harbour'], [/金山客/, 'ship'], [/店主/, 'market'], [/北上管工|廠商|工廠|技術員|^工人$|師傅|小廠東主/, 'factory'], [/貿易跟單員/, 'skyline'], [/批發商/, 'market'],
@@ -4915,12 +5115,12 @@ function pxSceneKey(v){
   if(v.age >= 16 && v.job){ const hit = pxJobScene.find(([re])=>re.test(v.job)); if(hit) key = hit[1]; }
   if(v.mid === 'm5' && key === 'village' && v.year >= 1985) key = 'shenzhen';
   if(key === 'resettle' && v.year >= 1990) key = 'estate';
-  if(key === 'shenzhen' && v.mid !== 'm5') key = v.mid === 'm8' ? 'skyline' : 'central';
+  if(key === 'shenzhen' && v.mid !== 'm5') key = v.mid === 'm8' || v.mid === 'm9' ? 'skyline' : 'central';
   if(key === 'skyline' && v.mid === 'm7' && v.year < 1970) key = 'central';
   return key;
 }
-const pxCityKey = {m1:'city', m2:'port', m3:'market', m4:'harbour', m5:'shenzhen', m6:'central', m7:'lionrock', m8:'handover'};
-const pxCityName = {m1:'秦 · 番禺城', m2:'唐 · 廣州港', m3:'宋 · 東莞墟市', m4:'清 · 香港開埠', m5:'改革開放 · 深圳特區', m6:'辛亥革命 · 香港中環', m7:'抗日戰爭 · 獅子山下', m8:'香港回歸 · 維港兩岸'};
+const pxCityKey = {m1:'city', m2:'port', m3:'market', m4:'harbour', m5:'shenzhen', m6:'central', m7:'lionrock', m8:'handover', m9:'smart'};
+const pxCityName = {m1:'秦 · 番禺城', m2:'唐 · 廣州港', m3:'宋 · 東莞墟市', m4:'清 · 香港開埠', m5:'改革開放 · 深圳特區', m6:'辛亥革命 · 香港中環', m7:'抗日戰爭 · 獅子山下', m8:'香港回歸 · 維港兩岸', m9:'互聯世界 · 低碳香港'};
 function pxScene(key, o){
   const rng = mulberry32(o.seed || 7);
   const m = o.mid;
@@ -5041,6 +5241,15 @@ function pxScene(key, o){
     case 'handover':
       ground = 'pave';
       bg = pxSun(146, 7) + clouds() + pxMount(120, 28, 14, '#9BB8BE') + pxSkyline(rng, false, 34, 26) + pxSea(32) + pxShell(50) + pxBoat(16, 31, 0.3) + pxBoat(132, 32, 1.2);
+      break;
+    case 'smart':
+      ground = 'pave';
+      bg = pxSun(146, 7) + clouds() + pxMount(34, 28, 12, '#A9C4C8') + pxSkyline(rng, false, 34, 18) + pxSea(32) + pxTurbine(66, 11) + pxTurbine(84, 15) + pxBirds(96, 6);
+      mid = pxTree(4) + pxTree(48, '#4F8F4A') + pxEv(12, '#0B7285') + pxEv(116, '#E07A5F') + pxTree(148);
+      break;
+    case 'lab':
+      ground = 'wood'; sky = 'room';
+      mid = pxLab();
       break;
     case 'press':
       ground = 'wood'; sky = 'room';

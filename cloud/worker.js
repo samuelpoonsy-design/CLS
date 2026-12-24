@@ -4,7 +4,7 @@ const DAY = 86_400_000;
 const SESSION_MS = 12 * 3_600_000;
 const COOKIE = '__Host-tsTeacher';
 /* 各版本的卷數，須與遊戲的 editions 一致（build.mjs 會核對） */
-const EDITIONS = { j: 4, s: 5, aj: 8, as: 8, old: 5 };
+const EDITIONS = { j: 4, s6: 6, a9: 9, b9: 9, s: 5, aj: 8, as: 8, old: 5 };
 const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // 不用 I L O 0 1，免得抄錯
 
 export default {

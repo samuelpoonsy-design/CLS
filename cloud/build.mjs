@@ -24,7 +24,7 @@ for (const [id, e] of Object.entries(data.eras)) {
   e.css = css(new RegExp(`:root\\[data-era="${id}"\\]\\{(--paper[^}]*)\\}`), id);
   e.css += ' ' + css(new RegExp(`:root\\[data-era="${id}"\\] body\\{(background-image:url\\("[^"]*"\\);)\\}`), id + ' 底紋');
 }
-if (Object.keys(data.eras).length !== 8 || Object.values(data.eras).some(e => e.rounds.length !== 5 || e.rounds.some(r => !r.hist))) throw new Error('題目資料不完整');
+if (Object.keys(data.eras).length !== 9 || Object.values(data.eras).some(e => e.rounds.length !== 5 || e.rounds.some(r => !r.hist))) throw new Error('題目資料不完整');
 /* 後端按版本卷數檢查成績，兩邊必須一致 */
 const sizes = new Function('return ' + readFileSync(here('worker.js'), 'utf8').match(/const EDITIONS = (\{[^}]*\})/)[1])();
 if (JSON.stringify(sizes) !== JSON.stringify(Object.fromEntries(Object.entries(data.editions).map(([id, e]) => [id, e.ids.length])))) throw new Error('worker.js 的 EDITIONS 與遊戲不一致');

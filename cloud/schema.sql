@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS classes (
   due INTEGER,                  -- 截止時間（毫秒）
   ends INTEGER NOT NULL,        -- 到期後整班資料自動刪除
   created INTEGER NOT NULL,
-  edition TEXT NOT NULL DEFAULT 'old' -- 遊戲版本：j 中三、s 中四五、aj／as 全程、old 原有五卷
+  edition TEXT NOT NULL DEFAULT 'old' -- 遊戲版本：j 中三、s6 中四五、a9／b9 全程；s、aj、as、old 為舊版本
 );
 CREATE TABLE IF NOT EXISTS students (
   code TEXT NOT NULL,
