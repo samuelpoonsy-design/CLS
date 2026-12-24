@@ -1,4 +1,4 @@
-/* 老師頁面：登入、課堂設定、功課進度、學習分析、匯出成績 */
+/* 老師頁面：專用連結、課堂設定、功課進度、學習分析、匯出成績 */
 const app = document.getElementById('app'), box = document.getElementById('box');
 const NUM = '一二三四五六七八九';
 /* 開設課堂時可選的版本；old 只為舊課堂保留 */
@@ -11,7 +11,7 @@ function route(id = current.edition) {
   return routes[id] ||= { ...e, eras: e.ids.map((m, i) => ({ juan: '卷' + NUM[i], ...QUIZ.eras[m], ...QUIZ.levels[e.level][m] })) };
 }
 const STATUS = { none: '未開始', doing: '進行中', late: '逾期未完成', done: '已完成' };
-let salt = '', classes = [], current = null, data = null, filter = '', timer = 0;
+let classes = [], current = null, data = null, filter = '', timer = 0;
 
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const hkDate = (t, o) => new Date(t).toLocaleString('zh-HK', { timeZone: 'Asia/Hong_Kong', hour12: false, ...o });
@@ -31,49 +31,34 @@ async function api(path, body, method) {
   return d;
 }
 const MESSAGES = {
-  wrong_password: '密碼不對。', wrong_setup: '設定碼不對，或已經用過。', slow_down: '嘗試太頻密，請一分鐘後再試。', signed_out: '登入已過期，請重新登入。',
+  wrong_password: '這條老師專用連結已失效，請用最新的一條。', slow_down: '嘗試太頻密，請一分鐘後再試。', signed_out: '請用老師專用連結重新打開。',
   bad_name: '請輸入班別名稱。', bad_edition: '請選擇版本。', bad_goal: '功課範圍不正確。', bad_size: '最大學號應為 1 至 60。', bad_due: '截止日期不正確。', bad_ends: '資料刪除日期要在今日之後、400 日之內，並且不早於截止日期。', no_class: '這個課堂已不存在。',
 };
-/* 密碼在瀏覽器內先經 PBKDF2 處理，不會直接送出 */
-async function stretch(password) {
-  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password.normalize('NFKC')), 'PBKDF2', false, ['deriveBits']);
-  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(salt), iterations: 600000 }, key, 256);
-  return [...new Uint8Array(bits)].map(b => b.toString(16).padStart(2, '0')).join('');
-}
+/* 不設密碼：老師專用連結是 /teacher#k=<64 位隨機碼>。# 之後的部分不會隨網頁請求送出，伺服器只儲存它的雜湊 */
+const linkKey = () => (location.hash.match(/^#k=([0-9a-f]{64})$/) || [])[1];
+const newKey = () => [...crypto.getRandomValues(new Uint8Array(32))].map(b => b.toString(16).padStart(2, '0')).join('');
 /* 表單共用：提交時停用按鈕，錯誤顯示在表單內 */
 function onForm(form, run) {
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const btn = form.querySelector('.main'), err = form.querySelector('.err');
     btn.disabled = true; err.textContent = '';
-    try { await run(Object.fromEntries(new FormData(form))); } catch (x) { err.textContent = x.code || x.own ? x.message : '連線失敗，請稍後再試。'; }
+    try { await run(Object.fromEntries(new FormData(form))); } catch (x) { err.textContent = x.code ? x.message : '連線失敗，請稍後再試。'; }
     btn.disabled = false;
   });
 }
-const own = text => Object.assign(new Error(text), { own: true });
-function checkNew(a, b) {
-  if (a.length < 10) throw own('密碼最少要 10 個字元。');
-  if (a !== b) throw own('兩次輸入的密碼不同。');
-}
-
 async function start() {
-  let s;
-  try { s = await api('state'); } catch { app.innerHTML = '<p class="err">未能連線，請重新整理頁面。</p>'; return; }
-  salt = s.salt;
+  let s, why = '請用老師專用連結打開這一頁。';
+  try {
+    s = await api('state');
+    if (!s.in && linkKey()) s.in = (await api('login', { key: linkKey() })).ok;
+  } catch (x) {
+    if (!x.code) { app.innerHTML = '<p class="err">未能連線，請重新整理頁面。</p>'; return; }
+    why = x.message;
+  }
   document.querySelectorAll('.in').forEach(b => { b.hidden = !s.in; });
   if (s.in) return loadClasses();
-  const setup = s.setup && (!s.ready || location.hash === '#setup');
-  app.innerHTML = `<form class="card narrow"><h3>${setup ? '首次設定' : '老師登入'}</h3>
-    ${setup ? '<label>一次性設定碼<input name="code" autocomplete="off" required></label><label>自訂密碼（最少 10 個字元）<input name="pw" type="password" autocomplete="new-password" required></label><label>再輸入一次<input name="pw2" type="password" autocomplete="new-password" required></label>'
-      : s.ready ? '<label>密碼<input name="pw" type="password" autocomplete="current-password" required></label>' : '<p>尚未開放設定。</p>'}
-    <p class="err" role="alert"></p><div class="row end">${setup || s.ready ? `<button class="main">${setup ? '完成設定' : '登入'}</button>` : ''}</div></form>`;
-  if (!setup && !s.ready) return;
-  onForm(app.querySelector('form'), async f => {
-    if (setup) { checkNew(f.pw, f.pw2); await api('setup', { code: f.code, key: await stretch(f.pw) }); history.replaceState(null, '', location.pathname); }
-    else await api('login', { key: await stretch(f.pw) });
-    await start();
-  });
-  app.querySelector('input').focus();
+  app.innerHTML = `<div class="card narrow"><h3>老師頁面</h3><p>${why}</p></div>`;
 }
 function stop() { clearInterval(timer); timer = 0; data = null; endShow(); }
 
@@ -252,10 +237,14 @@ function classForm(c) {
   });
   box.showModal();
 }
-function passwordForm() {
-  box.innerHTML = `<form><h3>更改密碼</h3><label>現時密碼<input name="old" type="password" autocomplete="current-password" required></label><label>新密碼（最少 10 個字元）<input name="pw" type="password" autocomplete="new-password" required></label><label>再輸入一次<input name="pw2" type="password" autocomplete="new-password" required></label><p class="err" role="alert"></p><div class="row end"><button type="button" data-act="close">取消</button><button class="main">更改</button></div></form>`;
-  onForm(box.querySelector('form'), async f => { checkNew(f.pw, f.pw2); await api('password', { old: await stretch(f.old), key: await stretch(f.pw) }); box.close(); });
-  box.showModal();
+/* 連結外洩時更換：舊連結即時失效，其他裝置亦會登出 */
+async function renewLink() {
+  if (!linkKey()) return alert('請先用老師專用連結打開這一頁，再更換連結。');
+  if (!confirm('更換老師專用連結？\n舊連結會即時失效，請把新連結重新加入書籤。課堂和學生紀錄不受影響。')) return;
+  const key = newKey();
+  await api('password', { old: linkKey(), key });
+  history.replaceState(null, '', '#k=' + key);
+  prompt('新的老師專用連結，請複製並加入書籤：', location.href);
 }
 function exportCsv() {
   const { eras } = route(), N = eras.length;
@@ -276,8 +265,8 @@ function exportCsv() {
 
 const ACTIONS = {
   game: () => { location.href = '/'; },
-  logout: async () => { await api('logout', {}); stop(); current = null; await start(); },
-  password: passwordForm,
+  logout: async () => { await api('logout', {}); stop(); current = null; history.replaceState(null, '', location.pathname); await start(); },
+  renew: renewLink,
   new: () => classForm(null),
   edit: () => classForm(current),
   close: () => box.close(),
@@ -310,4 +299,5 @@ document.addEventListener('click', async e => {
   if (!b) return;
   try { await ACTIONS[b.dataset.act](b); } catch (x) { alert(x.code ? x.message : '連線失敗，請稍後再試。'); }
 });
+addEventListener('hashchange', () => { stop(); start(); });
 start();
