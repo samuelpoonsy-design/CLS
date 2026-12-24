@@ -3,6 +3,8 @@ const MAX_BODY = 400_000;
 const DAY = 86_400_000;
 const SESSION_MS = 12 * 3_600_000;
 const COOKIE = '__Host-tsTeacher';
+/* 各版本的卷數，須與遊戲的 editions 一致（build.mjs 會核對） */
+const EDITIONS = { j: 4, s: 5, aj: 8, as: 8, old: 5 };
 const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // 不用 I L O 0 1，免得抄錯
 
 export default {
@@ -84,7 +86,7 @@ const parse = (text, fallback) => { try { return JSON.parse(text) ?? fallback; }
 
 /* ---------- 學生 ---------- */
 const cleanCode = v => String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-const publicClass = c => ({ code: c.code, name: c.name, goal: c.goal, due: c.due, ends: c.ends });
+const publicClass = c => ({ code: c.code, name: c.name, edition: c.edition, goal: c.goal, due: c.due, ends: c.ends });
 const token = (env, s) => mac(env, `student|${s.code}|${s.sid}|${s.nonce}`);
 
 async function join(request, env) {
@@ -118,7 +120,7 @@ async function join(request, env) {
 async function student(request, env) {
   const [code, sid, sign] = (request.headers.get('authorization') || '').replace(/^Bearer /, '').split('.');
   const row = code && await env.DB.prepare(
-    'SELECT s.*, c.name, c.goal, c.due, c.ends FROM students s JOIN classes c ON c.code = s.code WHERE s.code = ?1 AND s.sid = ?2')
+    'SELECT s.*, c.name, c.edition, c.goal, c.due, c.ends FROM students s JOIN classes c ON c.code = s.code WHERE s.code = ?1 AND s.sid = ?2')
     .bind(code, Number(sid) || 0).first();
   if (!row || row.ends < Date.now() || !await same(sign, await token(env, row))) throw new Reply(401, 'signed_out');
   return row;
@@ -134,12 +136,12 @@ async function save(request, env) {
   const b = await readBody(request);
   const text = String(b.save || ''), dev = String(b.dev || '').slice(0, 32), run = String(b.run || '').slice(0, 32);
   if (!/^(z:[A-Za-z0-9+/=]+|\{)/.test(text) || !dev) throw new Reply(400, 'body');
-  const now = Date.now(), base = Number(b.rev) || 0, next = cleanResult(b.result);
+  const now = Date.now(), base = Number(b.rev) || 0, n = EDITIONS[s.edition], next = cleanResult(b.result, n);
   const prev = parse(s.result, null);
   /* 重玩時保留已有的功課紀錄，直到新一輪走得更遠；完成終卷後不再改動 */
-  const keep = prev && s.run !== run && (prev.pos[0] >= 7 || rank(prev) >= rank(next));
+  const keep = prev && s.run !== run && (prev.pos[0] >= n + 2 || rank(prev) >= rank(next));
   const eras = parse(s.eras, []);
-  for (let i = 0; i < 6; i++) eras[i] = eras[i] || (i < next.done ? now : 0);
+  for (let i = 0; i <= n; i++) eras[i] = eras[i] || (i < next.done ? now : 0);
   const done = await env.DB.prepare(
     `UPDATE students SET rev = rev + 1, dev = ?3, save = ?4, run = ?5, result = ?6, eras = ?7, seen = ?8
      WHERE code = ?1 AND sid = ?2 AND nonce = ?9 AND (rev = ?10 OR dev = ?3) RETURNING rev`)
@@ -153,22 +155,24 @@ async function save(request, env) {
 const rank = r => r.pos[0] * 1000 + r.pos[1] * 10 + r.pos[2];
 
 /* 學生端送來的成績只接受固定格式，其他內容一律丟棄 */
-function cleanResult(r) {
+function cleanResult(r, n) {
   r = r && typeof r === 'object' ? r : {};
   const str = (v, re) => (typeof v === 'string' && re.test(v) ? v : '');
-  const list = (v, n, f) => Array.from({ length: n }, (_, i) => f(Array.isArray(v) ? v[i] : undefined));
+  const list = (v, len, f) => Array.from({ length: len }, (_, i) => f(Array.isArray(v) ? v[i] : undefined));
   const int = (v, lo, hi, d) => (Number.isInteger(v) && v >= lo && v <= hi ? v : d);
   return {
-    pos: [int(r.pos?.[0], 0, 7, 0), int(r.pos?.[1], 0, 9, 0), int(r.pos?.[2], 0, 5, 0)],
-    done: int(r.done, 0, 6, 0),
-    ch: list(r.ch, 5, v => str(v, /^[ABC-]{5}$/) || '-----'),
-    e: list(r.e, 5, v => str(v, /^[01-]{5}$/) || '-----'),
-    q: str(r.q, /^[01-]{5}$/) || '-----',
-    r: list(r.r, 5, v => str(v, /^[01]{0,2}$/)),
-    p: str(r.p, /^[01]{0,5}$/),
-    t: str(r.t, /^[01]{0,5}$/),
+    pos: [int(r.pos?.[0], 0, n + 2, 0), int(r.pos?.[1], 0, 9, 0), int(r.pos?.[2], 0, 5, 0)],
+    done: int(r.done, 0, n + 1, 0),
+    ch: list(r.ch, n, v => str(v, /^[ABC-]{5}$/) || '-----'),
+    e: list(r.e, n, v => str(v, /^[01-]{5}$/) || '-----'),
+    q: str(r.q, new RegExp(`^[01-]{${n}}$`)) || '-'.repeat(n),
+    r: list(r.r, n, v => str(v, /^[01]{0,2}$/)),
+    p: str(r.p, new RegExp(`^[01]{0,${n}}$`)),
+    t: str(r.t, new RegExp(`^[01]{0,${n}}$`)),
+    /* 資料題：學生寫的文字與自評要點數目 */
+    d: list(r.d, n, v => (v && typeof v.a === 'string' ? { a: v.a.replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, 300), k: int(v.k, 0, 9, 0) } : null)),
     m: list(r.m, 4, v => int(v, 0, 100, 50)),
-    w: list(r.w, 5, v => int(v, 0, 100, null)),
+    w: list(r.w, n, v => int(v, 0, 100, null)),
   };
 }
 
@@ -235,11 +239,13 @@ async function teacher(request, env, method, [a, code, kid, sid, act]) {
       return json({ classes: results });
     }
     if (method === 'POST') {
-      const c = classFields(await readBody(request));
+      const b = await readBody(request), edition = String(b.edition || '');
+      if (!Object.hasOwn(EDITIONS, edition)) throw new Reply(400, 'bad_edition');
+      const c = classFields(b, edition);
       for (let i = 0; i < 5; i++) {
         const made = newCode();
-        const r = await env.DB.prepare('INSERT INTO classes (code, name, size, goal, due, ends, created) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7) ON CONFLICT DO NOTHING')
-          .bind(made, c.name, c.size, c.goal, c.due, c.ends, Date.now()).run();
+        const r = await env.DB.prepare('INSERT INTO classes (code, name, size, goal, due, ends, created, edition) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8) ON CONFLICT DO NOTHING')
+          .bind(made, c.name, c.size, c.goal, c.due, c.ends, Date.now(), edition).run();
         if (r.meta.changes) return json({ code: made });
       }
       throw new Error('no free class code');
@@ -254,7 +260,7 @@ async function teacher(request, env, method, [a, code, kid, sid, act]) {
       return json({ now: Date.now(), cls, students: results.map(s => ({ ...s, result: parse(s.result, null), eras: parse(s.eras, []) })) });
     }
     if (method === 'POST') {
-      const c = classFields(await readBody(request));
+      const c = classFields(await readBody(request), cls.edition); // 版本開設後不可更改，否則已有的答案對不上題目
       await env.DB.prepare('UPDATE classes SET name = ?2, size = ?3, goal = ?4, due = ?5, ends = ?6 WHERE code = ?1').bind(cls.code, c.name, c.size, c.goal, c.due, c.ends).run();
       return json({ ok: true });
     }
@@ -286,12 +292,12 @@ function newCode() {
 }
 /* 日期以香港時間當日 23:59:59 為準 */
 const endOfDay = d => (/^\d{4}-\d{2}-\d{2}$/.test(d || '') ? Date.parse(`${d}T23:59:59+08:00`) : NaN);
-function classFields(b) {
+function classFields(b, edition) {
   const name = String(b.name || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 12);
   const size = Number(b.size), goal = Number(b.goal), due = b.due ? endOfDay(b.due) : null, ends = endOfDay(b.ends);
   if (!name) throw new Reply(400, 'bad_name');
   if (!Number.isInteger(size) || size < 1 || size > 60) throw new Reply(400, 'bad_size');
-  if (!Number.isInteger(goal) || goal < 1 || goal > 6) throw new Reply(400, 'bad_goal');
+  if (!Number.isInteger(goal) || goal < 1 || goal > EDITIONS[edition] + 1) throw new Reply(400, 'bad_goal');
   if (Number.isNaN(due)) throw new Reply(400, 'bad_due');
   if (!(ends > Date.now()) || ends > Date.now() + 400 * DAY || (due && ends < due)) throw new Reply(400, 'bad_ends');
   return { name, size, goal, due, ends };

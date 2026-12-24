@@ -3,27 +3,31 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 const here = f => new URL(f, import.meta.url);
 const html = readFileSync(here('../dingxinji.html'), 'utf8');
 const js = html.match(/<script>([\s\S]*?)<\/script>/)[1];
-/* 兩難題在 missionData 之後才插入，所以整段一起執行 */
-const missions = js.slice(js.indexOf('const missionData = ['), js.indexOf('/* ---------- 渲染：儀表'));
-const pick = re => { const m = js.match(re); if (!m) throw new Error(`找不到 ${re}`); return m[0]; };
-const list = name => pick(new RegExp(`\\nconst ${name} = [\\[{][\\s\\S]*?\\n[\\]}];`));
-const fn = name => pick(new RegExp(`\\nfunction ${name}\\([\\s\\S]*?\\n}`));
-const data = new Function(`${missions}${['reviewData', 'prePost', 'historyData'].filter(n => !missions.includes(`const ${n} =`)).map(list).join('')}${['optionScore', 'bestOptions'].map(fn).join('')}
-  return {
-    eras: missionData.map(m => ({ id: m.id, juan: m.juan, era: m.era, title: m.title.split('：')[0],
-      rounds: m.rounds.map((r, i) => ({ label: r.label, dilemma: !!r.dilemma, situation: r.situation, hist: historyData[m.id][i], options: r.options.map(o => ({ key: o.key, label: o.label, summary: o.summary })),
-        best: r.dilemma ? null : bestOptions(r, { fa: 50, guo: 50, min: 50, wen: 50 })[0].key })),
-      review: reviewData[m.id].map(q => q.q) })),
-    test: prePost.map(q => q.q)
-  };`)();
+/* 題目資料全部在介面程式之前；最後一段的版本函式亦一併執行 */
+const start = js.indexOf('const evidenceData = {'), end = js.indexOf('/* ---------- 渲染：儀表');
+if (start < 0 || end < 0) throw new Error('找不到題目資料');
+const fn = name => { const m = js.match(new RegExp(`\\nfunction ${name}\\([\\s\\S]*?\\n}`)); if (!m) throw new Error('找不到 ' + name); return m[0]; };
+const block = js.slice(start, end);
+const helpers = ['optionScore', 'bestOptions'].filter(n => !block.includes(`function ${n}(`)).map(fn).join('');
+const data = new Function('window', 'document', 'matchMedia', 'localStorage', `${block}${helpers}
+  const eras = {}, levels = { j: {}, s: {} };
+  for (const m of allMissions) {
+    eras[m.id] = { era: m.era, title: m.title.split('：')[0], rounds: m.rounds.map((r, i) => ({ label: r.label, dilemma: !!r.dilemma, situation: r.situation, hist: historyData[m.id][i], options: r.options.map(o => ({ key: o.key, label: o.label, summary: o.summary })),
+      best: r.dilemma ? null : bestOptions(r, { fa: 50, guo: 50, min: 50, wen: 50 })[0].key })) };
+    for (const [k, review, test] of [['j', reviewJunior, testJunior], ['s', reviewSenior, testSenior]])
+      levels[k][m.id] = { review: review[m.id].map(q => q.q), test: test[m.id].q, data: { title: dataTasks[m.id].title, q: dataTasks[m.id][k].q, pts: dataTasks[m.id][k].pts } };
+  }
+  return { eras, levels, editions: Object.fromEntries(Object.entries(editions).map(([id, e]) => [id, { name: e.name, sub: e.sub, ids: e.ids, level: e.level }])) };`)({ addEventListener() {} }, { addEventListener() {} }, () => ({ matches: false }), { getItem: () => null });
 /* 投影模式沿用遊戲的時代配色與底紋 */
 const css = (re, what) => { const m = html.match(re); if (!m) throw new Error('找不到時代配色 ' + what); return m[1]; };
-for (const e of data.eras) {
-  e.css = css(new RegExp(`:root\\[data-era="${e.id}"\\]\\{(--paper[^}]*)\\}`), e.id);
-  e.css += ' ' + css(new RegExp(`:root\\[data-era="${e.id}"\\] body\\{(background-image:url\\("[^"]*"\\);)\\}`), e.id + ' 底紋');
-  delete e.id;
+for (const [id, e] of Object.entries(data.eras)) {
+  e.css = css(new RegExp(`:root\\[data-era="${id}"\\]\\{(--paper[^}]*)\\}`), id);
+  e.css += ' ' + css(new RegExp(`:root\\[data-era="${id}"\\] body\\{(background-image:url\\("[^"]*"\\);)\\}`), id + ' 底紋');
 }
-if (data.eras.length !== 5 || data.eras.some(e => e.rounds.length !== 5) || data.test.length !== 5) throw new Error('題目資料不完整');
+if (Object.keys(data.eras).length !== 8 || Object.values(data.eras).some(e => e.rounds.length !== 5 || e.rounds.some(r => !r.hist))) throw new Error('題目資料不完整');
+/* 後端按版本卷數檢查成績，兩邊必須一致 */
+const sizes = new Function('return ' + readFileSync(here('worker.js'), 'utf8').match(/const EDITIONS = (\{[^}]*\})/)[1])();
+if (JSON.stringify(sizes) !== JSON.stringify(Object.fromEntries(Object.entries(data.editions).map(([id, e]) => [id, e.ids.length])))) throw new Error('worker.js 的 EDITIONS 與遊戲不一致');
 mkdirSync(here('dist/'), { recursive: true });
 copyFileSync(here('../dingxinji.html'), here('dist/index.html'));
 for (const f of ['teacher.html', 'teacher.js', '_headers']) copyFileSync(here(f), here('dist/' + f));

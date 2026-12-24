@@ -1,13 +1,15 @@
 -- 只記錄課堂代碼、學號、進度與答案；不收姓名、電郵或 IP。
+-- 答案包括學生在資料題自由書寫的文字（每題最多 300 字），隨學生、課堂或到期一併刪除。
 CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS classes (
   code TEXT PRIMARY KEY,
   name TEXT NOT NULL,
   size INTEGER NOT NULL,        -- 最大學號
-  goal INTEGER NOT NULL,        -- 1–5 做到第幾卷，6 連終卷後測
+  goal INTEGER NOT NULL,        -- 做到第幾卷；卷數加 1 代表連終卷後測
   due INTEGER,                  -- 截止時間（毫秒）
   ends INTEGER NOT NULL,        -- 到期後整班資料自動刪除
-  created INTEGER NOT NULL
+  created INTEGER NOT NULL,
+  edition TEXT NOT NULL DEFAULT 'old' -- 遊戲版本：j 中三、s 中四五、aj／as 全程、old 原有五卷
 );
 CREATE TABLE IF NOT EXISTS students (
   code TEXT NOT NULL,

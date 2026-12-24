@@ -47,8 +47,9 @@
   .dots i{display:inline-block; width:12px; height:12px; border-radius:50%; border:1.5px solid var(--line); margin-right:4px; vertical-align:middle;} .dots i.on{background:var(--jade); border-color:var(--jade);} .dots i.now{border-color:var(--indigo); background:var(--tint);}
   .bar{display:grid; grid-template-columns:minmax(0,1.5fr) minmax(60px,1fr) 7.5em; gap:12px; align-items:center; font-size:.9rem; padding:4px 0;}
   .bar span.t{height:9px; border-radius:5px; background:var(--tint); overflow:hidden;} .bar i{display:block; height:100%; background:var(--indigo);} .bar em{font-style:normal; font-variant-numeric:tabular-nums; text-align:right;}
-  .best{color:var(--jade); font-size:.78rem;}
+  .bar .best{color:var(--jade); font-size:.78rem;}
   details{border-top:1px solid var(--line); padding:10px 0;} details:first-child{border-top:0;} summary{cursor:pointer; font-weight:700;} .q{margin:14px 0;}
+  .ans{display:grid; grid-template-columns:4em 1fr auto; gap:2px 14px; align-items:baseline; padding:9px 0; border-top:1px dashed var(--line);} .ans p{margin:0; white-space:pre-wrap; overflow-wrap:anywhere;}
   dialog{border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink); width:min(480px,calc(100vw - 28px)); padding:22px;} dialog::backdrop{background:rgba(0,0,0,.5);}
   /* 投影模式：大字、淺色，不顯示任何學號 */
   #show{position:fixed; inset:0; z-index:10; display:flex; flex-direction:column; gap:2.2vh; padding:3vh 4vw 2vh; background-color:var(--paper); color:#20242B; font-size:clamp(17px,min(2vw,3.3vh),46px); line-height:1.5; overflow:auto; outline:none;}

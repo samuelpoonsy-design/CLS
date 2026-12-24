@@ -1,6 +1,15 @@
 /* 老師頁面：登入、課堂設定、功課進度、學習分析、匯出成績 */
 const app = document.getElementById('app'), box = document.getElementById('box');
-const NUM = '一二三四五', GOALS = ['卷一', '卷一至卷二', '卷一至卷三', '卷一至卷四', '卷一至卷五', '卷一至卷五＋終卷後測'];
+const NUM = '一二三四五六七八';
+/* 開設課堂時可選的版本；old 只為舊課堂保留 */
+const OFFER = ['j', 's', 'aj', 'as'];
+const goalText = (id, g) => { const n = QUIZ.editions[id].ids.length; return g > n ? `全部${NUM[n - 1]}卷＋終卷後測` : g === 1 ? '卷一' : `卷一至卷${NUM[g - 1]}`; };
+/* 按課堂版本排好各卷題目 */
+const routes = {};
+function route(id = current.edition) {
+  const e = QUIZ.editions[id];
+  return routes[id] ||= { ...e, eras: e.ids.map((m, i) => ({ juan: '卷' + NUM[i], ...QUIZ.eras[m], ...QUIZ.levels[e.level][m] })) };
+}
 const STATUS = { none: '未開始', doing: '進行中', late: '逾期未完成', done: '已完成' };
 let salt = '', classes = [], current = null, data = null, filter = '', timer = 0;
 
@@ -23,7 +32,7 @@ async function api(path, body, method) {
 }
 const MESSAGES = {
   wrong_password: '密碼不對。', wrong_setup: '設定碼不對，或已經用過。', slow_down: '嘗試太頻密，請一分鐘後再試。', signed_out: '登入已過期，請重新登入。',
-  bad_name: '請輸入班別名稱。', bad_size: '最大學號應為 1 至 60。', bad_due: '截止日期不正確。', bad_ends: '資料刪除日期要在今日之後、400 日之內，並且不早於截止日期。', no_class: '這個課堂已不存在。',
+  bad_name: '請輸入班別名稱。', bad_edition: '請選擇版本。', bad_goal: '功課範圍不正確。', bad_size: '最大學號應為 1 至 60。', bad_due: '截止日期不正確。', bad_ends: '資料刪除日期要在今日之後、400 日之內，並且不早於截止日期。', no_class: '這個課堂已不存在。',
 };
 /* 密碼在瀏覽器內先經 PBKDF2 處理，不會直接送出 */
 async function stretch(password) {
@@ -99,10 +108,10 @@ function rows() {
 }
 function where(r) {
   if (!r) return '—';
-  const [stop, step, n] = r.pos;
-  if (stop === 7) return '全部完成';
-  if (stop === 6) return '終卷';
-  return `卷${NUM[stop - 1]} · ${step === 2 ? `抉擇 ${n}` : ['情境', '史料題', '', '結算', '回顧題', '眾生篇'][step]}`;
+  const [stop, step, n] = r.pos, N = route().eras.length;
+  if (stop === N + 2) return '全部完成';
+  if (stop === N + 1) return '終卷';
+  return `卷${NUM[stop - 1]} · ${step === 2 ? `抉擇 ${n}` : ['情境', '史料題', '', '結算', '資料題', '回顧題', '眾生篇'][step]}`;
 }
 const score = (s, n) => (s && s.length === n ? `${ones(s)}/${n}` : '—');
 function evidence(r) { const a = r.e.join('').replace(/-/g, ''); return a ? `${pct(ones(a), a.length)}%` : '—'; }
@@ -112,25 +121,26 @@ function render() {
   if (!current) { app.innerHTML = tabs + '<div class="card"><h3>開設第一個課堂</h3><p>按「＋ 新課堂」，便會得到一個 6 位代碼。把代碼或連結發給學生，他們在家打開遊戲後輸入代碼和學號，這裏就會顯示功課進度。</p></div>'; return; }
   const c = current;
   let html = tabs + `<div class="card top"><div><div class="hint">課堂代碼</div><div class="code">${esc(c.code)}</div></div>
-    <div><b>${esc(c.name)}</b> · 功課：${GOALS[c.goal - 1]}<br>${c.due ? `截止：${day(c.due)}` : '沒有截止日期'}<div class="hint">全班資料會在 ${day(c.ends)} 後自動刪除</div></div>
+    <div><b>${esc(c.name)}</b> · ${route().name}<br>功課：${goalText(c.edition, c.goal)}<br>${c.due ? `截止：${day(c.due)}` : '沒有截止日期'}<div class="hint">全班資料會在 ${day(c.ends)} 後自動刪除</div></div>
     <div class="row"><button class="main" data-act="link">複製學生連結</button><button data-act="show" ${data ? '' : 'disabled'}>投影討論</button><button data-act="edit">設定</button><button data-act="csv" ${data ? '' : 'disabled'}>匯出成績</button></div></div>`;
   if (!data) { app.innerHTML = html + '<p class="hint">載入中……</p>'; return; }
-  const all = rows(), count = k => all.filter(x => x.status === k).length;
+  const all = rows(), N = route().eras.length, count = k => all.filter(x => x.status === k).length;
   html += `<div class="tiles">${['none', 'doing', 'late', 'done'].map(k => `<button class="tile t-${k}" data-act="filter" data-k="${k}" aria-pressed="${filter === k}"><b>${count(k)}</b>${STATUS[k]}</button>`).join('')}</div>`;
   const shown = all.filter(x => !filter || x.status === filter);
   html += `<div class="scroll"><table><thead><tr><th>學號</th><th>狀態</th><th>進度</th><th>現在位置</th><th>最後上線</th><th>前測 → 後測</th><th>依據吻合</th><th></th></tr></thead><tbody>${shown.map(x => `
     <tr><td class="n">${x.sid}</td><td><span class="tag ${x.status}">${STATUS[x.status]}</span>${x.makeup ? ' <span class="hint">補交</span>' : ''}</td>
-    <td class="dots">${[0, 1, 2, 3, 4].map(i => `<i class="${x.s?.eras[i] ? 'on' : x.r && x.r.pos[0] === i + 1 ? 'now' : ''}" title="卷${NUM[i]}"></i>`).join('')}</td>
+    <td class="dots">${route().eras.map((e, i) => `<i class="${x.s?.eras[i] ? 'on' : x.r && x.r.pos[0] === i + 1 ? 'now' : ''}" title="${e.juan} · ${e.title}"></i>`).join('')}</td>
     <td>${x.s && !x.r ? '已加入，未開始' : where(x.r)}</td><td class="n">${x.s ? time(x.s.seen) : '—'}</td>
-    <td class="n">${x.r ? `${score(x.r.p, 5)} → ${score(x.r.t, 5)}` : '—'}</td><td class="n">${x.r ? evidence(x.r) : '—'}</td>
+    <td class="n">${x.r ? `${score(x.r.p, N)} → ${score(x.r.t, N)}` : '—'}</td><td class="n">${x.r ? evidence(x.r) : '—'}</td>
     <td>${x.s ? `<button class="text" data-act="pin" data-sid="${x.sid}">${x.s.nopin ? '已重設' : '重設密碼'}</button><button class="text danger" data-act="del" data-sid="${x.sid}">刪除</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="8">沒有學生屬於這一類。</td></tr>'}</tbody></table></div>
     <p class="hint">每 30 秒自動更新。成績由學生的瀏覽器計算後送出，適合用來跟進學習，不宜作正式考核分數。</p>`;
-  app.innerHTML = html + learning(all.filter(x => x.r).map(x => x.r));
+  const played = all.filter(x => x.r);
+  app.innerHTML = html + learning(played.map(x => x.r)) + written(played);
 }
 
 /* 每個抉擇的選擇分佈；split 越大，分歧越大 */
 function tally(rs) {
-  return QUIZ.eras.flatMap((e, ei) => e.rounds.map((r, i) => {
+  return route().eras.flatMap((e, ei) => e.rounds.map((r, i) => {
     const picks = rs.map(x => x.ch[ei][i]).filter(x => x !== '-'), counts = r.options.map(o => picks.filter(x => x === o.key).length);
     return { ei, i, r, n: picks.length, counts, split: picks.length > 1 ? 1 - Math.max(...counts) / picks.length : 0 };
   }));
@@ -139,17 +149,29 @@ const topSplit = list => list.filter(x => x.split > 0).sort((a, b) => b.split - 
 const bar = (label, p, text) => `<div class="bar"><span>${label}</span><span class="t"><i style="width:${p}%"></i></span><em>${text}</em></div>`;
 function learning(rs) {
   if (!rs.length) return '';
-  const both = rs.filter(r => r.p.length === 5 && r.t.length === 5), mean = k => (both.reduce((a, r) => a + ones(r[k]), 0) / both.length).toFixed(1);
+  const { eras } = route(), N = eras.length;
+  const both = rs.filter(r => r.p.length === N && r.t.length === N), mean = k => (both.reduce((a, r) => a + ones(r[k]), 0) / both.length).toFixed(1);
   const right = (k, i) => pct(both.filter(r => r[k][i] === '1').length, both.length);
-  const wrong = QUIZ.eras.flatMap((e, ei) => e.review.map((q, i) => { const a = rs.map(r => r.r[ei][i]).filter(Boolean); return { q, era: e.era, p: pct(a.filter(x => x === '0').length, a.length) }; })).filter(x => x.p).sort((a, b) => b.p - a.p).slice(0, 3);
+  const wrong = eras.flatMap((e, ei) => e.review.map((q, i) => { const a = rs.map(r => r.r[ei][i]).filter(Boolean); return { q, era: e.era, p: pct(a.filter(x => x === '0').length, a.length) }; })).filter(x => x.p).sort((a, b) => b.p - a.p).slice(0, 3);
   const rounds = tally(rs), talk = topSplit(rounds);
   const one = x => `<div class="q"><b>${esc(x.r.label)}</b>${x.r.dilemma ? '（兩難題）' : ''} <button class="text" data-act="show" data-n="${x.ei * 5 + x.i}">投影</button>${x.r.options.map((o, k) => bar(`${esc(o.label)}${o.key === x.r.best ? ' <span class="best">上策</span>' : ''}`, pct(x.counts[k], x.n), `${x.counts[k]} 人 ${pct(x.counts[k], x.n)}%`)).join('')}</div>`;
   return `<h2>學習分析</h2><div class="card">
-    <h3>${both.length ? `前測平均 ${mean('p')} → 後測平均 ${mean('t')}（滿分 5，${both.length} 人完成）` : '前後測：未有學生完成終卷'}</h3>
-    ${both.length ? QUIZ.test.map((q, i) => bar(esc(q), right('t', i), `${right('p', i)}% → ${right('t', i)}%`)).join('') : ''}
+    <h3>${both.length ? `前測平均 ${mean('p')} → 後測平均 ${mean('t')}（滿分 ${N}，${both.length} 人完成）` : '前後測：未有學生完成終卷'}</h3>
+    ${both.length ? eras.map((e, i) => bar(`${e.era} · ${esc(e.test)}`, right('t', i), `${right('p', i)}% → ${right('t', i)}%`)).join('') : ''}
     ${wrong.length ? `<h3 style="margin-top:22px">最多人答錯的回顧題</h3>${wrong.map(x => bar(`${x.era} · ${esc(x.q)}`, x.p, `${x.p}% 答錯`)).join('')}` : ''}
     ${talk.length ? `<h3 style="margin-top:22px">分歧最大，值得課堂討論</h3>${talk.map(one).join('')}` : ''}</div>
-    <h2>全部抉擇的選擇分佈</h2><div class="card">${QUIZ.eras.map((e, ei) => `<details data-k="e${ei}"><summary>${e.juan} · ${esc(e.title)}</summary>${rounds.filter(x => x.ei === ei).map(one).join('')}</details>`).join('')}</div>`;
+    <h2>全部抉擇的選擇分佈</h2><div class="card">${eras.map((e, ei) => `<details data-k="e${ei}"><summary>${e.juan} · ${esc(e.title)}</summary>${rounds.filter(x => x.ei === ei).map(one).join('')}</details>`).join('')}</div>`;
+}
+
+/* 資料題：逐卷列出學生寫的答案 */
+function written(list) {
+  if (!list.length) return '';
+  return `<h2>資料題答案</h2><div class="card"><p class="hint">學生用自己的文字作答；「自評」是學生對照參考要點後，認為自己寫到的數目。</p>${route().eras.map((e, i) => {
+    const seen = list.filter(x => x.r.d?.[i]), got = seen.filter(x => x.r.d[i].a);
+    return `<details data-k="d${i}"><summary>${e.juan} · ${esc(e.title)}（${got.length} 份答案${seen.length > got.length ? `，${seen.length - got.length} 人先看要點` : ''}）</summary>
+      <p><b>${esc(e.data.q)}</b></p><p class="hint">資料：${esc(e.data.title)}<br>參考要點：${e.data.pts.map(esc).join('；')}</p>
+      ${got.map(x => `<div class="ans"><b>${x.sid} 號</b><p>${esc(x.r.d[i].a)}</p><span class="hint">自評 ${x.r.d[i].k}/${e.data.pts.length}</span></div>`).join('') || '<p class="hint">未有答案。</p>'}</details>`;
+  }).join('')}</div>`;
 }
 
 /* ---------- 投影模式：題目 → 全班選擇 → 真實歷史 ---------- */
@@ -160,7 +182,7 @@ let show = null;
 /* 方案次序固定打亂，免得上策總在同一位置 */
 const mixed = (r, n) => [0, 1, 2].map(i => (i + (n * 5 >> 2)) % 3).map(k => ({ o: r.options[k], k }));
 function renderShow() {
-  const list = tally(rows().filter(x => x.r).map(x => x.r)), star = topSplit(list), x = list[show.n], e = QUIZ.eras[x.ei], { step } = show;
+  const list = tally(rows().filter(x => x.r).map(x => x.r)), star = topSplit(list), x = list[show.n], { eras } = route(), e = eras[x.ei], { step } = show;
   const focus = stage.contains(document.activeElement) ? document.activeElement.dataset.act : '';
   const opts = mixed(x.r, show.n).map(({ o, k }, i) => {
     const best = step === 2 && o.key === x.r.best, p = pct(x.counts[k], x.n);
@@ -171,7 +193,7 @@ function renderShow() {
     <div class="sh-main">${step === 2 ? '' : `<p>${esc(x.r.situation)}</p>`}${opts}${step === 1 && !x.n ? '<p>這班未有學生答這一題，可以請同學舉手表決。</p>' : ''}
     ${step === 2 ? `${x.r.dilemma ? '<p>兩難題沒有唯一上策，要看當時哪一方面最弱。</p>' : ''}<div class="sh-hist">${esc(x.r.hist[0])}<cite>${esc(x.r.hist[1])}</cite></div>` : ''}<p class="sh-ask">💬 ${ASK[step]}</p></div>
     <div class="sh-nav"><button data-act="showBack" ${show.n || step ? '' : 'disabled'}>← 上一步</button><button class="go" data-act="showNext" ${show.n === list.length - 1 && step === 2 ? 'disabled' : ''}>${step < 2 ? `顯示${STEPS[step + 1]}` : '下一題'} →</button>
-    <select aria-label="選擇題目">${QUIZ.eras.map((g, gi) => `<optgroup label="${g.juan} · ${esc(g.title)}">${list.filter(y => y.ei === gi).map(y => `<option value="${gi * 5 + y.i}" ${gi * 5 + y.i === show.n ? 'selected' : ''}>${star.includes(y) ? '★ ' : ''}${esc(y.r.label)}</option>`).join('')}</optgroup>`).join('')}</select>
+    <select aria-label="選擇題目">${eras.map((g, gi) => `<optgroup label="${g.juan} · ${esc(g.title)}">${list.filter(y => y.ei === gi).map(y => `<option value="${gi * 5 + y.i}" ${gi * 5 + y.i === show.n ? 'selected' : ''}>${star.includes(y) ? '★ ' : ''}${esc(y.r.label)}</option>`).join('')}</optgroup>`).join('')}</select>
     ${star.length ? '<span>★ 全班分歧最大</span>' : ''}<button data-act="showEnd">結束投影</button></div>`;
   if (focus) stage.querySelector(`[data-act=${focus}]:not(:disabled)`)?.focus();
 }
@@ -196,7 +218,7 @@ function endShow() {
 }
 function moveShow(d) {
   const at = show.n * 3 + show.step + d;
-  if (at < 0 || at >= QUIZ.eras.length * 15) return;
+  if (at < 0 || at >= route().eras.length * 15) return;
   show = { n: Math.floor(at / 3), step: at % 3 };
   renderShow();
   stage.scrollTop = 0;
@@ -214,10 +236,15 @@ function classForm(c) {
   const now = Date.now(), y = +isoDay(now).slice(0, 4), aug = `${y}-08-31`, ends = c ? isoDay(c.ends) : isoDay(now) > `${y}-07-15` ? `${y + 1}-08-31` : aug;
   box.innerHTML = `<form><h3>${c ? '課堂設定' : '新課堂'}</h3>
     <div class="two"><label>班別<input name="name" maxlength="12" required placeholder="例如 4A" value="${esc(c?.name)}"></label><label>最大學號<input name="size" type="number" min="1" max="60" required value="${c?.size || 35}"></label></div>
-    <label>功課範圍<select name="goal">${GOALS.map((g, i) => `<option value="${i + 1}" ${(c?.goal || 2) === i + 1 ? 'selected' : ''}>${g}</option>`).join('')}</select></label>
+    ${c ? `<p class="hint">版本：${QUIZ.editions[c.edition].name}（開設後不能更改）</p>` : `<label>版本<select name="edition">${OFFER.map(id => `<option value="${id}">${QUIZ.editions[id].name} · ${QUIZ.editions[id].ids.length} 卷（${QUIZ.editions[id].sub}）</option>`).join('')}</select></label>`}
+    <label>功課範圍<select name="goal"></select></label>
     <div class="two"><label>截止日期（可留空）<input name="due" type="date" value="${c?.due ? isoDay(c.due) : ''}"></label><label>自動刪除資料日期<input name="ends" type="date" required value="${ends}"></label></div>
     <p class="hint">截止日期以當晚 11:59 為準，之後仍可補交，會標示為「補交」。班別請勿填寫學生姓名。</p><p class="err" role="alert"></p>
     <div class="row end">${c ? '<button type="button" class="text danger" data-act="drop">刪除整個課堂</button>' : ''}<button type="button" data-act="close">取消</button><button class="main">${c ? '儲存' : '開設課堂'}</button></div></form>`;
+  const ed = box.querySelector('[name=edition]'), goal = box.querySelector('[name=goal]');
+  const goals = pick => { const id = c ? c.edition : ed.value; goal.innerHTML = QUIZ.editions[id].ids.concat('終').map((_, i) => `<option value="${i + 1}" ${pick === i + 1 ? 'selected' : ''}>${goalText(id, i + 1)}</option>`).join(''); };
+  goals(c?.goal || 2);
+  if (ed) ed.onchange = () => goals(2);
   onForm(box.querySelector('form'), async f => {
     const r = await api(c ? 'classes/' + c.code : 'classes', { ...f, size: +f.size, goal: +f.goal });
     box.close(); filter = '';
@@ -231,12 +258,13 @@ function passwordForm() {
   box.showModal();
 }
 function exportCsv() {
-  const head = ['班別', '學號', '狀態', '完成功課時間', '已完成卷數', '現在位置', '最後上線', '前測（5）', '後測（5）', '史料題答對', '史料題已答', '依據吻合', '抉擇已完成', '回顧題答對', '回顧題已答', '法治', '國安', '民生', '文化', ...[...NUM].map(n => `卷${n}人生福祉`)];
+  const { eras } = route(), N = eras.length;
+  const head = ['班別', '版本', '學號', '狀態', '完成功課時間', '已完成卷數', '現在位置', '最後上線', `前測（${N}）`, `後測（${N}）`, '史料題答對', '史料題已答', '依據吻合', '抉擇已完成', '回顧題答對', '回顧題已答', '法治', '國安', '民生', '文化', ...eras.map(e => `${e.juan}人生福祉`), ...eras.map(e => `${e.juan}資料題`)];
   const lines = rows().map(({ sid, s, r, at, status, makeup }) => {
-    const base = [current.name, sid, STATUS[status] + (makeup ? '（補交）' : ''), at ? hkDate(at, {}) : '', s ? s.eras.slice(0, 5).filter(Boolean).length : 0, r ? where(r) : '', s ? hkDate(s.seen, {}) : ''];
+    const base = [current.name, route().name, sid, STATUS[status] + (makeup ? '（補交）' : ''), at ? hkDate(at, {}) : '', s ? s.eras.slice(0, N).filter(Boolean).length : 0, r ? where(r) : '', s ? hkDate(s.seen, {}) : ''];
     if (!r) return base;
     const q = r.q.replace(/-/g, ''), e = r.e.join('').replace(/-/g, ''), v = r.r.join(''), n = r.ch.join('').replace(/-/g, '').length;
-    return [...base, r.p.length === 5 ? ones(r.p) : '', r.t.length === 5 ? ones(r.t) : '', ones(q), q.length, ones(e), n, ones(v), v.length, ...r.m, ...r.w];
+    return [...base, r.p.length === N ? ones(r.p) : '', r.t.length === N ? ones(r.t) : '', ones(q), q.length, ones(e), n, ones(v), v.length, ...r.m, ...r.w, ...eras.map((e, i) => r.d?.[i]?.a || '')];
   });
   /* 以 = + - @ 開頭的文字前加單引號，免得試算表當成公式 */
   const cell = v => { let t = String(v ?? ''); if (typeof v === 'string' && /^[=+\-@\t]/.test(t)) t = "'" + t; return `"${t.replace(/"/g, '""')}"`; };
