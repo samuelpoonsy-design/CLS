@@ -34,4 +34,8 @@ mkdirSync(here('dist/'), { recursive: true });
 copyFileSync(here('../dingxinji.html'), here('dist/index.html'));
 for (const f of ['teacher.html', 'teacher.js', '_headers']) copyFileSync(here(f), here('dist/' + f));
 writeFileSync(here('dist/quiz-data.js'), 'window.QUIZ = ' + JSON.stringify(data) + ';\n');
+/* 學生網址 clshist02：同一組檔案，另加 /old（2026 年 10 月的舊版，供老師讀取 TS1-／TS2- 舊代碼） */
+mkdirSync(here('dist-front/'), { recursive: true });
+for (const f of ['index.html', 'teacher.html', 'teacher.js', 'quiz-data.js', '_headers']) copyFileSync(here('dist/' + f), here('dist-front/' + f));
+copyFileSync(here('../dingxinji_2026-10.html'), here('dist-front/old.html'));
 console.log('dist ready');
